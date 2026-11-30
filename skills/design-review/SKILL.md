@@ -21,6 +21,10 @@ load its reference modules (relative path `../design/references/`) as needed.
 
 ## Protocol
 
+0. **Read the project memory** (`../design-memory/SKILL.md`, read mode): `DESIGN.md` and
+   `PRODUCT.md`, with their freshness. A fresh DESIGN.md makes drift provable ("raw value where
+   `{colors.primary}` exists"); a stale one cannot back a finding: say it is stale.
+
 1. **State the goal.** What is this screen for, who for, what job? You cannot review against
    nothing (`../design/references/00-brief-read.md`). If unknown, infer and say so.
 

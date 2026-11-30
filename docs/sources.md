@@ -44,6 +44,9 @@ authors and primary specs over stars.
 ## Tooling (primary, mid-2026)
 
 - Tokens: W3C DTCG (stable 2025.10); Style Dictionary 5.x.
+- Design memory: open DESIGN.md format (google-labs-code/design.md `docs/spec.md`, version `alpha`:
+  YAML tokens + canonical sections); CSS Color 4 (OKLab/OKLCH conversion); CSSOM
+  (`getComputedStyle`, `CSSStyleSheet.replaceSync`) for URL-mode agreement checks.
 - Lint: Stylelint 17 + `stylelint-declaration-strict-value` + `stylelint-value-no-unknown-custom-properties`;
   `eslint-plugin-better-tailwindcss`. No generic "design-tokens" plugin exists — assemble it.
 - a11y CI: `@axe-core/playwright`, `@storybook/addon-a11y` (`test:'error'`), `jest-axe`, pa11y-ci,

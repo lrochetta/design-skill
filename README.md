@@ -30,7 +30,8 @@ atelier/
 ├── skills/
 │   ├── design/                   # the router + references/ (foundations..gates, presets)
 │   ├── design-review/            # audit an existing UI
-│   └── redesign/                 # refresh/overhaul safely
+│   ├── redesign/                 # refresh/overhaul safely
+│   └── design-memory/            # DESIGN.md + PRODUCT.md, read at step 0
 ├── workflows/                    # new-surface · design-review · redesign · token-setup
 ├── adapters/
 │   ├── gen-links.ps1             # junction SSOT -> every CLI's discovery dir (Windows, no admin)

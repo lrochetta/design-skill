@@ -16,6 +16,7 @@ SSOT (`skills/`), read natively by Codex / Gemini / Antigravity / Cursor; juncti
 | `design` | Build/style any new UI. Router: loads reference modules on demand. |
 | `design-review` | Audit/critique an existing interface. Severity-ranked findings. |
 | `redesign` | Refresh/overhaul an existing product without breaking SEO/a11y. |
+| `design-memory` | Write/read the project's `DESIGN.md` (tokens + evidence) and `PRODUCT.md`; read at step 0 by the three above. |
 
 Invoke: Claude Code `/design`; Codex `$design`; Gemini `activate_skill`; Antigravity `@design`.
 
