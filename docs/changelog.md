@@ -1,5 +1,21 @@
 # Changelog — Atelier
 
+## 2026-11-30 — v0.4.0 (Atelier sees and proves)
+
+- **Visual check (`84-visual-check`, `scripts/visual-capture.mjs`)**: render what was built in a
+  browser (Playwright in Docker), capture 390 and 1440 px in light, dark and reduced motion, then
+  critique on a fixed grid (hierarchy, density, anti-defaults, effective contrast, console, layout
+  shift), at most 3 rounds. Still-frame hero test, focus walk (2.4.7, 2.4.11), reflow at 320 px
+  (1.4.10) and 200 % text (1.4.4). Without a browser the preflight fails on I and the work leaves
+  only as a draft labelled "not visually verified". Fixtures and runner in `tests/visual-check/`.
+- **Evidence-based review (`52-review-evidence`, `53-fix-handoff`)**: every finding carries a rule
+  id, proof that it applies to this screen, why it matters here, one fix and how to verify; a
+  counter-check pass tries to disprove each finding; one P0–P3 scale for 51, 52 and 84; rubric
+  scores 0–4 with a rescaled total; "nothing proven" instead of noise. File mode (one line per
+  finding) and a work order another agent can execute without the review conversation.
+- Pack-design adapter, router, coverage matrix and sources updated; inspirations credited as ideas
+  only.
+
 ## 2026-11-30 — v0.3.0 (work items, no-data-loss redesigns, content on arrival)
 
 - **New module `3D-work-items`** (resolves the `3D` reference already made by `3C`): one card per
