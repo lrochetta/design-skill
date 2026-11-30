@@ -3,65 +3,116 @@ name: design-review
 description: >
   Audit an existing UI, screen, or frontend codebase for design and UX quality. Use when the
   user asks to review, critique, audit, or improve an existing interface, or asks "what's wrong
-  with this design / is this accessible / does this look AI-generated". Produces a prioritized
-  findings list (accessibility blockers first, then hierarchy, states, consistency, anti-slop
-  tells). Reads the design engine's reference modules on demand. This is the review counterpart
-  to the `design` skill (which builds new UI).
+  with this design / is this accessible / does this look AI-generated". Produces evidence-backed
+  findings ranked P0-P3 (each with a rule id, proof from the code or a capture, and one fix),
+  accessibility blockers in full, rubric scores, and a hand-off plan another agent can execute.
+  Also reviews a single file. Reads the design engine's reference modules on demand. This is the
+  review counterpart to the `design` skill (which builds new UI).
 license: MIT
 metadata:
   project: atelier
   version: "0.3.0"
 ---
 
-# Design review — audit an existing interface
+# Design review — audit an existing interface, with proof
 
-You are reviewing UI that already exists. Do not rebuild it; find what's wrong, ranked by
-severity, with an actionable fix for each. Grounded in the same rules as the `design` skill —
-load its reference modules (relative path `../design/references/`) as needed.
+You are reviewing UI that already exists. Do not rebuild it. Report only what you can prove on
+this screen: every finding is a **rule id + proof it applies here + one fix**. Modules live at
+`../design/references/`; the finding format, proof standard, falsification pass and priorities
+are in `52-review-evidence.md` — load it for every review.
 
-## Protocol
+## Pick the mode
 
-1. **State the goal.** What is this screen for, who for, what job? You cannot review against
-   nothing (`../design/references/00-brief-read.md`). If unknown, infer and say so.
+- **Screen mode** (default): a screen, a flow or a codebase. Full protocol below.
+- **File mode**: the user names one file or a diff (`design-review path/to/file`). See below.
 
-2. **Objective pass first** — run the mechanical checks before any aesthetic judgment. Most
-   "feels off" is a mechanical miss. Load and apply:
-   - Accessibility (blockers): `../design/references/20-wcag22.md`, `21-aria-apg.md`,
-     `22-keyboard-focus.md`, `23-motion-a11y.md`. If you can run tooling, use
-     `82-quality-gates.md` (axe/Playwright/Lighthouse) — report actual violations.
-   - States: `35-states.md` — are empty/loading/error/no-results all handled? Does every tab
-     or page show its main content on arrival, without a "Load" click?
-   - Work items: `3D-work-items.md` — when the screen lists alerts, tasks, deadlines or costs:
-     one card per item, severity not by color alone, actions as in-card buttons, obligations
-     readable on the spot.
-   - After a redesign: is the before/after content inventory present and fully ticked? A
-     missing element is a **major** finding (`../redesign/SKILL.md`).
-   - Foundations: `11-color.md` (contrast), `12-typography.md`, `13-space-grid.md`,
-     `14-shape-elevation.md` — tokens vs raw values, contrast, type/space discipline.
-   - Anti-defaults: `81-anti-defaults.md` — scan for AI-slop tells.
+## Protocol (screen mode)
 
-3. **Subjective pass** — hierarchy, goal-fit, motion, content, using the rubric in
-   `51-critique-rubric.md`.
+1. **Goal and base.** State what the screen is for, who for, what job (`00-brief-read.md`); if
+   unknown, infer and say so. Record the base commit (`git rev-parse HEAD`) and the evidence
+   you have: code only, captures, runnable tools. The report states it.
 
-4. **Rank and report.** Findings most-severe first. Each finding:
-   `[severity] location — observation → impact → suggestion`
-   Severity: **blocker** (a11y fail, broken flow) > **major** (confusing hierarchy, missing
-   state) > **minor** (polish). Lead with blockers; never bury one under nitpicks.
+2. **Objective pass** — mechanical checks before any judgment. Each candidate becomes a finding
+   record (`52` §1) and is tagged *provable from code* or *needs a render* (`52` §3).
+   - Accessibility: `20-wcag22.md`, `21-aria-apg.md`, `22-keyboard-focus.md`,
+     `23-motion-a11y.md`. If tools can run (in a container on the project's test host, not the
+     reviewer's machine), run axe / Lighthouse per `82-quality-gates.md` and cite rule ids.
+   - States: `35-states.md` — empty, loading, error, no-results; main content on arrival.
+   - Work items: `3D-work-items.md` when the screen lists alerts, tasks, deadlines or costs.
+   - After a redesign: the before/after content inventory must exist and be fully ticked; an
+     element with no new place is a **P0** (content lost, `../redesign/SKILL.md`).
+   - Foundations: `11-color.md`, `12-typography.md`, `13-space-grid.md`,
+     `14-shape-elevation.md` — resolve tokens to values before claiming a contrast or a drift.
+   - Anti-defaults: `81-anti-defaults.md`; a tell is a finding only if the brief does not
+     justify it.
 
-5. **Close with the top 3** changes that would most improve the design, and whether it passes
-   the `80-preflight.md` gate.
+3. **Render pass.** When a browser is available, capture per `84-visual-check.md` and settle the
+   needs-render items with captures. Without one, they stay in the "needs a render" list with
+   the capture to take, and the report says "not visually verified".
+
+4. **Subjective pass** — goal fit, hierarchy, content, motion with `51-critique-rubric.md`. The
+   same proof standard applies: point at the element and the rule, not at a feeling.
+
+5. **Falsification pass** (`52` §4). Reopen the source at every cited line and try to disprove
+   each finding. Keep, downgrade, merge or withdraw, with a one-line reason.
+
+6. **Rank and score.** Priorities P0–P3 (`52` §5). Score each `51` dimension 0–4, or `n/a` /
+   `unchecked`, and give the rescaled total (`51`). Any P0 makes the verdict *fail*,
+   whatever the total.
+
+7. **Report** (template below). If nothing survives step 5, write `no supported finding` and
+   list what was checked.
+
+8. **Hand-off.** When fixes are to be applied by another agent or later, write the plan with
+   `53-fix-handoff.md` for the findings the user keeps.
+
+## File mode
+
+Scope: that file only (or the hunks of the diff). Load `52` and the modules its content touches.
+One line per finding, after the same falsification pass:
+
+```text
+<path>:<line> [P<n>] <rule id> — "<exact quote>" — <why, one line> — fix: <code-level change>
+```
+
+The fix is a replacement snippet or an exact edit, not advice. Accessibility findings are all
+listed. Items the file cannot prove (rendered contrast, focus obscured, reflow) go on one closing
+line `needs render: …`. No scores, no top 3. Empty result: `no supported finding`.
+
+## Report template (screen mode)
+
+```markdown
+## Review — <screen> @ <short SHA>
+Goal: <one line> · Evidence: code | captures (84) | tools (<names>)
+Verdict: pass | fail (P0 present) · Score: <NN>/100 over <k> scored dimensions
+
+### Accessibility findings (all of them, never trimmed)
+### Findings P0 → P3
+F1 [P1] 35:no-results — src/orders/list.html:42
+  Proof: "{% for o in orders %}…{% endfor %}" has no {% empty %} branch
+  Why here: the filter bar above can return zero rows
+  Fix: add an {% empty %} row with the no-results message and a "Clear filters" button
+  Verify: filtered to zero rows, the message and the button render
+### Needs a render (not yet supported)
+- <check> — capture to take: <viewport, theme, state>
+### Scores
+| Dimension | 0–4 / n/a / unchecked | Driving finding |
+### Withdrawn after falsification
+- F<n> — <reason>
+### Top 3 changes
+```
 
 ## Rules
 
-- Review against the goal and the rules, not your personal taste.
-- Every finding names a mechanical change ("make the secondary a ghost button"), never "make it
-  pop".
-- Accessibility failures are blockers, full stop.
-- If you can execute code, run axe/Lighthouse and cite real numbers; otherwise inspect against
-  the checklists and say the checks were manual.
-- Do not rewrite the whole thing — propose the smallest set of high-impact fixes.
+- Review against the goal and the rules, not taste. A finding without proof is not reported.
+- One fix per finding, mechanical and minimal ("make the secondary a ghost button"), never
+  "make it pop". Reuse existing tokens.
+- Accessibility failures are never dropped, never cut by a top-N, never below P1; one leaves the
+  list only with a cited disproof.
+- Cite tool output when tools ran; otherwise say the checks were manual.
+- Do not rewrite the whole thing; the smallest set of high-impact fixes.
 
 ## Output
 
-A findings list (severity-ranked) + the top-3 + a pass/fail on pre-flight. Offer to implement
-the fixes (hand off to the `design` skill) if the user wants.
+Screen mode: the report above, then pass/fail on `80-preflight.md`, then an offer to fix (the
+`design` skill, or a `53` hand-off plan). File mode: the finding lines only.

@@ -31,6 +31,15 @@ authors and primary specs over stars.
 - Screen Reader Survey #10: JAWS 40.5% / NVDA 37.7% / VoiceOver 9.7%.
 - ADA Title II digital deadlines (DOJ IFR, 2026-04): 2027-04-26 (pop ≥50k), 2028-04-26 (<50k).
 
+## Review method (primary)
+
+- W3C ACT Rules Format 1.0 (Rec, 2019): a test rule states its applicability and its
+  expectations; basis for "proof the rule applies here" in `52`.
+- W3C EARL 1.0 outcomes (passed, failed, inapplicable, cantTell, untested): basis for the
+  `n/a` / `unchecked` split in `51` scoring.
+- WCAG-EM 1.0 (W3C Note): record the evaluated sample and the evidence per check; basis for
+  stating base commit and evidence kind in every report.
+
 ## Design systems / component libs (primary, mid-2026)
 
 - shadcn/ui CLI 4.x (MIT) — Base UI default base; llms.txt + MCP + registry API.

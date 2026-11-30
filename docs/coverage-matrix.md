@@ -35,7 +35,9 @@ What Atelier covers, and where the existing "taste skill" genre stops. ⭐ = dif
 | Motion system | `40-motion-system` | partial | Duration/easing tokens, springs, choreography |
 | Motion on web | `41-motion-web` | partial | View Transitions, scroll-driven, perf budget |
 | UX research/flows | `50-ux-research-flows` | ⭐ **gap** | JTBD, flow mapping, Nielsen heuristics |
-| Critique rubric | `51-critique-rubric` | ⭐ rare | Obs→impact→suggestion, severity |
+| Critique rubric | `51-critique-rubric` | ⭐ rare | Obs→impact→suggestion, 0–4 scores, rescaled total |
+| Evidence review | `52-review-evidence` | ⭐ **gap** | Rule id + proof + one fix, falsification pass, P0–P3, code vs render split |
+| Fix hand-off plan | `53-fix-handoff` | ⭐ **gap** | Base commit, evidence, tokens, keep-list, validation command, stop conditions |
 | UX writing | `60-ux-writing` | partial | Action-named buttons, blameless errors |
 | i18n/RTL | `61-i18n-rtl` | ⭐ **gap** | Logical props, text expansion, Intl |
 | Component libraries | `70-component-libs` | partial | 2026 matrix + llms.txt/MCP; install-the-real-thing |
