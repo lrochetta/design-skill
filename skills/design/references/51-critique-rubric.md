@@ -13,8 +13,9 @@ taste-as-opinion.
 3. **Separate observation → impact → suggestion.** "The primary CTA and the secondary are the
    same weight (obs) → users can't tell the main action (impact) → make secondary a ghost
    button (suggestion)." Never just "change this".
-4. **Prioritize by severity.** Blocker (a11y fail, broken flow) > major (confusing hierarchy) >
-   minor (polish). Fix in that order.
+4. **Prioritize by severity.** P0 (a11y fail, broken flow) > P1 (confusing hierarchy, missing
+   state) > P2 (drift) > P3 (polish). Fix in that order. Definitions and the proof each finding
+   needs: `52-review-evidence.md`.
 
 ## The rubric (score each, note failures)
 
@@ -32,11 +33,29 @@ taste-as-opinion.
 | **Anti-defaults** | Any AI tells present? (`81-anti-defaults.md`) |
 | **Responsive** | Works at 320px, touch targets, mobile keyboard? (`38`) |
 
+## Scoring (0–4 per dimension)
+
+Scores follow the findings that survived the falsification pass; they are not a separate
+impression.
+
+| Score | Meaning |
+|---|---|
+| 0 | A P0 in this dimension |
+| 1 | A P1, no P0 |
+| 2 | P2s only |
+| 3 | P3s only |
+| 4 | Checked, `no supported finding` |
+| `n/a` | Does not apply to this screen (no motion, no form) |
+| `unchecked` | Applies but could not be checked (needs a render, none available) |
+
+Rescaled total = round(100 × sum of scores ÷ (4 × number of scored dimensions)); `n/a` and
+`unchecked` are left out of both and listed. Any P0 fails the review whatever the total.
+
 ## Output format
 
-Findings list, most-severe first, each: `[severity] file:location — observation → impact →
-suggestion`. Distinguish blockers (must fix) from improvements (should). End with the 3 things
-that would most improve the design.
+Findings list, most-severe first, in the record format of `52-review-evidence.md` (rule id,
+proof, why here, one fix). Distinguish P0/P1 (must fix) from P2/P3 (should). End with the
+scores and the 3 things that would most improve the design.
 
 ## Anti-patterns in critique itself
 

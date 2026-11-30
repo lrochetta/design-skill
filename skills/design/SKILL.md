@@ -127,7 +127,9 @@ Load a file when its trigger matches. One level deep, relative paths.
 | 40 | `40-motion-system.md` | Motion tokens (easing/duration), spring, choreography |
 | 41 | `41-motion-web.md` | View transitions, scroll-driven, GSAP/Framer, perf budgets |
 | 50 | `50-ux-research-flows.md` | Personas, JTBD, user flows, IA, Nielsen heuristics |
-| 51 | `51-critique-rubric.md` | Running a structured design critique |
+| 51 | `51-critique-rubric.md` | Running a structured design critique; 0–4 scoring |
+| 52 | `52-review-evidence.md` | Any review: finding format, proof, falsification, P0–P3 |
+| 53 | `53-fix-handoff.md` | Handing review fixes to another agent (base commit, keep-list, stop conditions) |
 | 60 | `60-ux-writing.md` | Microcopy, error messages, button/label copy, tone |
 | 61 | `61-i18n-rtl.md` | Internationalization, RTL, pseudo-localization |
 | 70 | `70-component-libs.md` | Choosing shadcn/Radix/Base UI vs Mantine/Fluent/Carbon/Polaris |
