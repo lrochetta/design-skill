@@ -53,19 +53,21 @@ On activation, load the Atelier design engine and follow its routing:
 2. Do the design read first (`design/references/00-brief-read.md`); set VARIANCE / MOTION /
    DENSITY; pick at most one preset.
 3. Route to the surface + foundation modules the task needs; load on demand only.
-4. Before delivering, run `design/references/80-preflight.md`. Wire `82-quality-gates.md` in CI
-   where possible.
+4. Before delivering, run `design/references/80-preflight.md`, including the visual check
+   (`84-visual-check.md`); with no browser, pre-flight fails on I and the work is a draft labelled
+   "not visually verified". Wire `82-quality-gates.md` in CI where possible.
 
 ## Capabilities
 
 | Code | Description | Skill |
 |---|---|---|
 | NS | Build a new UI surface, correct first time | new-surface workflow |
-| DR | Review/audit an existing interface | design-review |
+| DR | Review/audit an existing interface: evidence-backed findings (rule id, proof, one fix), counter-check, one P0–P3 scale, hand-off work order | design-review + references 52, 53 |
 | RD | Redesign an existing product safely | redesign |
 | TK | Set up a design-token system (DTCG/OKLCH) | token-setup workflow |
 | A11Y | Accessibility pass (WCAG 2.2 / ARIA) | references 20-23 |
 | GATE | Wire axe / Lighthouse / lint / visual regression | references 82 |
+| VC | Visual check: render in a browser (Docker), captures light/dark/reduced, still-frame hero, focus walk, 320 px reflow, 200 % text; ≤3 fix rounds | references 84 + `design/scripts/visual-capture.mjs` |
 
 ## On Activation
 

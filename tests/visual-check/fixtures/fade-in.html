@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fade-in hero</title>
+<style>
+:root { color-scheme: light dark; --bg: #fbfaf7; --fg: #1d1b18; --muted: #4a4640; --accent: #1f4fd1; --on-accent: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #16150f; --fg: #f1eee6; --muted: #c9c4b8; --accent: #9bb6ff; --on-accent: #10131c; } }
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+main { max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
+h1 { font-size: 2.25rem; line-height: 1.15; margin: 0 0 1rem; }
+p { color: var(--muted); max-width: 38rem; }
+a, button { color: var(--accent); }
+.cta { display: inline-block; padding: .75rem 1.25rem; border-radius: .5rem; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600; border: 0; font-size: 1rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.reveal { opacity: 0; animation: show .8s ease-out forwards; }
+@keyframes show { to { opacity: 1; } }
+.mask { display: block; overflow: hidden; }
+.mask > span { display: block; transform: translateY(110%); animation: up .8s ease-out forwards; }
+@keyframes up { to { transform: none; } }
+.wipe { clip-path: inset(0 100% 0 0); animation: wipe .8s ease-out forwards; }
+@keyframes wipe { to { clip-path: inset(0 0 0 0); } }
+</style>
+
+</head>
+<body>
+<main><h1 class="reveal">Only visible after the fade</h1>
+<p class="mask"><span>Line revealed from under a mask</span></p>
+<p class="wipe">Line revealed by a clip-path wipe</p></main>
+</body>
+</html>

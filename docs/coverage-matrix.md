@@ -36,7 +36,7 @@ What Atelier covers, and where the existing "taste skill" genre stops. ⭐ = dif
 | Motion on web | `41-motion-web` | partial | View Transitions, scroll-driven, perf budget |
 | UX research/flows | `50-ux-research-flows` | ⭐ **gap** | JTBD, flow mapping, Nielsen heuristics |
 | Critique rubric | `51-critique-rubric` | ⭐ rare | Obs→impact→suggestion, 0–4 scores, rescaled total |
-| Evidence review | `52-review-evidence` | ⭐ **gap** | Rule id + proof + one fix, falsification pass, P0–P3, code vs render split |
+| Evidence review | `52-review-evidence` | ⭐ **gap** | Finding record (rule id + proof + one fix), counter-check, the single P0–P3 scale, code vs render split |
 | Fix hand-off plan | `53-fix-handoff` | ⭐ **gap** | Base commit, evidence, tokens, keep-list, validation command, stop conditions |
 | UX writing | `60-ux-writing` | partial | Action-named buttons, blameless errors |
 | i18n/RTL | `61-i18n-rtl` | ⭐ **gap** | Logical props, text expansion, Intl |
@@ -48,7 +48,7 @@ What Atelier covers, and where the existing "taste skill" genre stops. ⭐ = dif
 | Anti-defaults | `81-anti-defaults` | ✅ | The good part of the genre, de-folklored |
 | Quality gates (CI) | `82-quality-gates` | ⭐ **gap** | axe/Lighthouse/Stylelint/visual-regression, real config |
 | Ethics + consent UI | `83-ethics-consent` | ⭐ **gap** | Dark-pattern taxonomy + GDPR/cookie consent symmetry |
-| Visual check (render → capture → critique) | `84-visual-check` + `scripts/visual-capture.mjs` | ⭐ **gap** | Browser in Docker, 390/1440 × light/dark/reduced, still-frame hero test, six-row grid, ≤3 rounds, "not visually verified" label |
+| Visual check (render → capture → critique) | `84-visual-check` + `scripts/visual-capture.mjs` | ⭐ **gap** | Browser in Docker, 390/1440 × light/dark/reduced, still-frame hero test (opacity, visibility, scale 0, clip, same colour; image/gradient = needs eyes), focus walk (2.4.7, 2.4.11), 320 px reflow, 200 % text, findings as `52` records, ≤3 rounds, no browser = pre-flight failed on I + "not visually verified" draft; fixtures in `tests/visual-check/` |
 | Brand kit | `90-brand-kit` | partial | Brand→tokens, voice, logo suite |
 | Presets | `presets/*` | ✅ (as separate skills) | Loadable directions, not separate installs |
 

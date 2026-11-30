@@ -13,9 +13,8 @@ taste-as-opinion.
 3. **Separate observation → impact → suggestion.** "The primary CTA and the secondary are the
    same weight (obs) → users can't tell the main action (impact) → make secondary a ghost
    button (suggestion)." Never just "change this".
-4. **Prioritize by severity.** P0 (a11y fail, broken flow) > P1 (confusing hierarchy, missing
-   state) > P2 (drift) > P3 (polish). Fix in that order. Definitions and the proof each finding
-   needs: `52-review-evidence.md`.
+4. **Prioritize by severity.** P0 → P3, fixed in that order. The scale is defined once, in
+   `52-review-evidence.md` §5, with the proof each finding needs; do not restate it here.
 
 ## The rubric (score each, note failures)
 
@@ -35,7 +34,7 @@ taste-as-opinion.
 
 ## Scoring (0–4 per dimension)
 
-Scores follow the findings that survived the falsification pass; they are not a separate
+Scores follow the findings that survived the counter-check (`52` §4); they are not a separate
 impression.
 
 | Score | Meaning |
@@ -44,7 +43,7 @@ impression.
 | 1 | A P1, no P0 |
 | 2 | P2s only |
 | 3 | P3s only |
-| 4 | Checked, `no supported finding` |
+| 4 | Checked, `nothing proven` |
 | `n/a` | Does not apply to this screen (no motion, no form) |
 | `unchecked` | Applies but could not be checked (needs a render, none available) |
 

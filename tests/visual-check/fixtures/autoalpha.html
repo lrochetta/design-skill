@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>autoAlpha hero</title>
+<style>
+:root { color-scheme: light dark; --bg: #fbfaf7; --fg: #1d1b18; --muted: #4a4640; --accent: #1f4fd1; --on-accent: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #16150f; --fg: #f1eee6; --muted: #c9c4b8; --accent: #9bb6ff; --on-accent: #10131c; } }
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+main { max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
+h1 { font-size: 2.25rem; line-height: 1.15; margin: 0 0 1rem; }
+p { color: var(--muted); max-width: 38rem; }
+a, button { color: var(--accent); }
+.cta { display: inline-block; padding: .75rem 1.25rem; border-radius: .5rem; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600; border: 0; font-size: 1rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+</style>
+
+</head>
+<body>
+<main><h1 id="t">Hidden until a script runs</h1><p id="s">Supporting line hidden with visibility only.</p><a class="cta" href="#go">Try it</a></main>
+<script>
+  // What a tween library's "from autoAlpha 0" leaves at rest before its timeline plays.
+  const t = document.getElementById('t'), s = document.getElementById('s');
+  t.style.opacity = '0'; t.style.visibility = 'hidden';
+  s.style.visibility = 'hidden';
+  setTimeout(() => { t.style.opacity = ''; t.style.visibility = ''; s.style.visibility = ''; }, 120000);
+</script>
+</body>
+</html>

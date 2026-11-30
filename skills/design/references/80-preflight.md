@@ -2,7 +2,8 @@
 
 Non-negotiable. A piece of UI is not done until it passes this. It is mechanical — each item is
 checkable, not a matter of taste. A failing pre-flight means the work is unfinished, regardless
-of how it looks. Fail closed: if you can't verify an item, treat it as failing.
+of how it looks. Fail closed: if you can't verify an item, treat it as failing. Work that fails
+only because it could not be verified may be handed over as a labelled draft, never as done.
 
 ## A. Foundations
 
@@ -87,7 +88,10 @@ of how it looks. Fail closed: if you can't verify an item, treat it as failing.
 
 - [ ] Rendered in a browser and captured: 390×844 and 1440×900, light, dark, reduced motion (`84`)
 - [ ] Still-frame test: the hero stands on its own with every animation off (`84`)
-- [ ] No P0/P1 left on the six-row grid after at most 3 rounds; or labelled "not visually verified"
+- [ ] Focus walk, 320 px reflow and 200 % text checks run with no flag left (`84`)
+- [ ] No P0/P1 (`52` §5) left on the critique grid after at most 3 rounds
+- [ ] No browser available: I **fails**. Report the pre-flight as failed on I and hand the work
+      over only as a draft labelled "not visually verified" (`84`)
 
 ## Sign-off
 

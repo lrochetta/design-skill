@@ -18,8 +18,8 @@ metadata:
 
 You are reviewing UI that already exists. Do not rebuild it. Report only what you can prove on
 this screen: every finding is a **rule id + proof it applies here + one fix**. Modules live at
-`../design/references/`; the finding format, proof standard, falsification pass and priorities
-are in `52-review-evidence.md` — load it for every review.
+`../design/references/`; the finding record, proof standard, counter-check and the one P0–P3
+scale are in `52-review-evidence.md` — load it for every review.
 
 ## Pick the mode
 
@@ -46,21 +46,23 @@ are in `52-review-evidence.md` — load it for every review.
    - Anti-defaults: `81-anti-defaults.md`; a tell is a finding only if the brief does not
      justify it.
 
-3. **Render pass.** When a browser is available, capture per `84-visual-check.md` and settle the
-   needs-render items with captures. Without one, they stay in the "needs a render" list with
-   the capture to take, and the report says "not visually verified".
+3. **Render pass.** When a browser is available, run `84-visual-check.md` (captures, still
+   frame, focus walk, 320 px reflow, 200 % text) and settle the needs-render items with it; its
+   flags become finding records. Without one, they stay in the "needs a render" list with the
+   check to run, and the report says "not visually verified".
 
 4. **Subjective pass** — goal fit, hierarchy, content, motion with `51-critique-rubric.md`. The
    same proof standard applies: point at the element and the rule, not at a feeling.
 
-5. **Falsification pass** (`52` §4). Reopen the source at every cited line and try to disprove
-   each finding. Keep, downgrade, merge or withdraw, with a one-line reason.
+5. **Counter-check** (`52` §4). Argue against each finding with its own sources: does the code
+   run, is it handled higher up, did the brief ask for it. Keep, downgrade, merge or withdraw,
+   with a one-line reason.
 
 6. **Rank and score.** Priorities P0–P3 (`52` §5). Score each `51` dimension 0–4, or `n/a` /
    `unchecked`, and give the rescaled total (`51`). Any P0 makes the verdict *fail*,
    whatever the total.
 
-7. **Report** (template below). If nothing survives step 5, write `no supported finding` and
+7. **Report** (template below). If nothing survives step 5, write `nothing proven` and
    list what was checked.
 
 8. **Hand-off.** When fixes are to be applied by another agent or later, write the plan with
@@ -69,7 +71,7 @@ are in `52-review-evidence.md` — load it for every review.
 ## File mode
 
 Scope: that file only (or the hunks of the diff). Load `52` and the modules its content touches.
-One line per finding, after the same falsification pass:
+One line per finding, after the same counter-check:
 
 ```text
 <path>:<line> [P<n>] <rule id> — "<exact quote>" — <why, one line> — fix: <code-level change>
@@ -77,7 +79,7 @@ One line per finding, after the same falsification pass:
 
 The fix is a replacement snippet or an exact edit, not advice. Accessibility findings are all
 listed. Items the file cannot prove (rendered contrast, focus obscured, reflow) go on one closing
-line `needs render: …`. No scores, no top 3. Empty result: `no supported finding`.
+line `needs render: …`. No scores, no top 3. Empty result: `nothing proven`.
 
 ## Report template (screen mode)
 
@@ -97,7 +99,7 @@ F1 [P1] 35:no-results — src/orders/list.html:42
 - <check> — capture to take: <viewport, theme, state>
 ### Scores
 | Dimension | 0–4 / n/a / unchecked | Driving finding |
-### Withdrawn after falsification
+### Withdrawn by the counter-check
 - F<n> — <reason>
 ### Top 3 changes
 ```

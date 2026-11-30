@@ -128,7 +128,7 @@ Load a file when its trigger matches. One level deep, relative paths.
 | 41 | `41-motion-web.md` | View transitions, scroll-driven, GSAP/Framer, perf budgets |
 | 50 | `50-ux-research-flows.md` | Personas, JTBD, user flows, IA, Nielsen heuristics |
 | 51 | `51-critique-rubric.md` | Running a structured design critique; 0–4 scoring |
-| 52 | `52-review-evidence.md` | Any review: finding format, proof, falsification, P0–P3 |
+| 52 | `52-review-evidence.md` | Any review: finding record, proof, counter-check, the P0–P3 scale |
 | 53 | `53-fix-handoff.md` | Handing review fixes to another agent (base commit, keep-list, stop conditions) |
 | 60 | `60-ux-writing.md` | Microcopy, error messages, button/label copy, tone |
 | 61 | `61-i18n-rtl.md` | Internationalization, RTL, pseudo-localization |
@@ -140,7 +140,7 @@ Load a file when its trigger matches. One level deep, relative paths.
 | 81 | `81-anti-defaults.md` | Avoiding the "AI slop" tells; forbidden defaults |
 | 82 | `82-quality-gates.md` | axe / Lighthouse / CWV / visual regression / DS drift |
 | 83 | `83-ethics-consent.md` | Dark-pattern avoidance + cookie/GDPR consent UI |
-| 84 | `84-visual-check.md` | **Before delivering any UI** — render, capture, critique, fix (≤3 rounds) |
+| 84 | `84-visual-check.md` | **Before delivering any UI** — render, capture, focus walk, 320 px reflow, 200 % text, critique, fix (≤3 rounds) |
 | 90 | `90-brand-kit.md` | Brand identity, logo, voice, brand kit |
 
 ---
@@ -154,8 +154,8 @@ regardless of how it looks.
 
 Then look at what you built: `references/84-visual-check.md`. Render it in a browser (Docker,
 on a server or in CI), capture mobile and desktop, light, dark and reduced motion, critique the
-captures, fix every P0/P1, at most 3 rounds. No browser available: say so and label the work
-"not visually verified".
+captures, fix every P0/P1, at most 3 rounds. No browser available: the pre-flight fails on I;
+say so, and hand the work over only as a draft labelled "not visually verified".
 
 ---
 

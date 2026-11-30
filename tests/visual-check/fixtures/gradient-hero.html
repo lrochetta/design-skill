@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient hero</title>
+<style>
+:root { color-scheme: light dark; --bg: #fbfaf7; --fg: #1d1b18; --muted: #4a4640; --accent: #1f4fd1; --on-accent: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #16150f; --fg: #f1eee6; --muted: #c9c4b8; --accent: #9bb6ff; --on-accent: #10131c; } }
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+main { max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
+h1 { font-size: 2.25rem; line-height: 1.15; margin: 0 0 1rem; }
+p { color: var(--muted); max-width: 38rem; }
+a, button { color: var(--accent); }
+.cta { display: inline-block; padding: .75rem 1.25rem; border-radius: .5rem; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600; border: 0; font-size: 1rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.hero { background: linear-gradient(135deg, #0b1a3a, #3a0b2e); color: #fff; padding: 4rem 1.5rem; }
+.hero p { color: #e9e6f5; }
+.shine { background: linear-gradient(90deg, #ffd27a, #ff8fb1); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 1.5rem; font-weight: 700; }
+</style>
+
+</head>
+<body>
+<section class="hero"><h1>Ship calmer releases</h1><p class="shine">Now with gradient-clipped text</p><p>White text on a dark gradient: needs eyes, not a P0.</p><a class="cta" href="#go" style="background:#fff;color:#0b1a3a">Get started</a></section>
+<main><p>Body copy on the page background.</p></main>
+</body>
+</html>

@@ -1,62 +1,57 @@
-# 53 — Fix hand-off plan
+# 53 — Fix hand-off plan (a work order)
 
-A plan another agent can execute cold: no access to the review conversation, only this plan and
-the repository. Written by `design-review` (or `redesign`) after the falsification pass, for the
-findings the user chose to fix. If a field cannot be filled, the plan is not ready.
+Written by `design-review` (or `redesign`) after the counter-check (`52` §4), for the findings
+the user chose to fix. The executor is another agent that has never seen the review: it has the
+repository and this order, nothing else. A field you cannot fill means the order is not ready.
 
-## Rules
+## Principles
 
-- One plan per base commit. The executor checks the base first; a moved base on a touched file
-  is a stop.
-- Evidence travels with the plan: copy the quote and `path:line`, never "see review".
-- Reuse existing tokens by name. A fix that needs a new token or a new visual decision is not an
-  executor task: it is a stop.
-- The keep-list is as binding as the fix list.
-- Validation runs where the project runs its tests (its CI or remote test host, in a container),
-  not on the reviewer's machine.
+- **Pinned.** The order names its base commit. If a file in scope moved since, the executor
+  halts instead of adapting.
+- **Self-carrying.** Quotes and `path:line` are copied into the order; "see the review" is not
+  evidence.
+- **No new design.** Fixes reuse existing tokens by name. A fix that needs a new token, a new
+  component or a visual choice goes back to the reviewer, not to the executor.
+- **Protected things are scope too.** The do-not-touch list binds as hard as the edits.
+- **Remote validation.** Checks run where the project runs its tests (CI or its test host, in a
+  container), never on the reviewer's machine.
 
 ## Template
 
 ```markdown
-# Fix plan — <screen or feature> — <date>
+# Work order — <screen or feature> — <YYYY-MM-DD>
 
-## Base
-- Repository / branch: <repo> / <branch>
-- Base commit: <full SHA>   (executor: `git rev-parse HEAD` must match, or no touched file may differ)
-- Files in scope: <path>, <path>   (nothing outside this list changes)
+| Pinned to | <repo> @ <branch>, commit <full SHA> |
+|---|---|
+| May edit | <path>, <path> (nothing else) |
+| Must not change | content: <figures, labels, actions, states from the inventory> · structure: <URLs, heading text, ids/classes used by tests, analytics, anchors> · behaviour: <keyboard paths, focus order, reduced-motion variant, what already passes> |
 
-## Fixes (priority order)
-### F<n> [P<0-3>] <rule id> — <path:line>
-- Evidence: `<exact quote at base commit>` | capture <file, viewport, region> | <tool rule + selector>
-- Why it applies: <one line>
-- Change: <exact edit: replace X with Y; markup, CSS, or copy>
-- Tokens reused: <--token-name, --token-name>   (no new raw values)
-- Verify: <grep that must return nothing | axe rule that must pass | capture to retake>
+## Step 0 — confirm the ground
+`git rev-parse HEAD` equals the pinned SHA, or `git diff <SHA> -- <May edit paths>` is empty.
 
-## Keep-list (must not change)
-- Content: <figures, labels, actions, states listed in the screen inventory>
-- Structure: <URLs, heading text, ids/classes used by tests, analytics or anchors>
-- Behaviour: <keyboard paths, focus order, reduced-motion variant, things that already pass>
+## Step 1 — edits, in this order
+| # | P | Rule id | At | Evidence (quoted) | Edit | Tokens used | Done when |
+|---|---|---|---|---|---|---|---|
+| F<n> | P<0-3> | <AD-… / PF-… / module:slug> | <path:line> | `<exact text at SHA>` or capture <file, viewport, region> | <replace X with Y> | <--token> | <grep empty / axe rule passes / recapture shows Z> |
 
-## Validation
-- Command: <one command, e.g. docker run --rm -v "$PWD":/w -w /w <image> npm test -- <spec>>
+## Step 2 — prove it
+- Run: <one command, e.g. docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/w -w /w <image> npm test -- <spec>>
 - Accessibility: <axe on <urls>, tags wcag2a/aa, wcag21aa, wcag22aa: zero serious/critical>
-- Render: <captures per 84-visual-check: viewports, theme, reduced motion>
-- Done when: every Verify line passes, no new violation, the keep-list is intact.
+- Render: <84 captures and checks to rerun: viewports, theme, reduced motion, focus/reflow/zoom>
+- Finished when every "Done when" cell holds, nothing new is flagged, the "Must not change" row is intact.
 
-## Stop conditions (stop, change nothing more, report)
-- Base commit mismatch on a file in scope.
-- A quoted line is not found where the plan says.
-- A fix needs a new token, a new component or a design choice.
-- A change would touch a file outside scope or an item on the keep-list.
-- Validation fails twice for the same fix, or an accessibility check regresses.
+## Halt and hand back if
+- Step 0 fails, or a quoted text is not at its `path:line`.
+- An edit needs a new token, component or design decision.
+- An edit would reach a file outside "May edit" or an item in "Must not change".
+- The same edit fails Step 2 twice, or an accessibility check gets worse.
 
-## Report back
-- Commit SHA, per-fix status (done / stopped + reason), validation output (summary + exit code).
+## Return note
+Commit SHA · each F<n>: done, or halted + why · Step 2 output (summary and exit code).
 ```
 
 ## Framework notes
 
-The plan is stack-neutral: the "Change" line names the file the stack actually renders from
-(a React or Vue component, a Svelte file, a PHP or Jinja template, an htmx partial, plain HTML).
-For server templates, quote the template, not the rendered HTML.
+The order is stack-neutral: the "At" cell names the file the stack actually renders from (a React
+or Vue component, a Svelte file, a PHP or Jinja template, an htmx partial, plain HTML). For
+server templates, quote the template, not the rendered HTML.

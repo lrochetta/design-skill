@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus under a sticky header</title>
+<style>
+:root { color-scheme: light dark; --bg: #fbfaf7; --fg: #1d1b18; --muted: #4a4640; --accent: #1f4fd1; --on-accent: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #16150f; --fg: #f1eee6; --muted: #c9c4b8; --accent: #9bb6ff; --on-accent: #10131c; } }
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+main { max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
+h1 { font-size: 2.25rem; line-height: 1.15; margin: 0 0 1rem; }
+p { color: var(--muted); max-width: 38rem; }
+a, button { color: var(--accent); }
+.cta { display: inline-block; padding: .75rem 1.25rem; border-radius: .5rem; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600; border: 0; font-size: 1rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+header { position: sticky; top: 0; z-index: 2; height: 6rem; background: var(--bg); border-bottom: 1px solid var(--muted); padding: 1rem 1.5rem; }
+.skip { position: absolute; left: -9999px; }
+.bare:focus { outline: none; }
+main li { margin: .9rem 0; }
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><strong>Docs</strong></header>
+<main id="main"><h1>Reference</h1><p><a class="bare" href="#x">A link whose focus style was removed</a></p><ul>
+<li><a href="#s1">Section 1</a></li>
+<li><a href="#s2">Section 2</a></li>
+<li><a href="#s3">Section 3</a></li>
+<li><a href="#s4">Section 4</a></li>
+<li><a href="#s5">Section 5</a></li>
+<li><a href="#s6">Section 6</a></li>
+<li><a href="#s7">Section 7</a></li>
+<li><a href="#s8">Section 8</a></li>
+<li><a href="#s9">Section 9</a></li>
+<li><a href="#s10">Section 10</a></li>
+<li><a href="#s11">Section 11</a></li>
+<li><a href="#s12">Section 12</a></li>
+<li><a href="#s13">Section 13</a></li>
+<li><a href="#s14">Section 14</a></li>
+<li><a href="#s15">Section 15</a></li>
+<li><a href="#s16">Section 16</a></li>
+<li><a href="#s17">Section 17</a></li>
+<li><a href="#s18">Section 18</a></li>
+<li><a href="#s19">Section 19</a></li>
+<li><a href="#s20">Section 20</a></li>
+<li><a href="#s21">Section 21</a></li>
+<li><a href="#s22">Section 22</a></li>
+<li><a href="#s23">Section 23</a></li>
+<li><a href="#s24">Section 24</a></li>
+<li><a href="#s25">Section 25</a></li>
+<li><a href="#s26">Section 26</a></li>
+<li><a href="#s27">Section 27</a></li>
+<li><a href="#s28">Section 28</a></li>
+<li><a href="#s29">Section 29</a></li>
+<li><a href="#s30">Section 30</a></li>
+<li><a href="#s31">Section 31</a></li>
+<li><a href="#s32">Section 32</a></li>
+<li><a href="#s33">Section 33</a></li>
+<li><a href="#s34">Section 34</a></li>
+<li><a href="#s35">Section 35</a></li>
+<li><a href="#s36">Section 36</a></li>
+</ul></main>
+</body>
+</html>

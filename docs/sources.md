@@ -21,6 +21,12 @@ authors and primary specs over stars.
 | contains-studio/agents | — | full state coverage (default/hover/…/empty/error) | — |
 | nextlevelbuilder/ui-ux-pro-max | MIT | taste-as-retrieval architecture idea | — |
 
+**Inspirations (ideas only; no text, code, rubric wording or examples taken):** pbakaus/impeccable
+(Apache-2.0) and pbakaus/radiant (MIT) for the idea of rendering and critiquing one's own output;
+ibelick/skills `improve-ui` (MIT) for the idea that a review finding needs proof and a plan an
+outside agent can carry out. The rules, checks, wording and scripts in `52`, `53` and `84` are
+Atelier's own, grounded in the primary sources below.
+
 ## Accessibility (primary)
 
 - WCAG 2.2 (W3C Rec) — the 2.2 additions: 2.4.11, 2.4.13, 2.5.7, 2.5.8, 3.2.6, 3.3.7, 3.3.8;
@@ -65,7 +71,10 @@ authors and primary specs over stars.
   emulation, screenshots, official Docker image); W3C Layout Instability API (`layout-shift`
   entries) and the web.dev CLS definition (largest session window, 1 s gap, 5 s cap); W3C
   Largest Contentful Paint API; WCAG 2.2 relative luminance and contrast ratio (1.4.3, 1.4.11);
-  MDN `prefers-color-scheme`, `prefers-reduced-motion`, `Document.getAnimations()`.
+  MDN `prefers-color-scheme`, `prefers-reduced-motion`, `Document.getAnimations()`. Focus walk,
+  reflow and text zoom: WCAG 2.2 Understanding docs for 2.4.7 Focus Visible, 2.4.11 Focus Not
+  Obscured (Minimum), 1.4.10 Reflow (320 CSS px) and 1.4.4 Resize Text (200 %); MDN
+  `Document.elementFromPoint()`, `scroll-padding`, `clip-path`, `visibility`.
 
 ## Multi-CLI loading (primary)
 

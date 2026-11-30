@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo hero</title>
+<style>
+:root { color-scheme: light dark; --bg: #fbfaf7; --fg: #1d1b18; --muted: #4a4640; --accent: #1f4fd1; --on-accent: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #16150f; --fg: #f1eee6; --muted: #c9c4b8; --accent: #9bb6ff; --on-accent: #10131c; } }
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+main { max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
+h1 { font-size: 2.25rem; line-height: 1.15; margin: 0 0 1rem; }
+p { color: var(--muted); max-width: 38rem; }
+a, button { color: var(--accent); }
+.cta { display: inline-block; padding: .75rem 1.25rem; border-radius: .5rem; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600; border: 0; font-size: 1rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.hero { position: relative; min-height: 26rem; padding: 4rem 1.5rem; color: #fff; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero .copy { position: relative; }
+.hero p { color: #f2f2f2; }
+.card { margin: 1.5rem; padding: 2rem; color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='8' height='8' fill='%23203040'/%3E%3C/svg%3E"); }
+</style>
+
+</head>
+<body>
+<section class="hero"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect width='16' height='9' fill='%23182430'/%3E%3C/svg%3E">
+<div class="copy"><h1>Field notes from the coast</h1><p>White text over a photograph.</p></div></section>
+<div class="card"><p style="color:#fff">White text on a background image.</p></div>
+</body>
+</html>
