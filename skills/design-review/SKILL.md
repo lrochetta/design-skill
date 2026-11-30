@@ -11,7 +11,7 @@ description: >
 license: MIT
 metadata:
   project: atelier
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Design review — audit an existing interface, with proof

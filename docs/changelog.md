@@ -1,5 +1,24 @@
 # Changelog — Atelier
 
+## 2026-12-01 — v0.5.0 (Atelier moves right)
+
+- **`42-motion-craft`**: one decision table for CSS, WAAPI, Motion and GSAP, usable in any stack;
+  the lifecycle rule (create after mount, cancel on teardown, scope to a root) for plain HTML,
+  htmx, server templates, React, Vue and Svelte; interruption from the current state; triggered vs
+  scroll-coupled effects.
+- **Springs as CSS tokens (`40`)**: defined by visual duration and bounce, exported as `linear()`
+  with a `cubic-bezier()` fallback by our own generator (`tools/spring-linear.mjs`); bounce limits,
+  exits shorter than entries and never bouncing, a capped stagger.
+- **Reduced motion replaces, it does not kill (`23`)**: movement becomes a short fade; hover only
+  for fine pointers; press usable from the keyboard; no scroll hijacking.
+- **`43-accents` + `43-accents-recipes`**: an accent budget tied to the MOTION dial (none on dense
+  product surfaces, forms, settings, tables, errors, billing, danger zones) and 8 vetted accents in
+  plain CSS/JS with reduced-motion and no-JS fallbacks; demo pages and `evidence.json` (CLS, console,
+  requests, axe) in `docs/demos/accents/`.
+- **New anti-defaults (`81`)** with stable `AD-*` ids, mechanical motion checks `PF-MOTION-*` in
+  `80`, Stylelint and runtime probe in `82` §6; GSAP licence note (free with plugins, not open
+  source, Webflow no-code clause) in `41`.
+
 ## 2026-11-30 — v0.4.0 (Atelier sees and proves)
 
 - **Visual check (`84-visual-check`, `scripts/visual-capture.mjs`)**: render what was built in a
