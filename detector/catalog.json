@@ -251,80 +251,67 @@
     "PF-COLOR-TOKENS": {
       "source": "80-preflight.md",
       "mode": "detected",
-      "title": "Colors are OKLCH semantic tokens, no raw hex/rgb",
-      "proposed": true
+      "title": "Colors are OKLCH semantic tokens, no raw hex/rgb"
     },
     "PF-TYPE-DISCIPLINE": {
       "source": "80-preflight.md",
       "mode": "detected",
-      "title": "Two font families at most, fixed scale",
-      "proposed": true
+      "title": "Two font families at most, fixed scale"
     },
     "PF-SPACE-SCALE": {
       "source": "80-preflight.md",
       "mode": "detected",
-      "title": "Spacing on the 4px scale, gap not space-*",
-      "proposed": true
+      "title": "Spacing on the 4px scale, gap not space-*"
     },
     "PF-A11Y-SEMANTIC": {
       "source": "80-preflight.md",
       "mode": "detected",
-      "title": "Semantic HTML; widgets from headless libs",
-      "proposed": true
+      "title": "Semantic HTML; widgets from headless libs"
     },
     "PF-A11Y-KEYBOARD": {
       "source": "80-preflight.md",
       "mode": "detected",
-      "title": "Keyboard operable, logical order, focus visible",
-      "proposed": true
+      "title": "Keyboard operable, logical order, focus visible"
     },
     "PF-A11Y-NAMES": {
       "source": "80-preflight.md",
       "mode": "detected",
-      "title": "Inputs labelled, icon buttons named",
-      "proposed": true
+      "title": "Inputs labelled, icon buttons named"
     },
     "PF-A11Y-REFLOW": {
       "source": "80-preflight.md",
       "mode": "detected",
-      "title": "Reflow at 320px, zoom to 200%",
-      "proposed": true
+      "title": "Reflow at 320px, zoom to 200%"
     },
     "PF-A11Y-DOCUMENT": {
       "source": "80-preflight.md",
       "mode": "detected",
-      "title": "Headings, landmarks, html lang, image alt",
-      "proposed": true
+      "title": "Headings, landmarks, html lang, image alt"
     },
     "PF-ICON-SET": {
       "source": "80-preflight.md",
       "mode": "detected",
-      "title": "One SVG icon set, no icon font, no emoji icons",
-      "proposed": true
+      "title": "One SVG icon set, no icon font, no emoji icons"
     },
     "PF-COPY-ACTION-LABELS": {
       "source": "80-preflight.md",
       "mode": "detected",
-      "title": "Buttons name actions",
-      "proposed": true
+      "title": "Buttons name actions"
     },
     "PF-COPY-LINK-TEXT": {
       "source": "80-preflight.md",
       "mode": "detected",
-      "title": "Link text names its destination",
-      "proposed": true
+      "title": "Link text names its destination"
     },
     "PF-IMPL-CLS": {
       "source": "80-preflight.md",
       "mode": "detected",
-      "title": "Font CLS handled, images sized",
-      "proposed": true
+      "title": "Font CLS handled, images sized"
     },
     "PF-ETHICS-CONSENT": {
       "source": "80-preflight.md",
       "mode": "detected",
-      "title": "Consent symmetric, nothing pre-ticked",
-      "proposed": true
+      "title": "Consent symmetric, nothing pre-ticked"
     }
   }
 }

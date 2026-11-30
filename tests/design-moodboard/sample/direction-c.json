@@ -192,10 +192,10 @@
     }
   },
   "accent": {
-    "id": "glow-border",
+    "id": "A1",
     "slot": "card",
     "why": "Un seul atelier est mis en avant chaque semaine : la bordure le désigne sans ajouter de badge criard.",
-    "css": "/* glow-border (43-accents). Rest state = a still ring at full contrast; it turns once when motion is welcome. */\n@property --mb-angle { syntax: '<angle>'; inherits: false; initial-value: 40deg; }\n.mb-accent { position: relative; }\n.mb-accent::before {\n  content: \"\"; position: absolute; inset: -1px; padding: 2px; border-radius: inherit; pointer-events: none;\n  background: conic-gradient(from var(--mb-angle), var(--c-primary), transparent 28%, transparent 72%, var(--c-primary));\n  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);\n}\n@media (prefers-reduced-motion: no-preference) {\n  .mb-accent::before { animation: mb-turn 3.6s cubic-bezier(0.4, 0, 0.2, 1) 500ms 1; }\n}\n@keyframes mb-turn { to { --mb-angle: 400deg; } }"
+    "css": "/* A1 glowing border (43-accents-recipes). Reduced and rest state: the ring drawn, still. */\n:root { --accent-glow-turn: 3600ms; }\n@property --glow-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }\n.mb-accent { position: relative; isolation: isolate; }\n.mb-accent::before {\n  content: \"\"; position: absolute; inset: -1px; padding: 1.5px; border-radius: inherit; pointer-events: none;\n  background: conic-gradient(from var(--glow-angle), transparent 0 60%, var(--c-primary) 80%, transparent 96%);\n  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);\n  mask-clip: content-box, border-box; mask-composite: exclude;\n}\n@media (prefers-reduced-motion: no-preference) {\n  .mb-accent::before { animation: glow-turn var(--accent-glow-turn) linear 1; }\n}\n@keyframes glow-turn { to { --glow-angle: 360deg; } }"
   },
   "imagery": "Photos des soirées de la Halle (concerts, veillées, repas), lumière chaude, grain assumé, sujets de dos ou de profil quand les personnes n’ont pas donné leur accord ; vignettes au format 4:5, jamais de dégradé par-dessus le texte.",
   "voice": {

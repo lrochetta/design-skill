@@ -19,7 +19,7 @@
 //   --exclude <selectors>   extra elements to ignore (added to the third-party defaults)
 //   --max <n>               max sampled elements per role per page (default 40)
 
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const DEFAULT_EXCLUDE = [
@@ -290,6 +290,7 @@ async function main() {
   if (opts.out) writeFileSync(opts.out, json + '\n'); else process.stdout.write(json + '\n');
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+// realpath: an npm bin is a symlink, and import.meta.url is the resolved file.
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   main().catch((e) => { process.stderr.write(`extract-url: ${e.message}\n`); process.exit(1); });
 }

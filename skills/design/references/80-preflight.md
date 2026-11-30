@@ -7,22 +7,29 @@ only because it could not be verified may be handed over as a labelled draft, ne
 
 ## A. Foundations
 
-- [ ] Colors are OKLCH semantic tokens, no raw hex/rgb in components (`11`, `10`)
+- [ ] <!-- id: PF-COLOR-TOKENS --> Colors are OKLCH semantic tokens, no raw hex/rgb in components
+      (`11`, `10`)
 - [ ] Contrast: all text ≥4.5:1 (large ≥3:1), UI/graphics ≥3:1; checked with APCA/WCAG (`11`, `20`)
-- [ ] ≤2 font families, not Inter-by-default; type from a fixed scale; body measure 45–75ch (`12`)
-- [ ] Spacing on the 4px scale, no arbitrary px; `gap` not `space-*`; consistent rhythm (`13`)
+- [ ] <!-- id: PF-TYPE-DISCIPLINE --> ≤2 font families, not Inter-by-default; type from a fixed
+      scale; body measure 45–75ch (`12`)
+- [ ] <!-- id: PF-SPACE-SCALE --> Spacing on the 4px scale, no arbitrary px; `gap` not `space-*`;
+      consistent rhythm (`13`)
 - [ ] Radius from scale, nested corners concentric; ≤3 elevation levels, no heavy shadows (`14`)
 - [ ] If a fresh `DESIGN.md` exists: values use its tokens, or new ones are added with a ledger row (`design-memory`)
 
 ## B. Accessibility (blockers — any fail blocks delivery)
 
-- [ ] Semantic HTML; non-native widgets use headless libs implementing APG (`21`)
-- [ ] Full keyboard operability, logical tab order, no traps; focus visible (box-shadow ring) (`22`)
-- [ ] Every input labelled; icon buttons named; errors tied via `aria-describedby` (`20`, `33`)
+- [ ] <!-- id: PF-A11Y-SEMANTIC --> Semantic HTML; non-native widgets use headless libs
+      implementing APG (`21`)
+- [ ] <!-- id: PF-A11Y-KEYBOARD --> Full keyboard operability, logical tab order, no traps; focus
+      visible (box-shadow ring) (`22`)
+- [ ] <!-- id: PF-A11Y-NAMES --> Every input labelled; icon buttons named; errors tied via
+      `aria-describedby` (`20`, `33`)
 - [ ] Target size ≥24px (mobile ≥44px); info never by color alone (`20`)
-- [ ] Reflows at 320px, text to 200%, no h-scroll (`20`)
+- [ ] <!-- id: PF-A11Y-REFLOW --> Reflows at 320px, text to 200%, no h-scroll (`20`)
 - [ ] `prefers-reduced-motion` respected; nothing flashes >3×/s (`23`)
-- [ ] One `<h1>`, headings nest, landmarks present, `<html lang>` set, images have alt (`20`)
+- [ ] <!-- id: PF-A11Y-DOCUMENT --> One `<h1>`, headings nest, landmarks present, `<html lang>`
+      set, images have alt (`20`)
 - [ ] Focus not obscured by sticky UI; route changes move focus (`22`)
 
 ## C. States (the most-forgotten section)
@@ -46,14 +53,17 @@ only because it could not be verified may be handed over as a labelled draft, ne
 
 ## C2. Assets (if the UI uses icons/images)
 
-- [ ] Single icon set, SVG (not icon font); decorative `aria-hidden`, icon-buttons `aria-label` (`15`)
+- [ ] <!-- id: PF-ICON-SET --> Single icon set, SVG (not icon font); decorative `aria-hidden`,
+      icon-buttons `aria-label` (`15`)
 - [ ] Images purposeful (no filler/blob art), sized (no CLS), correct `alt`, art-directed (`16`, `81`)
 
 ## D. Content
 
-- [ ] Buttons name actions ("Create account", not "Submit"); labels sentence case (`60`)
+- [ ] <!-- id: PF-COPY-ACTION-LABELS --> Buttons name actions ("Create account", not "Submit");
+      labels sentence case (`60`)
 - [ ] Errors: cause + fix, no blame (`60`)
-- [ ] Plain language, consistent terms, link text describes destination (`60`)
+- [ ] <!-- id: PF-COPY-LINK-TEXT --> Plain language, consistent terms, link text describes
+      destination (`60`)
 - [ ] Strings externalized; layout survives ~40% expansion; logical props for RTL (`61`)
 
 ## E. Motion
@@ -87,7 +97,8 @@ Mechanical motion checks (how to run each one: `82` §6):
 ## F2. Ethics & consent (if the UI has choices, pricing, or tracking)
 
 - [ ] No dark pattern (opt-out as easy as opt-in; no confirmshaming; cancel ≤ signup depth) (`83`)
-- [ ] Consent UI: "Reject all" equals "Accept all"; no pre-consent tracking; no pre-ticked boxes (`83`)
+- [ ] <!-- id: PF-ETHICS-CONSENT --> Consent UI: "Reject all" equals "Accept all"; no pre-consent
+      tracking; no pre-ticked boxes (`83`)
 - [ ] Commerce: total incl. fees before payment; guest checkout; renewal terms explicit (`3B`)
 
 ## G. Implementation reality
@@ -95,7 +106,7 @@ Mechanical motion checks (how to run each one: `82` §6):
 - [ ] Real design-system package installed where named; not hand-recreated (`70`)
 - [ ] One component system, composed not re-styled per-primitive (`70`)
 - [ ] Native platform features (dialog/popover/anchor/view-transitions) with fallbacks (`71`)
-- [ ] Font-CLS handled; images sized; CWV within budget (`71`, `82`)
+- [ ] <!-- id: PF-IMPL-CLS --> Font-CLS handled; images sized; CWV within budget (`71`, `82`)
 - [ ] Design→code parity: no untokenized values that have tokens; all interaction states present (`73`)
 
 ## H. Responsive

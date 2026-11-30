@@ -196,10 +196,10 @@
     }
   },
   "accent": {
-    "id": "drawn-check",
+    "id": "A7",
     "slot": "success",
     "why": "Le geste de confirmation est le seul moment qui mérite un signe : la coche se trace une fois quand la réservation est validée.",
-    "css": "/* drawn-check (43-accents). Rest state = the drawn check; it only draws when motion is welcome. */\n@media (prefers-reduced-motion: reduce) { .mb-accent .mb-check { stroke-dashoffset: 0; } }\n@media (prefers-reduced-motion: no-preference) {\n  .mb-accent .mb-check { animation: mb-draw 420ms cubic-bezier(0.2, 0, 0, 1) 300ms backwards; }\n}\n@keyframes mb-draw { from { stroke-dashoffset: 1; } }"
+    "css": "/* A7 drawn check (43-accents-recipes). Reduced and rest state: the check drawn. */\n@media (prefers-reduced-motion: no-preference) {\n  .mb-accent .mb-check { animation: check-draw var(--dur) var(--ease) 1 backwards; }\n}\n@keyframes check-draw { from { stroke-dashoffset: 1; } }"
   },
   "imagery": "Photos du lieu et des voisins en situation (atelier, repas, répétition), cadrées serré, lumière naturelle, jamais de banque d’images ; un aplat vert ou papier derrière les titres plutôt qu’une photo plein écran.",
   "voice": {

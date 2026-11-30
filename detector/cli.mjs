@@ -8,7 +8,7 @@
 // Exit codes: 0 clean; 2 findings (or stale/expired/invalid waivers with --strict-waivers);
 // 1 usage or internal error.
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checks } from './rules.mjs';
@@ -75,7 +75,8 @@ function usage() {
   ].join('\n');
 }
 
-const invoked = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+// realpath: an npm bin is a symlink, and import.meta.url is the resolved file.
+const invoked = process.argv[1] && realpathSync(resolve(process.argv[1])) === fileURLToPath(import.meta.url);
 if (invoked) {
   try { process.exitCode = main(process.argv.slice(2)); }
   catch (e) { process.stderr.write('atelier-detect: ' + e.message + '\n'); process.exitCode = 1; }

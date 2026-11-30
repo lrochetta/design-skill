@@ -53,7 +53,7 @@ What Atelier covers, and where the existing "taste skill" genre stops. ⭐ = dif
 | Anti-defaults | `81-anti-defaults` | ✅ | The good part of the genre, de-folklored |
 | Quality gates (CI) | `82-quality-gates` | ⭐ **gap** | axe/Lighthouse/Stylelint/visual-regression, real config |
 | Atelier detector | `detector/` + `82` §7 | ⭐ **gap** | 30 source checks tied to `AD-`/`PF-` ids, JSON + SARIF, exit 2, inline waivers with stale report; fixtures per check |
-| Steering verbs | `steer/{bolder,quieter,distill,harden,clarify,adapt}` | partial | Aim, moves, checks that must still pass, limits |
+| Steering verbs | `steer/README.md` (routed by one row) + `steer/{bolder,quieter,distill,harden,clarify,adapt}` | partial | Aim, moves, checks that must still pass, limits |
 | Context size budget | `scripts/budgets.json` | ⭐ rare | Per-file byte budget checked in CI |
 | Ethics + consent UI | `83-ethics-consent` | ⭐ **gap** | Dark-pattern taxonomy + GDPR/cookie consent symmetry |
 | Visual check (render → capture → critique) | `84-visual-check` + `scripts/visual-capture.mjs` | ⭐ **gap** | Browser in Docker, 390/1440 × light/dark/reduced, still-frame hero test (opacity, visibility, scale 0, clip, same colour; image/gradient = needs eyes), focus walk (2.4.7, 2.4.11), 320 px reflow, 200 % text, findings as `52` records, ≤3 rounds, no browser = pre-flight failed on I + "not visually verified" draft; fixtures in `tests/visual-check/` |

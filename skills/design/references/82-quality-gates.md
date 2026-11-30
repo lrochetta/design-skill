@@ -1,8 +1,7 @@
 # 82 — Quality gates (automate the checkable)
 
-Taste enforcement is a bottleneck: an agent generates faster than a human reviews. Move the
-mechanical checks into CI so review focuses on judgment. Everything here is real tooling with
-real config. Versions are mid-2026 — verify before pinning.
+An agent generates faster than a human reviews: move the mechanical checks into CI so review
+spends its time on judgment. Real tooling, real config; versions are mid-2026, verify before pinning.
 
 ## 1. Accessibility in CI (axe-core)
 
@@ -24,10 +23,8 @@ real config. Versions are mid-2026 — verify before pinning.
   disables the `region` rule for isolated components — page-level rules still need a full-page
   axe run.
 - Unit: `jest-axe` / `vitest-axe` (`toHaveNoViolations`). Cypress: `cypress-axe`.
-- **Real-world context** (why this matters): WebAIM Million 2026 found **95.9%** of home pages
-  had detectable WCAG failures, avg **56 errors/page**; low-contrast (83.9%) and missing alt/
-  labels dominate. Pages with ARIA averaged **~40% more** errors — reinforcing "no ARIA beats
-  bad ARIA" (`21`).
+- **Why:** WebAIM Million 2026: **95.9%** of home pages fail detectable WCAG checks (avg 56
+  errors), mostly contrast and missing alt/labels; pages with ARIA had ~40% more errors (`21`).
 
 ## 2. Lighthouse / Core Web Vitals
 
@@ -41,9 +38,8 @@ real config. Versions are mid-2026 — verify before pinning.
     "resource-summary:font:count": ["error", { "maxNumericValue": 2 }]
   }}}}
   ```
-  Levels `off|warn|error`. Note LHCI bundles an older LH; font-perf audit id migrated
-  `font-display` → `font-display-insight`. Budgets left LH core in v12 — use LHCI's
-  `assert.budgetsFile` (KB in the budget file, **bytes** in inline `resource-summary:*`).
+  LHCI bundles an older LH (audit `font-display` became `font-display-insight`). Budgets left LH
+  core in v12: use `assert.budgetsFile` (KB there, **bytes** in inline `resource-summary:*`).
 - **CWV targets** (design constraints): LCP ≤2.5s, INP ≤200ms, **CLS ≤0.1**. Font swaps and
   unsized images count toward CLS (`71`).
 - Alternatives: **pa11y-ci** (`standard: WCAG2AA`, `threshold` per-URL, runners htmlcs+axe),
@@ -75,14 +71,12 @@ There is **no generic "design-tokens" lint plugin** in 2026 — assemble it:
   (default) + `caret: 'hide'` + `reducedMotion: 'reduce'` context for determinism; `maxDiffPixelRatio`
   / `threshold` (YIQ, default 0.2) to tune; `--update-snapshots` to refresh. Use `page.clock` to
   freeze time-based UI.
-- **Chromatic** (Storybook, hosted): `diffThreshold` (0.063 default), auto-pauses animations,
-  TurboSnap (`--only-changed`) to bill only changed stories. Free 5k snapshots/mo.
-- **Argos** (open-core, Playwright/Storybook): `stabilize` on by default (pauses gifs, hides
-  carets, waits for fonts/images). Free 5k/mo.
-- Avoid dead tools: **Lost Pixel** (repo archived 2026-04), **Wraith** (archived), **BackstopJS**
-  (stale). **Percy** alive (BrowserStack). **reg-suit** alive (self-host + S3/GCS).
-- Determinism is the whole game: disable animations, hide carets, force reduced-motion, wait for
-  fonts/images, freeze the clock — or every run is a false positive.
+- **Chromatic** (Storybook, hosted): `diffThreshold` 0.063, pauses animations, TurboSnap
+  (`--only-changed`). **Argos** (open-core): `stabilize` on by default. Both free to 5k/mo.
+- Dead: **Lost Pixel** (archived 2026-04), **Wraith**, **BackstopJS** (stale). Alive: **Percy**,
+  **reg-suit** (self-host).
+- Determinism is the whole game (animations off, carets hidden, reduced motion, fonts/images
+  loaded, clock frozen), or every run is a false positive.
 
 ## 5. Component-usage / DS adoption
 

@@ -127,53 +127,38 @@ Load a file when its trigger matches. One level deep, relative paths.
 | 3A | `3A-ai-native-ui.md` | Chat, token streaming, agentic/tool UI, generative canvases |
 | 3B | `3B-commerce-checkout.md` | Pricing, cart, checkout, payment, paywall/subscription |
 | 3C | `3C-settings-account.md` | Settings, preferences, account, billing, danger zone |
-| 3D | `3D-work-items.md` | Alerts, tasks, approvals, notifications, deadlines, renewals, cost lines; back-office object screens |
+| 3D | `3D-work-items.md` | Alerts, tasks, approvals, deadlines, renewals, costs; back-office objects |
 | 40 | `40-motion-system.md` | Motion tokens (easing/duration), spring, choreography |
-| 41 | `41-motion-web.md` | View transitions, scroll-driven, GSAP/Motion, perf budgets, GSAP licence |
-| 42 | `42-motion-craft.md` | Picking CSS / WAAPI / Motion / GSAP; animation lifecycle in any stack; interruption; scroll triggered vs scrubbed |
-| 43 | `43-accents.md` | Any decorative accent (glow, sheen, spotlight, counter, headline reveal, shared element, marquee): budget by `MOTION` dial + catalogue index |
-| 43 | `43-accents-recipes.md` | Building one accent from the 43 catalogue: its full card and recipe (load only that card) |
+| 41 | `41-motion-web.md` | View transitions, scroll-driven, GSAP/Motion, perf budgets, licence |
+| 42 | `42-motion-craft.md` | CSS vs WAAPI vs Motion vs GSAP; lifecycle, interruption, triggered vs scrubbed |
+| 43 | `43-accents.md` | Any decorative accent (glow, sheen, counter, reveal, marquee): budget + catalogue |
+| 43 | `43-accents-recipes.md` | Building one catalogued accent (read only its card) |
 | 50 | `50-ux-research-flows.md` | Personas, JTBD, user flows, IA, Nielsen heuristics |
 | 51 | `51-critique-rubric.md` | Running a structured design critique; 0–4 scoring |
-| 52 | `52-review-evidence.md` | Any review: finding record, proof, counter-check, the P0–P3 scale |
-| 53 | `53-fix-handoff.md` | Handing review fixes to another agent (base commit, keep-list, stop conditions) |
+| 52 | `52-review-evidence.md` | Any review: finding record, proof, counter-check, P0–P3 |
+| 53 | `53-fix-handoff.md` | Handing review fixes to another agent |
 | 60 | `60-ux-writing.md` | Microcopy, error messages, button/label copy, tone |
 | 61 | `61-i18n-rtl.md` | Internationalization, RTL, pseudo-localization |
 | 70 | `70-component-libs.md` | Choosing shadcn/Radix/Base UI vs Mantine/Fluent/Carbon/Polaris |
-| 71 | `71-css-2026.md` | Tailwind v4, container queries, :has, cascade layers, popover API, anchor pos |
+| 71 | `71-css-2026.md` | Tailwind v4, container queries, :has, layers, popover, anchor |
 | 72 | `72-frameworks.md` | React 19 / Next / Vue / Svelte design-impl specifics |
 | 73 | `73-handoff-qa.md` | Design→code parity, token export, states-complete, codegen review |
 | 80 | `80-preflight.md` | **Before delivering any UI** — the pre-flight checklist |
-| 81 | `81-anti-defaults.md` | Avoiding the "AI slop" tells; forbidden defaults incl. motion/interaction bans (`AD-*` ids) |
-| 82 | `82-quality-gates.md` | axe / Lighthouse / CWV / visual regression / DS drift / motion lint + runtime probe |
+| 81 | `81-anti-defaults.md` | The "AI slop" tells and forbidden defaults (`AD-*` ids) |
+| 82 | `82-quality-gates.md` | CI gates: axe, Lighthouse/CWV, visual regression, token lint, motion, detector |
 | 83 | `83-ethics-consent.md` | Dark-pattern avoidance + cookie/GDPR consent UI |
-| 84 | `84-visual-check.md` | **Before delivering any UI** — render, capture, focus walk, 320 px reflow, 200 % text, critique, fix (≤3 rounds) |
+| 84 | `84-visual-check.md` | **Before delivering any UI** — render, capture, critique, fix (≤3 rounds) |
 | 90 | `90-brand-kit.md` | Brand identity, logo, voice, brand kit |
-| DM | `../design-memory/SKILL.md` | Read/write the project's `DESIGN.md` + `PRODUCT.md`; stale-context check |
-| MB | `../design-moodboard/SKILL.md` | No DESIGN.md and the look is open, or the user asks for directions / a moodboard: 3 token-built boards, captured, chosen one → DESIGN.md |
-
-### Steering verbs (push an existing design one way)
-
-Load **one** `references/steer/<verb>.md` when the ask is a direction, not a surface. Each gives
-the aim, the moves, what must still pass, and where to stop.
-
-| Verb | Ask sounds like |
-|---|---|
-| `bolder` | more punch, too bland, plus audacieux |
-| `quieter` | too busy, calm it down, plus sobre |
-| `distill` | simplify, too much, épure |
-| `harden` | edge cases, production ready, robust |
-| `clarify` | unclear wording, rewrite the copy |
-| `adapt` | make it work on mobile, responsive |
+| DM | `../design-memory/SKILL.md` | Read/write `DESIGN.md` + `PRODUCT.md`; staleness check |
+| MB | `../design-moodboard/SKILL.md` | Look still open, or directions / moodboard asked: 3 captured boards → DESIGN.md |
+| ST | `steer/README.md` | The ask is a direction (bolder, quieter, distill, harden, clarify, adapt): pick one verb |
 
 ---
 
 ## STEP 3 — Before you deliver (non-negotiable)
 
-Every piece of UI passes `references/80-preflight.md` before you call it done.
-It is mechanical: contrast ratios, font discipline, hero fit, motion justification,
-a11y basics, anti-default scan. A failing pre-flight means the work is not finished,
-regardless of how it looks. In CI, the detector checks the mechanical part (`82` §7).
+Every piece of UI passes `references/80-preflight.md` before you call it done. Each item is
+mechanical; a failing pre-flight means the work is not finished, however it looks. In CI, the detector checks the mechanical part (`82` §7).
 
 Then look at what you built: `references/84-visual-check.md`. Render it in a browser (Docker,
 on a server or in CI), capture mobile and desktop, light, dark and reduced motion, critique the
@@ -200,13 +185,11 @@ say so, and hand the work over only as a draft labelled "not visually verified".
 
 ## Declared scope (so nothing is silently missing)
 
-Covered in depth: foundations, accessibility, all common product surfaces (incl. AI-native,
-commerce, settings), motion, UX process, content/i18n, implementation, quality gates, brand,
-handoff/QA, ethics/consent. **Second-wave / lighter touch** (handle opportunistically, or say so
-when out of scope): design-system *governance* (contribution/versioning/deprecation), *measurement*
-(analytics/A-B/HEART), multi-brand theming at scale, notifications *channel strategy*, perceived-
-performance timing psychology (noted in `35`), spatial/3D/XR, sound/haptics, canvas/game UI. If a
-request centers on one of these, name the limit rather than pretending full coverage.
+In depth: foundations, accessibility, the common product surfaces, motion, UX process,
+content/i18n, implementation, quality gates, brand, handoff/QA, ethics/consent. **Lighter
+touch** (say so when a request centers on one): design-system governance, measurement
+(analytics, A/B), multi-brand theming at scale, notification channel strategy, spatial/3D/XR,
+sound/haptics, canvas/game UI.
 
 ## Honesty rules (do not violate)
 

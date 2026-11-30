@@ -12,7 +12,7 @@
 //
 // Spec format: ../references/direction-spec.md. Exit codes: 0 ok, 1 usage or crash, 2 a check failed.
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, realpathSync } from 'node:fs';
 import { resolve, join, dirname, basename, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -127,12 +127,13 @@ export function checkSpec(spec) {
   const acc = spec.accent;
   if (acc) {
     need(ACCENT_SLOTS.includes(acc.slot), 'accent.slot must be one of ' + ACCENT_SLOTS.join(', '));
-    need(acc.id && acc.why, 'accent: id (from 43-accents) and why (one sentence)');
+    need(/^A[1-8]$/.test(acc.id || '') && acc.why, 'accent: id (a card of 43-accents, A1-A8) and why (one sentence)');
     need(spec.dials && spec.dials.motion >= 4, 'accent: MOTION dial is ' + (spec.dials && spec.dials.motion) + '; the budget is 0 accents at MOTION <= 3 (43-accents)');
     const css = acc.css || '';
     need(/prefers-reduced-motion/.test(css), 'accent.css: no prefers-reduced-motion branch; write the reduced variant first');
     need(!/@import|url\(\s*['"]?(https?:)?\/\//i.test(css), 'accent.css: no external request');
     need(!/infinite/.test(css), 'accent.css: no infinite loop (WCAG 2.2.2); run once, under 5 s');
+    need(!literalTiming(css), 'accent.css: duration, delay and easing must be tokens (var(--dur), var(--ease), or a custom property set in :root), not ' + literalTiming(css) + ' (PF-MOTION-TOKENS)');
   }
   for (const f of spec.fonts || []) need(f.family && f.src, 'fonts[]: family and src (a local woff2 path)');
   return { ok: errors.length === 0, errors, warnings, pairs };
@@ -176,6 +177,17 @@ const ICONS = {
 };
 const icon = (k) => '<svg class="mb-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">' + ICONS[k] + '</svg>';
 
+// First literal time or easing in an animation/transition declaration, or null. Custom property
+// definitions (where token values live) and var() references are allowed.
+export function literalTiming(css) {
+  for (const m of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?:^|[;{\s])(?:animation|transition)(?:-[a-z-]+)?\s*:\s*([^;}]*)/g)) {
+    const v = m[1].replace(/var\([^)]*\)/g, '');
+    const hit = v.match(/(?:^|[\s,])(-?[\d.]+m?s)\b|cubic-bezier\([^)]*\)|steps\([^)]*\)|\bease(?:-in|-out|-in-out)?\b/);
+    if (hit) return (hit[1] || hit[0]).trim();
+  }
+  return null;
+}
+
 export function renderBoard(spec, { fontRoot = null, baseDir = '.', check = checkSpec(spec) } = {}) {
   const warnings = [];
   const c = spec.colors || {};
@@ -189,7 +201,9 @@ export function renderBoard(spec, { fontRoot = null, baseDir = '.', check = chec
   const elev = spec.elevation || {};
   const quick = spec.motion && spec.motion.quick ? spec.motion.quick : { duration: '150ms', timingFunction: 'ease-out' };
   const acc = spec.accent || null;
-  const slot = (name) => (acc && acc.slot === name ? ' mb-accent' : '');
+  // Ends the class value and adds the paint waiver id read by the runtime probe (82 §6); every
+  // call site closes the attribute with its own quote.
+  const slot = (name) => (acc && acc.slot === name ? ' mb-accent" data-motion-accent="' + esc(acc.id) : '');
   const fmt = (f) => {
     try { return new Intl.NumberFormat(spec.lang, f.currency ? { style: 'currency', currency: f.currency } : {}).format(f.value); } catch { return String(f.value); }
   };
@@ -494,6 +508,7 @@ async function main() {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+// realpath: an npm bin is a symlink, and import.meta.url is the resolved file.
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   main().catch((e) => { console.error('moodboard: ' + e.message); process.exit(1); });
 }

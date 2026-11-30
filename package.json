@@ -5,14 +5,18 @@
   "type": "module",
   "bin": {
     "design-skill": "bin/atelier.mjs",
-    "design-skill-detect": "detector/cli.mjs"
+    "design-skill-detect": "detector/cli.mjs",
+    "design-skill-moodboard": "skills/design-moodboard/scripts/moodboard.mjs",
+    "design-skill-extract": "skills/design-memory/scripts/extract-url.mjs",
+    "design-skill-capture": "skills/design/scripts/visual-capture.mjs"
   },
   "scripts": {
     "link:skills": "node bin/atelier.mjs link",
     "unlink:skills": "node bin/atelier.mjs unlink",
-    "test": "node --test test/detector.test.mjs test/coverage.test.mjs test/budgets.test.mjs",
+    "test": "node --test test/detector.test.mjs test/coverage.test.mjs test/budgets.test.mjs tests/design-moodboard/moodboard.test.mjs tests/design-memory/extract-url.test.mjs",
     "detect": "node detector/cli.mjs",
-    "check:budgets": "node scripts/check-budgets.mjs"
+    "check:budgets": "node scripts/check-budgets.mjs",
+    "test:visual": "sh tests/visual-check/run-docker.sh"
   },
   "keywords": [
     "agent-skills",

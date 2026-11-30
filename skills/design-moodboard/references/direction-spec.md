@@ -50,10 +50,14 @@ check then measures the rendered page, so a token and its rendering are both ver
 ## Accent
 
 `slot` is where the board shows it: `cta` (hero primary button), `headline` (hero title),
-`card` (the featured card), `success` (the success alert icon). `id` names the entry in
-`../../design/references/43-accents.md` and `css` carries that entry's recipe, scoped to
-`.mb-accent`. The check refuses an accent at MOTION 3 or less, a recipe without a
-`prefers-reduced-motion` branch, an `infinite` animation, or any external URL.
+`card` (the featured card), `success` (the success alert icon). `id` is the card number in
+`../../design/references/43-accents.md` (`A1`–`A8`); the board marks the element
+`data-motion-accent="<id>"` so the runtime probe applies that card's paint waiver. `css` carries
+the card's recipe from `43-accents-recipes.md`, scoped to `.mb-accent`; its timing reads tokens:
+the board's `var(--dur)` and `var(--ease)` (from `motion.quick`), or a long accent duration set
+once in `:root` as the recipe does. The check refuses an accent at MOTION 3 or less, an unknown
+`id`, a recipe without a `prefers-reduced-motion` branch, an `infinite` animation, a literal
+duration, delay or easing (`PF-MOTION-TOKENS`), or any external URL.
 
 ## Fonts
 

@@ -2,13 +2,13 @@
 //   node --test tests/design-moodboard/   (on the VPS or in CI, node:20 image)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, mkdtempSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import {
-  contrast, oklchToSrgb, parseOklch, checkSpec, renderBoard, specFromEvidence, toDesignMd, renderSheet, PAIRS,
+  contrast, oklchToSrgb, parseOklch, checkSpec, renderBoard, specFromEvidence, toDesignMd, renderSheet, PAIRS, literalTiming,
 } from '../../skills/design-moodboard/scripts/moodboard.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -75,6 +75,32 @@ test('accent budget: none at MOTION <= 3, reduced-motion branch, no loop, no net
   assert.match(errs, /external request/);
   const u = clone(sample('c')); u.accent.slot = 'table';
   assert.ok(checkSpec(u).errors.some((e) => e.startsWith('accent.slot')));
+});
+
+test('accents follow their 43 card: catalogue id, tokens only, paint waiver on the element', async () => {
+  for (const [id, card] of [['a', 'A7'], ['c', 'A1']]) {
+    const s = sample(id);
+    assert.equal(s.accent.id, card);
+    assert.deepEqual(checkSpec(s).errors, []);
+    const { html } = renderBoard(s, { baseDir: here });
+    assert.match(html, new RegExp('class="[^"]*mb-accent" data-motion-accent="' + card + '"'));
+    const dir = mkdtempSync(join(tmpdir(), 'mb-acc-'));
+    const page = join(dir, 'board.html');
+    writeFileSync(page, html);
+    const { scan } = await import('../../detector/engine.mjs');
+    const motion = scan([{ path: page }], { root: dir, today: '2026-12-01' }).findings
+      .filter((f) => ['missing-reduced-motion', 'layout-animation', 'animation-debug-markers'].includes(f.check));
+    assert.deepEqual(motion.map((f) => f.check + ': ' + f.message), [], 'detector motion findings on board ' + id);
+  }
+  const bad = clone(sample('c'));
+  bad.accent.id = 'glow-border';
+  assert.ok(checkSpec(bad).errors.some((e) => e.startsWith('accent: id')));
+  for (const css of ['.mb-accent{animation:x 420ms var(--ease) 1}', '.mb-accent{transition:opacity var(--dur) cubic-bezier(.2,0,0,1)}',
+    '.mb-accent{animation:x var(--dur) ease-out 300ms}']) {
+    const t = clone(sample('c')); t.accent.css = '@media (prefers-reduced-motion: no-preference){' + css + '}';
+    assert.ok(checkSpec(t).errors.some((e) => e.includes('PF-MOTION-TOKENS')), css);
+  }
+  assert.equal(literalTiming(':root{--accent-glow-turn:3600ms}.a{animation:t var(--accent-glow-turn) linear 1}'), null);
 });
 
 test('a board is self-contained, semantic, and escapes content', () => {
