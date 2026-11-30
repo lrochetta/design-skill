@@ -1,0 +1,20 @@
+{
+  "$comment": "Size budgets for files loaded into an agent's context. Keeps the router light: a task loads 1-3 modules. Bytes unless stated. A file without its own entry gets the default for its kind. skills/design/SKILL.md carries a transitional 12 KB budget: the target is 8 KB once the router is trimmed.",
+  "defaults": {
+    "reference": 6144,
+    "preset": 2560,
+    "steer": 2560,
+    "skill": {
+      "bytes": 8192,
+      "lines": 500
+    },
+    "agents": 8192
+  },
+  "files": {
+    "skills/design/references/80-preflight.md": 10240,
+    "skills/design/references/81-anti-defaults.md": 10240,
+    "skills/design/references/82-quality-gates.md": 10240,
+    "skills/design/references/43-accents-recipes.md": 12288,
+    "skills/design/SKILL.md": 12288
+  }
+}

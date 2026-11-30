@@ -1,0 +1,8 @@
+/* atelier-ignore inter-default -- brand guide 2026 mandates Inter (brief p.3) */
+body { font-family: "Inter", sans-serif; }
+/* atelier-ignore raw-color -- nothing to waive here any more */
+.a { color: var(--x); }
+/* atelier-ignore PF-COLOR-TOKENS until=2020-01-01 -- legacy widget, removal planned */
+.b { color: #123456; }
+/* atelier-ignore layout-animation */
+.c { transition: all 1s; }

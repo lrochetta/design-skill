@@ -149,6 +149,15 @@ Works on any stack: static checks read the CSS/JS sources, the runtime probe rea
   };
   ```
 
+## 7. Atelier detector (source checks tied to rule ids)
+`npx design-skill detect src --format sarif -o atelier.sarif` reads HTML, CSS, JSX/TSX, Vue,
+Svelte, Astro and server templates; no browser. 30 checks, each tied to `AD-`/`PF-` ids
+(`--list-rules`); `detector/catalog.json` says which ids stay manual and why. Exit 0 clean,
+2 on findings (`--fail-on error` to gate errors only). Upload the SARIF to code scanning.
+Waive in a comment, with a reason, optionally dated:
+`/* atelier-ignore AD-TYPE-DEFAULT-SANS until=2027-06-30 -- Inter is the brand face */`.
+Waivers that suppress nothing are reported as stale (`--strict-waivers` fails on them).
+
 ## Recommended minimum gate (any serious project)
 
 - [ ] `@axe-core/playwright` on key flows, gate serious+critical → zero
@@ -158,3 +167,4 @@ Works on any stack: static checks read the CSS/JS sources, the runtime probe rea
 - [ ] `better-tailwindcss` for class hygiene
 - [ ] Visual regression (Playwright/Chromatic/Argos) on core screens, deterministic config
 - [ ] Motion: Stylelint tokens rule + reduced-motion and debug greps + runtime loop probe (§6)
+- [ ] Atelier detector in CI, SARIF uploaded, no stale waivers (§7)

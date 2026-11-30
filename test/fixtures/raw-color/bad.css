@@ -1,0 +1,2 @@
+:root { --color-text: oklch(25% 0.02 260); }
+.card { color: #1a1a1a; background: rgb(255 255 255); }
