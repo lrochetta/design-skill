@@ -42,7 +42,7 @@ authors and primary specs over stars.
 - MDN: `Intl.NumberFormat`, `inert`, SVG `pathLength`, Web Animations.
 - web.dev metric definitions: CLS ignores shifts within 500 ms of user input; LCP ignores
   elements painted at opacity 0 until they become visible.
-- Recipes in `43` are our own; every one has a demo in `docs/demos/accents/` captured with
+- Recipes in `43-accents-recipes` are our own; every one has a demo in `docs/demos/accents/` captured with
   Playwright (Chromium) in normal and reduced motion.
 
 ## Design systems / component libs (primary, mid-2026)

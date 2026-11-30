@@ -34,7 +34,7 @@ What Atelier covers, and where the existing "taste skill" genre stops. ⭐ = dif
 | Work items / notifications / obligations | `3D-work-items` | ⭐ **gap** | One card per item, in-card actions, intent tokens, costs readable on the spot |
 | Motion system | `40-motion-system` | partial | Duration/easing tokens, springs, choreography |
 | Motion on web | `41-motion-web` | partial | View Transitions, scroll-driven, perf budget |
-| Accents (decorative motion) | `43-accents` | ⭐ **gap** | Budget tied to the MOTION dial, 8 vetted recipes with reduced-motion, cost and pass criteria; no-CLS micro-techniques |
+| Accents (decorative motion) | `43-accents` + `43-accents-recipes` | ⭐ **gap** | Budget tied to the MOTION dial, 8 vetted recipes with reduced-motion, cost and pass criteria; no-CLS micro-techniques |
 | UX research/flows | `50-ux-research-flows` | ⭐ **gap** | JTBD, flow mapping, Nielsen heuristics |
 | Critique rubric | `51-critique-rubric` | ⭐ rare | Obs→impact→suggestion, severity |
 | UX writing | `60-ux-writing` | partial | Action-named buttons, blameless errors |
