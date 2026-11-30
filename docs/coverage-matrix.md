@@ -34,6 +34,7 @@ What Atelier covers, and where the existing "taste skill" genre stops. ⭐ = dif
 | Work items / notifications / obligations | `3D-work-items` | ⭐ **gap** | One card per item, in-card actions, intent tokens, costs readable on the spot |
 | Motion system | `40-motion-system` | partial | Duration/easing tokens, springs, choreography |
 | Motion on web | `41-motion-web` | partial | View Transitions, scroll-driven, perf budget |
+| Motion craft | `42-motion-craft` | ⭐ **gap** | Engine table CSS→WAAPI→Motion→GSAP, mount/unmount lifecycle in any stack (htmx, server templates), interruption, triggered vs scrubbed scroll |
 | UX research/flows | `50-ux-research-flows` | ⭐ **gap** | JTBD, flow mapping, Nielsen heuristics |
 | Critique rubric | `51-critique-rubric` | ⭐ rare | Obs→impact→suggestion, severity |
 | UX writing | `60-ux-writing` | partial | Action-named buttons, blameless errors |
