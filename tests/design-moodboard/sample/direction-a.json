@@ -1,0 +1,215 @@
+{
+  "lang": "fr",
+  "format": 1,
+  "brief": "Site de réservation de la maison de quartier Halle : ateliers, salles, caution.",
+  "content": {
+    "card": {
+      "title": "Atelier réparation vélo",
+      "meta": "Samedi 13 décembre · 10:00 – 12:30 · Cour intérieure",
+      "body": "Apportez votre vélo : un bénévole vous montre comment régler freins et dérailleur. Outils fournis.",
+      "action": "Réserver ma place",
+      "secondary": "Voir le programme"
+    },
+    "field": {
+      "title": "Recevoir la confirmation",
+      "label": "Adresse e-mail",
+      "type": "email",
+      "value": "claire.martin@exemple.fr",
+      "invalid": "claire.martin.exemple.fr",
+      "hint": "Nous y envoyons le récapitulatif et le lien d’annulation.",
+      "errorTag": "erreur"
+    },
+    "table": {
+      "caption": "Réservations de la semaine",
+      "columns": [
+        "Salle",
+        "Date",
+        "Créneau",
+        "Places"
+      ],
+      "numeric": [
+        3
+      ],
+      "rows": [
+        [
+          "Grande salle",
+          "12 déc.",
+          "18:00 – 21:00",
+          "48 / 60"
+        ],
+        [
+          "Salle des Canuts",
+          "13 déc.",
+          "10:00 – 12:30",
+          "12 / 14"
+        ],
+        [
+          "Atelier bois",
+          "14 déc.",
+          "14:00 – 17:00",
+          "6 / 8"
+        ]
+      ]
+    },
+    "alerts": {
+      "words": {
+        "info": "Info",
+        "success": "Confirmé",
+        "warning": "Attention",
+        "danger": "Refusé"
+      },
+      "info": "Les inscriptions de janvier ouvrent le 15 décembre.",
+      "success": "Grande salle réservée le 12 décembre, 18:00.",
+      "warning": "Plus que 2 places pour l’atelier vélo.",
+      "danger": "Caution refusée par la banque. Essayez une autre carte ou réglez sur place."
+    },
+    "figures": [
+      {
+        "label": "habitants inscrits",
+        "value": 1284
+      },
+      {
+        "label": "ateliers ce mois-ci",
+        "value": 37
+      },
+      {
+        "label": "caution de salle",
+        "value": 50,
+        "currency": "EUR"
+      }
+    ],
+    "emptyHint": "Vos prochaines réservations s’afficheront ici."
+  },
+  "id": "a",
+  "name": "Affiche de quartier",
+  "read": "site de réservation associatif · voisins de 18 à 80 ans · affiche civique, typographie forte",
+  "differs": "Grosse typographie d’affiche, papier chaud et vert profond, angles presque droits, aucune ombre : la page se lit comme le panneau du hall.",
+  "dials": {
+    "variance": 7,
+    "motion": 4,
+    "density": 4
+  },
+  "colors": {
+    "surface": "oklch(0.972 0.016 88)",
+    "surface-raised": "oklch(0.995 0.006 88)",
+    "surface-sunken": "oklch(0.93 0.022 88)",
+    "text": "oklch(0.23 0.03 152)",
+    "text-muted": "oklch(0.44 0.03 152)",
+    "border": "oklch(0.86 0.02 100)",
+    "border-strong": "oklch(0.5 0.03 152)",
+    "primary": "oklch(0.43 0.1 152)",
+    "on-primary": "oklch(0.985 0.01 90)",
+    "focus": "oklch(0.5 0.17 260)",
+    "danger": "oklch(0.5 0.18 28)",
+    "success": "oklch(0.5 0.12 150)",
+    "warning": "oklch(0.58 0.13 65)",
+    "dark": {
+      "surface": "oklch(0.2 0.02 152)",
+      "surface-raised": "oklch(0.25 0.022 152)",
+      "surface-sunken": "oklch(0.17 0.02 152)",
+      "text": "oklch(0.95 0.015 90)",
+      "text-muted": "oklch(0.78 0.02 100)",
+      "border": "oklch(0.36 0.02 152)",
+      "border-strong": "oklch(0.66 0.03 140)",
+      "primary": "oklch(0.8 0.12 150)",
+      "on-primary": "oklch(0.2 0.03 152)",
+      "focus": "oklch(0.78 0.11 250)",
+      "danger": "oklch(0.75 0.14 28)",
+      "success": "oklch(0.78 0.13 150)",
+      "warning": "oklch(0.82 0.12 75)"
+    }
+  },
+  "typography": {
+    "display": {
+      "fontFamily": "Bricolage Grotesque, Arial Black, sans-serif",
+      "fontSize": "3.25rem",
+      "fontWeight": 800,
+      "lineHeight": 1.02,
+      "letterSpacing": "-0.02em"
+    },
+    "heading": {
+      "fontFamily": "Bricolage Grotesque, Arial, sans-serif",
+      "fontSize": "1.5rem",
+      "fontWeight": 700,
+      "lineHeight": 1.15
+    },
+    "body": {
+      "fontFamily": "Atkinson Hyperlegible, Verdana, sans-serif",
+      "fontSize": "1.125rem",
+      "fontWeight": 400,
+      "lineHeight": 1.55
+    },
+    "label": {
+      "fontFamily": "Atkinson Hyperlegible, Verdana, sans-serif",
+      "fontSize": "0.875rem",
+      "fontWeight": 700,
+      "lineHeight": 1.3,
+      "letterSpacing": "0.04em",
+      "textTransform": "uppercase"
+    },
+    "numeric": {
+      "fontFamily": "Atkinson Hyperlegible, Verdana, sans-serif",
+      "fontSize": "1rem",
+      "fontWeight": 700,
+      "lineHeight": 1.3
+    }
+  },
+  "fonts": [
+    {
+      "family": "Bricolage Grotesque",
+      "weight": 700,
+      "src": "@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2"
+    },
+    {
+      "family": "Bricolage Grotesque",
+      "weight": 800,
+      "src": "@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2"
+    },
+    {
+      "family": "Atkinson Hyperlegible",
+      "weight": 400,
+      "src": "@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2"
+    },
+    {
+      "family": "Atkinson Hyperlegible",
+      "weight": 700,
+      "src": "@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2"
+    }
+  ],
+  "rounded": {
+    "sm": "2px",
+    "md": "3px",
+    "lg": "4px"
+  },
+  "spacing": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "16px",
+    "lg": "28px",
+    "xl": "56px"
+  },
+  "elevation": {},
+  "motion": {
+    "quick": {
+      "duration": "140ms",
+      "timingFunction": "cubic-bezier(0.2, 0, 0, 1)"
+    }
+  },
+  "accent": {
+    "id": "drawn-check",
+    "slot": "success",
+    "why": "Le geste de confirmation est le seul moment qui mérite un signe : la coche se trace une fois quand la réservation est validée.",
+    "css": "/* drawn-check (43-accents). Rest state = the drawn check; it only draws when motion is welcome. */\n@media (prefers-reduced-motion: reduce) { .mb-accent .mb-check { stroke-dashoffset: 0; } }\n@media (prefers-reduced-motion: no-preference) {\n  .mb-accent .mb-check { animation: mb-draw 420ms cubic-bezier(0.2, 0, 0, 1) 300ms backwards; }\n}\n@keyframes mb-draw { from { stroke-dashoffset: 1; } }"
+  },
+  "imagery": "Photos du lieu et des voisins en situation (atelier, repas, répétition), cadrées serré, lumière naturelle, jamais de banque d’images ; un aplat vert ou papier derrière les titres plutôt qu’une photo plein écran.",
+  "voice": {
+    "button": "Réserver une salle",
+    "secondary": "Voir les ateliers",
+    "error": "Il manque le « @ » : vérifiez l’adresse, par exemple prenom@exemple.fr.",
+    "empty": "Aucune réservation pour l’instant",
+    "emptyAction": "Réserver une salle",
+    "tone": "Direct et chaleureux, tutoiement collectif évité : « vous », phrases courtes, verbes d’action.",
+    "headline": "La Halle, c’est vous qui la faites vivre.",
+    "lead": "Ateliers, salles et fêtes de quartier : réservez en deux minutes, annulez sans frais jusqu’à la veille."
+  }
+}

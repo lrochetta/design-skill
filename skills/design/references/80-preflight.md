@@ -12,6 +12,7 @@ only because it could not be verified may be handed over as a labelled draft, ne
 - [ ] ≤2 font families, not Inter-by-default; type from a fixed scale; body measure 45–75ch (`12`)
 - [ ] Spacing on the 4px scale, no arbitrary px; `gap` not `space-*`; consistent rhythm (`13`)
 - [ ] Radius from scale, nested corners concentric; ≤3 elevation levels, no heavy shadows (`14`)
+- [ ] If a fresh `DESIGN.md` exists: values use its tokens, or new ones are added with a ledger row (`design-memory`)
 
 ## B. Accessibility (blockers — any fail blocks delivery)
 

@@ -32,6 +32,9 @@ not a standard. Prefer the rule.
 Before writing any code or opinion, produce a **one-line design read** and set the dials.
 Do not skip this. It prevents the #1 failure mode: defaulting to a generic AI template.
 
+0. **Project memory.** If the product has a `DESIGN.md` or `PRODUCT.md`, read them with the
+   `design-memory` skill (`../design-memory/SKILL.md`) and state in one line whether each is fresh
+   or stale. Fresh tokens are the palette you build with; PRODUCT.md pre-fills the read and dials.
 1. Read `references/00-brief-read.md`. State in one line: *page kind · audience · aesthetic family*.
 2. Set the three **dials** (1–10). Infer from the brief; do not apply blind defaults.
 
@@ -59,6 +62,7 @@ Do not load modules you will not use — that is the whole point of the split.
 ```
 Is this a REVIEW / audit of existing UI?      → use the `design-review` skill instead.
 Is this a REFONTE / redesign of a live site?  → use the `redesign` skill instead.
+No look decided yet, or "moodboard" / options? → `design-moodboard` first, then come back.
 Otherwise (greenfield / new UI): continue.
 
 What surface am I building?
@@ -145,6 +149,8 @@ Load a file when its trigger matches. One level deep, relative paths.
 | 83 | `83-ethics-consent.md` | Dark-pattern avoidance + cookie/GDPR consent UI |
 | 84 | `84-visual-check.md` | **Before delivering any UI** — render, capture, focus walk, 320 px reflow, 200 % text, critique, fix (≤3 rounds) |
 | 90 | `90-brand-kit.md` | Brand identity, logo, voice, brand kit |
+| DM | `../design-memory/SKILL.md` | Read/write the project's `DESIGN.md` + `PRODUCT.md`; stale-context check |
+| MB | `../design-moodboard/SKILL.md` | No DESIGN.md and the look is open, or the user asks for directions / a moodboard: 3 token-built boards, captured, chosen one → DESIGN.md |
 
 ---
 

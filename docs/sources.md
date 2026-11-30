@@ -71,6 +71,9 @@ Atelier's own, grounded in the primary sources below.
 ## Tooling (primary, mid-2026)
 
 - Tokens: W3C DTCG (stable 2025.10); Style Dictionary 5.x.
+- Design memory: open DESIGN.md format (google-labs-code/design.md `docs/spec.md`, version `alpha`:
+  YAML tokens + canonical sections); CSS Color 4 (OKLab/OKLCH conversion); CSSOM
+  (`getComputedStyle`, `CSSStyleSheet.replaceSync`) for URL-mode agreement checks.
 - Lint: Stylelint 17 + `stylelint-declaration-strict-value` + `stylelint-value-no-unknown-custom-properties`;
   `eslint-plugin-better-tailwindcss`. No generic "design-tokens" plugin exists — assemble it.
 - a11y CI: `@axe-core/playwright`, `@storybook/addon-a11y` (`test:'error'`), `jest-axe`, pa11y-ci,
@@ -99,6 +102,13 @@ Atelier's own, grounded in the primary sources below.
 - Motion docs (motion.dev): `motion/react`, `LazyMotion` + `m`, `MotionConfig reducedMotion`.
 - GSAP Standard No Charge licence (gsap.com/standard-license, read 2026-11-30): free incl.
   plugins; prohibits visual no-code animation tools competing with Webflow.
+
+- Moodboard (`design-moodboard`): CSS Color 4 (OKLCH → OKLab → linear sRGB, gamut), WCAG 2.2
+  relative luminance and contrast ratio (1.4.3, 1.4.11, 2.4.13) and 2.2.2 (no auto-moving content
+  over 5 s); CSS Fonts 4 `font-family` syntax (a name that is not an identifier sequence must be
+  quoted); CSP Level 3 (`default-src 'none'` in a meta element); ECMA-402 `Intl.NumberFormat`;
+  CSS Properties and Values API (`@property`) and CSS Masking (`mask-composite`) for the sample
+  accents; SIL Open Font License 1.1 for embedded sample fonts (Fontsource packages).
 
 ## Multi-CLI loading (primary)
 

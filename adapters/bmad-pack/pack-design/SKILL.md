@@ -65,6 +65,8 @@ On activation, load the Atelier design engine and follow its routing:
 | DR | Review/audit an existing interface: evidence-backed findings (rule id, proof, one fix), counter-check, one P0–P3 scale, hand-off work order | design-review + references 52, 53 |
 | RD | Redesign an existing product safely | redesign |
 | TK | Set up a design-token system (DTCG/OKLCH) | token-setup workflow |
+| DM | Write/read the project's DESIGN.md + PRODUCT.md | design-memory |
+| MB | Moodboard: 3 directions as token-built boards, captured, chosen one → DESIGN.md | design-moodboard |
 | A11Y | Accessibility pass (WCAG 2.2 / ARIA) | references 20-23 |
 | GATE | Wire axe / Lighthouse / lint / visual regression | references 82 |
 | VC | Visual check: render in a browser (Docker), captures light/dark/reduced, still-frame hero, focus walk, 320 px reflow, 200 % text; ≤3 fix rounds | references 84 + `design/scripts/visual-capture.mjs` |

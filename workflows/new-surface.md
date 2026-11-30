@@ -8,6 +8,9 @@ Antigravity, or run step-by-step by any agent. Orchestrates the `design` skill's
 1. **Brief read** (`skills/design/references/00-brief-read.md`)
    Output the one-line design read; set VARIANCE / MOTION / DENSITY; pick ≤1 preset.
 
+   No `DESIGN.md` and the look is open (or the user wants options)? Run the `design-moodboard`
+   skill first; build with the direction the user picks.
+
 2. **Route to the surface** (`skills/design/SKILL.md` decision tree)
    Load the matching `3x` module + foundations (`11`/`12`/`13`) + `20-wcag22` + almost always
    `35-states`.

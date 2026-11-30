@@ -21,6 +21,9 @@ first, change deliberately. Modules at `../design/references/`.
 ## Protocol
 
 1. **Audit the current state before proposing anything.**
+   - Read the project memory first (`../design-memory/SKILL.md`). A fresh `DESIGN.md` is the
+     token baseline; missing or stale, write or refresh it now: it is the "before" column.
+     `PRODUCT.md`'s Surfaces table is the skeleton of the content inventory (one section each).
    - Extract current design tokens (colors, type, spacing, radius), brand assets, and voice
      (`../design/references/90-brand-kit.md`, `10-tokens.md`). Honor an existing brand — don't
      invent over it.
@@ -49,6 +52,9 @@ first, change deliberately. Modules at `../design/references/`.
    - Keep accessibility at least as good as before; a redesign that regresses a11y is a
      regression (`20`–`23`).
 
+   Unsure of the new look? Run `../design-moodboard/SKILL.md` in redesign mode: a current-state
+   board plus directions, side by side, before any code.
+
 4. **Build the new version** with the `design` skill (dials + surface modules + pre-flight),
    reusing extracted brand tokens.
 
@@ -60,6 +66,8 @@ first, change deliberately. Modules at `../design/references/`.
    now (tab, "See all" dialog, tooltip, equivalent table). An element judged redundant may
    change form or place; it never vanishes. If it does not fit the new layout, it stays anyway
    (one more tab or dialog) and the report says so. An unticked line is a failed redesign.
+   Then refresh `DESIGN.md` (basis = the redesign commit) and link the closed inventory from
+   `PRODUCT.md`'s Surfaces table.
 
 ## Rules
 

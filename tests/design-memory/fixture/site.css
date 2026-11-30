@@ -1,0 +1,11 @@
+:root {
+  --brand: #2453d6;
+  --ink: #1d2330;
+  --unused: #ff00ff;
+  --radius-md: 8px;
+}
+body { color: var(--ink); background: #fbfbfd; font-family: Georgia, serif; margin: 0; }
+h1 { font-size: 32px; }
+@media (min-width: 1000px) { h1 { font-size: 48px; } }
+p { line-height: 1.5; }
+.btn { background-color: var(--brand); color: #fff; border: 0; border-radius: var(--radius-md); padding: 10px 16px; }
