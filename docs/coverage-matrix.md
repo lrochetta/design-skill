@@ -34,6 +34,8 @@ What Atelier covers, and where the existing "taste skill" genre stops. ⭐ = dif
 | Work items / notifications / obligations | `3D-work-items` | ⭐ **gap** | One card per item, in-card actions, intent tokens, costs readable on the spot |
 | Motion system | `40-motion-system` | partial | Duration/easing tokens, springs, choreography |
 | Motion on web | `41-motion-web` | partial | View Transitions, scroll-driven, perf budget |
+| Motion craft | `42-motion-craft` | ⭐ **gap** | Engine table CSS→WAAPI→Motion→GSAP, mount/unmount lifecycle in any stack (htmx, server templates), interruption, triggered vs scrubbed scroll |
+| Accents (decorative motion) | `43-accents` + `43-accents-recipes` | ⭐ **gap** | Budget tied to the MOTION dial, 8 vetted recipes with reduced-motion, cost and pass criteria; no-CLS micro-techniques; demo evidence in `docs/demos/accents/evidence.json` |
 | UX research/flows | `50-ux-research-flows` | ⭐ **gap** | JTBD, flow mapping, Nielsen heuristics |
 | Critique rubric | `51-critique-rubric` | ⭐ rare | Obs→impact→suggestion, 0–4 scores, rescaled total |
 | Evidence review | `52-review-evidence` | ⭐ **gap** | Finding record (rule id + proof + one fix), counter-check, the single P0–P3 scale, code vs render split |
@@ -44,9 +46,9 @@ What Atelier covers, and where the existing "taste skill" genre stops. ⭐ = dif
 | CSS 2026 | `71-css-2026` | partial | Tailwind v4, container queries, :has, popover/anchor |
 | Frameworks | `72-frameworks` | ⭐ rare | RSC/Suspense states, next/font CLS |
 | Design→code handoff/QA | `73-handoff-qa` | ⭐ **gap** | Token parity, states-complete, codegen review — the review spine |
-| Pre-flight | `80-preflight` | ✅ | Mechanical A–I gate (I = visual check, `84`) |
-| Anti-defaults | `81-anti-defaults` | ✅ | The good part of the genre, de-folklored |
-| Quality gates (CI) | `82-quality-gates` | ⭐ **gap** | axe/Lighthouse/Stylelint/visual-regression, real config |
+| Pre-flight | `80-preflight` | ✅ | Mechanical A–I gate (I = visual check, `84`); `PF-MOTION-*` checks (loops per viewport, tokens, cheap props, reduced-motion, debug) |
+| Anti-defaults | `81-anti-defaults` | ✅ | The good part of the genre, de-folklored; motion/interaction bans with reason + alternative; stable `AD-*` ids |
+| Quality gates (CI) | `82-quality-gates` | ⭐ **gap** | axe/Lighthouse/Stylelint/visual-regression, real config; motion lint + `getAnimations()` probe |
 | Ethics + consent UI | `83-ethics-consent` | ⭐ **gap** | Dark-pattern taxonomy + GDPR/cookie consent symmetry |
 | Visual check (render → capture → critique) | `84-visual-check` + `scripts/visual-capture.mjs` | ⭐ **gap** | Browser in Docker, 390/1440 × light/dark/reduced, still-frame hero test (opacity, visibility, scale 0, clip, same colour; image/gradient = needs eyes), focus walk (2.4.7, 2.4.11), 320 px reflow, 200 % text, findings as `52` records, ≤3 rounds, no browser = pre-flight failed on I + "not visually verified" draft; fixtures in `tests/visual-check/` |
 | Brand kit | `90-brand-kit` | partial | Brand→tokens, voice, logo suite |

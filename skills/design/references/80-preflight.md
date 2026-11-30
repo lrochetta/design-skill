@@ -59,11 +59,29 @@ only because it could not be verified may be handed over as a labelled draft, ne
 
 - [ ] Every animation has a stated purpose; durations/easings tokenized (`40`)
 - [ ] transform/opacity only; 60fps on a mid device; reduced-motion variant exists (`40`, `23`)
+- [ ] Lowest engine that fits; created after mount, cancelled on teardown; springs/stagger from tokens (`42`, `40`)
+
+Mechanical motion checks (how to run each one: `82` §6):
+
+- [ ] <!-- id: PF-MOTION-LOOP --> ≤1 looping animation per viewport, an active progress indicator
+      excepted; a loop longer than 5 s beside other content has a pause control (`23`)
+- [ ] <!-- id: PF-MOTION-TOKENS --> Every transition/animation duration, delay and easing is a
+      token (`var(--duration-*)`, `var(--ease-*)`); no literal ms/s or raw `cubic-bezier()` (`40`)
+- [ ] <!-- id: PF-MOTION-PROPS --> Only `transform` (and `translate`/`scale`/`rotate`),
+      `opacity`, `clip-path`, `filter` animate; no `transition: all`; any exception is named
+      with a `data-motion-accent` waiver from `82` §6 (`40`)
+- [ ] <!-- id: PF-MOTION-REDUCED --> Every stylesheet or script that animates has a
+      `prefers-reduced-motion` block or gate; under `reduce` no decorative loop runs (`23`)
+- [ ] <!-- id: PF-MOTION-DEBUG --> No animation debug markers, scrubbers or devtools in the
+      shipped build (`81`)
+- [ ] Accents within the accent budget of `43`: 0/1/2 by `MOTION` dial (at most 1 scroll-coupled),
+      ≤1 per viewport, none on dense product surfaces, forms, settings, tables, errors, billing/checkout payment, danger zones; each from the catalogue (`43`)
 
 ## F. Anti-defaults (the AI-slop scan)
 
 - [ ] Run `81-anti-defaults.md` — no tells present (centered-hero-at-high-variance, 3 equal
-      cards, Inter default, gradient-everywhere, div-art, reused house palette, etc.)
+      cards, Inter default, gradient-everywhere, div-art, reused house palette, hijacked scroll,
+      custom cursor, stacked accents, etc.); cite hits by their `AD-` id
 
 ## F2. Ethics & consent (if the UI has choices, pricing, or tracking)
 

@@ -125,7 +125,10 @@ Load a file when its trigger matches. One level deep, relative paths.
 | 3C | `3C-settings-account.md` | Settings, preferences, account, billing, danger zone |
 | 3D | `3D-work-items.md` | Alerts, tasks, approvals, notifications, deadlines, renewals, cost lines; back-office object screens |
 | 40 | `40-motion-system.md` | Motion tokens (easing/duration), spring, choreography |
-| 41 | `41-motion-web.md` | View transitions, scroll-driven, GSAP/Framer, perf budgets |
+| 41 | `41-motion-web.md` | View transitions, scroll-driven, GSAP/Motion, perf budgets, GSAP licence |
+| 42 | `42-motion-craft.md` | Picking CSS / WAAPI / Motion / GSAP; animation lifecycle in any stack; interruption; scroll triggered vs scrubbed |
+| 43 | `43-accents.md` | Any decorative accent (glow, sheen, spotlight, counter, headline reveal, shared element, marquee): budget by `MOTION` dial + catalogue index |
+| 43 | `43-accents-recipes.md` | Building one accent from the 43 catalogue: its full card and recipe (load only that card) |
 | 50 | `50-ux-research-flows.md` | Personas, JTBD, user flows, IA, Nielsen heuristics |
 | 51 | `51-critique-rubric.md` | Running a structured design critique; 0–4 scoring |
 | 52 | `52-review-evidence.md` | Any review: finding record, proof, counter-check, the P0–P3 scale |
@@ -137,8 +140,8 @@ Load a file when its trigger matches. One level deep, relative paths.
 | 72 | `72-frameworks.md` | React 19 / Next / Vue / Svelte design-impl specifics |
 | 73 | `73-handoff-qa.md` | Design→code parity, token export, states-complete, codegen review |
 | 80 | `80-preflight.md` | **Before delivering any UI** — the pre-flight checklist |
-| 81 | `81-anti-defaults.md` | Avoiding the "AI slop" tells; forbidden defaults |
-| 82 | `82-quality-gates.md` | axe / Lighthouse / CWV / visual regression / DS drift |
+| 81 | `81-anti-defaults.md` | Avoiding the "AI slop" tells; forbidden defaults incl. motion/interaction bans (`AD-*` ids) |
+| 82 | `82-quality-gates.md` | axe / Lighthouse / CWV / visual regression / DS drift / motion lint + runtime probe |
 | 83 | `83-ethics-consent.md` | Dark-pattern avoidance + cookie/GDPR consent UI |
 | 84 | `84-visual-check.md` | **Before delivering any UI** — render, capture, focus walk, 320 px reflow, 200 % text, critique, fix (≤3 rounds) |
 | 90 | `90-brand-kit.md` | Brand identity, logo, voice, brand kit |

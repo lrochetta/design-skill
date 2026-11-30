@@ -45,6 +45,18 @@ Atelier's own, grounded in the primary sources below.
   `n/a` / `unchecked` split in `51` scoring.
 - WCAG-EM 1.0 (W3C Note): record the evaluated sample and the evidence per check; basis for
   stating base commit and evidence kind in every report.
+## Motion and accents (primary, checked 2026-11-30; used by `43`)
+- WCAG 2.2: 2.2.2 Pause, Stop, Hide (auto-moving content over 5 s needs a pause); 2.3.1 three
+  flashes; 2.3.3 Animation from Interactions (AAA, basis for reduced-motion parity).
+- Media Queries Level 5: `prefers-reduced-motion`, `hover`, `pointer` (fine pointers only).
+- CSS View Transitions Level 1 (same-document) and Level 2 (`@view-transition` cross-document).
+- CSS Properties and Values API (`@property`, typed custom properties that interpolate);
+  CSS Masking (`mask-composite`); Scroll-driven Animations (`animation-timeline`).
+- MDN: `Intl.NumberFormat`, `inert`, SVG `pathLength`, Web Animations.
+- web.dev metric definitions: CLS ignores shifts within 500 ms of user input; LCP ignores
+  elements painted at opacity 0 until they become visible.
+- Recipes in `43-accents-recipes` are our own; every one has a demo in `docs/demos/accents/` captured with
+  Playwright (Chromium) in normal and reduced motion.
 
 ## Design systems / component libs (primary, mid-2026)
 
@@ -75,6 +87,18 @@ Atelier's own, grounded in the primary sources below.
   reflow and text zoom: WCAG 2.2 Understanding docs for 2.4.7 Focus Visible, 2.4.11 Focus Not
   Obscured (Minimum), 1.4.10 Reflow (320 CSS px) and 1.4.4 Resize Text (200 %); MDN
   `Document.elementFromPoint()`, `scroll-padding`, `clip-path`, `visibility`.
+
+## Motion (primary, 2026-11)
+
+- CSS Easing Level 2 (`linear()`), CSS Transitions (reversing a transition shortens it), Web
+  Animations (`animate()`, `commitStyles()`), View Transitions Level 1–2, Scroll-driven
+  Animations, Media Queries Level 5 (`prefers-reduced-motion`, `hover`, `pointer`): W3C specs
+  and MDN. WCAG 2.2: 2.2.2 Pause, 2.3.1 Three Flashes, 2.3.3 Animation from Interactions (AAA).
+- Spring model in `tools/spring-linear.mjs`: textbook damped harmonic oscillator, our own
+  parameterisation (visual duration + bounce) and fitting.
+- Motion docs (motion.dev): `motion/react`, `LazyMotion` + `m`, `MotionConfig reducedMotion`.
+- GSAP Standard No Charge licence (gsap.com/standard-license, read 2026-11-30): free incl.
+  plugins; prohibits visual no-code animation tools competing with Webflow.
 
 ## Multi-CLI loading (primary)
 

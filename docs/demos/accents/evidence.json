@@ -1,0 +1,65 @@
+{
+ "generated": "2026-11-30",
+ "image": "mcr.microsoft.com/playwright:v1.49.0-noble",
+ "browser": "chromium 131.0.6778.33",
+ "viewport": "1440x900",
+ "modes": {
+  "normal": "motion allowed",
+  "reduced": "prefers-reduced-motion: reduce",
+  "nojs": "every <script> removed"
+ },
+ "axeTags": [
+  "wcag2a",
+  "wcag2aa",
+  "wcag21a",
+  "wcag21aa",
+  "wcag22aa"
+ ],
+ "demos": {
+  "01-glow-border.html": {
+    "normal": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":["--glow-angle"],"loopsInViewAtRest":0},
+    "reduced": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0},
+    "nojs": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":["--glow-angle"],"loopsInViewAtRest":0}
+  },
+  "02-cta-sheen.html": {
+    "normal": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0},
+    "reduced": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0},
+    "nojs": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0}
+  },
+  "03-pointer-spotlight.html": {
+    "normal": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0},
+    "reduced": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0},
+    "nojs": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0}
+  },
+  "04-kpi-counter.html": {
+    "normal": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0},
+    "reduced": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0},
+    "nojs": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0}
+  },
+  "05-line-reveal.html": {
+    "normal": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0},
+    "reduced": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0},
+    "nojs": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0}
+  },
+  "06-shared-element.html": {
+    "normal": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0},
+    "reduced": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0},
+    "nojs": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0}
+  },
+  "07-icon-swap.html": {
+    "normal": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":["stroke-dashoffset"],"loopsInViewAtRest":0},
+    "reduced": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0},
+    "nojs": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0}
+  },
+  "08-logo-marquee.html": {
+    "normal": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":1},
+    "reduced": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0},
+    "nojs": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0}
+  },
+  "09-no-cls-micro.html": {
+    "normal": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":["background-position-x","background-position-y"],"loopsInViewAtRest":0,"checks":{"valueVisible":true,"skeletonShown":false,"sweepRunning":false,"activeTabMarked":true}},
+    "reduced": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0,"checks":{"valueVisible":true,"skeletonShown":false,"sweepRunning":false,"activeTabMarked":true}},
+    "nojs": {"cls":0,"consoleErrors":[],"externalRequests":[],"axeViolations":[],"unwaivedProps":[],"waivedPropsSeen":[],"loopsInViewAtRest":0,"checks":{"valueVisible":true,"skeletonShown":false,"sweepRunning":false,"activeTabMarked":true}}
+  }
+ }
+}
