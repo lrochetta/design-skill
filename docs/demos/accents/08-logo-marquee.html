@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Accessible logo marquee · Atelier accent demo</title>
 <style>
-:root{color-scheme:dark;--bg:oklch(0.19 0.012 255);--surface:oklch(0.235 0.014 255);--surface-2:oklch(0.27 0.016 255);--line:oklch(0.38 0.016 255);--text:oklch(0.95 0.006 255);--muted:oklch(0.78 0.012 255);--accent:oklch(0.82 0.13 172);--accent-ink:oklch(0.21 0.04 172);--radius:14px;--duration-instant:100ms;--duration-fast:180ms;--duration-base:280ms;--duration-slow:450ms;--ease-out:cubic-bezier(0.16,1,0.3,1);--ease-in-out:cubic-bezier(0.65,0,0.35,1);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+:root{color-scheme:dark;--bg:oklch(0.19 0.012 255);--surface:oklch(0.235 0.014 255);--surface-2:oklch(0.27 0.016 255);--line:oklch(0.38 0.016 255);--text:oklch(0.95 0.006 255);--muted:oklch(0.78 0.012 255);--accent:oklch(0.82 0.13 172);--accent-ink:oklch(0.21 0.04 172);--radius:14px;--duration-instant:100ms;--duration-fast:180ms;--duration-base:280ms;--duration-slow:450ms;--ease-out:cubic-bezier(0.16,1,0.3,1);--ease-in-out:cubic-bezier(0.65,0,0.35,1);--ease-in:cubic-bezier(0.7,0,0.84,0);--duration-fade:120ms;--stagger:30ms;--stagger-cap:300ms;--accent-marquee-loop:32s;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text)}
 main{max-inline-size:72rem;margin-inline:auto;padding:3rem 1.5rem 4rem}
@@ -35,7 +35,7 @@ p{margin:0 0 1rem;max-inline-size:62ch}
 .marquee-toggle{display:none}
 .is-moving{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .is-moving .marquee-list{flex-wrap:nowrap;padding-inline-end:3rem}
-.is-moving .marquee-track{animation:marquee-run 32s linear infinite}
+.is-moving .marquee-track{animation:marquee-run var(--accent-marquee-loop) linear infinite}
 .is-moving:is(:hover,:focus-within) .marquee-track,.is-paused .marquee-track{animation-play-state:paused}
 .has-marquee .marquee-toggle{display:inline-flex}
 @keyframes marquee-run{to{transform:translateX(-50%)}}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KPI counter · Atelier accent demo</title>
 <style>
-:root{color-scheme:dark;--bg:oklch(0.19 0.012 255);--surface:oklch(0.235 0.014 255);--surface-2:oklch(0.27 0.016 255);--line:oklch(0.38 0.016 255);--text:oklch(0.95 0.006 255);--muted:oklch(0.78 0.012 255);--accent:oklch(0.82 0.13 172);--accent-ink:oklch(0.21 0.04 172);--radius:14px;--duration-instant:100ms;--duration-fast:180ms;--duration-base:280ms;--duration-slow:450ms;--ease-out:cubic-bezier(0.16,1,0.3,1);--ease-in-out:cubic-bezier(0.65,0,0.35,1);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+:root{color-scheme:dark;--bg:oklch(0.19 0.012 255);--surface:oklch(0.235 0.014 255);--surface-2:oklch(0.27 0.016 255);--line:oklch(0.38 0.016 255);--text:oklch(0.95 0.006 255);--muted:oklch(0.78 0.012 255);--accent:oklch(0.82 0.13 172);--accent-ink:oklch(0.21 0.04 172);--radius:14px;--duration-instant:100ms;--duration-fast:180ms;--duration-base:280ms;--duration-slow:450ms;--ease-out:cubic-bezier(0.16,1,0.3,1);--ease-in-out:cubic-bezier(0.65,0,0.35,1);--ease-in:cubic-bezier(0.7,0,0.84,0);--duration-fade:120ms;--stagger:30ms;--stagger-cap:300ms;--accent-count:900ms;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text)}
 main{max-inline-size:72rem;margin-inline:auto;padding:3rem 1.5rem 4rem}
@@ -63,7 +63,7 @@ p{margin:0 0 1rem;max-inline-size:62ch}
     el.setAttribute('aria-hidden', 'true');
     el.after(spoken);
     const start = performance.now();
-    const duration = 900;
+    const duration = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--accent-count')) || 900;
     const step = (now) => {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);

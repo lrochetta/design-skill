@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Drawn check and icon swap · Atelier accent demo</title>
 <style>
-:root{color-scheme:dark;--bg:oklch(0.19 0.012 255);--surface:oklch(0.235 0.014 255);--surface-2:oklch(0.27 0.016 255);--line:oklch(0.38 0.016 255);--text:oklch(0.95 0.006 255);--muted:oklch(0.78 0.012 255);--accent:oklch(0.82 0.13 172);--accent-ink:oklch(0.21 0.04 172);--radius:14px;--duration-instant:100ms;--duration-fast:180ms;--duration-base:280ms;--duration-slow:450ms;--ease-out:cubic-bezier(0.16,1,0.3,1);--ease-in-out:cubic-bezier(0.65,0,0.35,1);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+:root{color-scheme:dark;--bg:oklch(0.19 0.012 255);--surface:oklch(0.235 0.014 255);--surface-2:oklch(0.27 0.016 255);--line:oklch(0.38 0.016 255);--text:oklch(0.95 0.006 255);--muted:oklch(0.78 0.012 255);--accent:oklch(0.82 0.13 172);--accent-ink:oklch(0.21 0.04 172);--radius:14px;--duration-instant:100ms;--duration-fast:180ms;--duration-base:280ms;--duration-slow:450ms;--ease-out:cubic-bezier(0.16,1,0.3,1);--ease-in-out:cubic-bezier(0.65,0,0.35,1);--ease-in:cubic-bezier(0.7,0,0.84,0);--duration-fade:120ms;--stagger:30ms;--stagger-cap:300ms;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text)}
 main{max-inline-size:72rem;margin-inline:auto;padding:3rem 1.5rem 4rem}
@@ -34,7 +34,7 @@ p{margin:0 0 1rem;max-inline-size:62ch}
 .l-done{visibility:hidden}
 [data-state="done"] .i-copy{opacity:0;transform:scale(.6)}
 [data-state="done"] .i-check{opacity:1}
-[data-state="done"] .i-check path{stroke-dashoffset:0;transition:stroke-dashoffset var(--duration-base) var(--ease-out) 60ms}
+[data-state="done"] .i-check path{stroke-dashoffset:0;transition:stroke-dashoffset var(--duration-base) var(--ease-out) var(--duration-instant)}
 [data-state="done"] .l-idle{visibility:hidden}
 [data-state="done"] .l-done{visibility:visible}
 @media (prefers-reduced-motion:reduce){
@@ -48,7 +48,7 @@ p{margin:0 0 1rem;max-inline-size:62ch}
   <h1>One command</h1>
   <div class="card snippet">
     <code id="cmd">npm i -D design-skill</code>
-    <button class="btn" type="button" id="copy" data-state="idle">
+    <button class="btn" type="button" id="copy" data-motion-accent="A7" data-state="idle">
       <span class="copy-icon" aria-hidden="true">
         <svg class="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
         <svg class="i-check" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>

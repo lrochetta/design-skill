@@ -68,12 +68,13 @@ Mechanical motion checks (how to run each one: `82` §6):
       token (`var(--duration-*)`, `var(--ease-*)`); no literal ms/s or raw `cubic-bezier()` (`40`)
 - [ ] <!-- id: PF-MOTION-PROPS --> Only `transform` (and `translate`/`scale`/`rotate`),
       `opacity`, `clip-path`, `filter` animate; no `transition: all`; any exception is named
-      with its reason (`40`)
+      with a `data-motion-accent` waiver from `82` §6 (`40`)
 - [ ] <!-- id: PF-MOTION-REDUCED --> Every stylesheet or script that animates has a
       `prefers-reduced-motion` block or gate; under `reduce` no decorative loop runs (`23`)
 - [ ] <!-- id: PF-MOTION-DEBUG --> No animation debug markers, scrubbers or devtools in the
       shipped build (`81`)
-- [ ] Accents within the `MOTION` budget, ≤1 per viewport, none on product/forms/billing; each from the catalogue (`43`)
+- [ ] Accents within the accent budget of `43`: 0/1/2 by `MOTION` dial (at most 1 scroll-coupled),
+      ≤1 per viewport, none on dense product surfaces, forms, settings, tables, errors, billing/checkout payment, danger zones; each from the catalogue (`43`)
 
 ## F. Anti-defaults (the AI-slop scan)
 

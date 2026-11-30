@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shared-element continuity · Atelier accent demo</title>
 <style>
-:root{color-scheme:dark;--bg:oklch(0.19 0.012 255);--surface:oklch(0.235 0.014 255);--surface-2:oklch(0.27 0.016 255);--line:oklch(0.38 0.016 255);--text:oklch(0.95 0.006 255);--muted:oklch(0.78 0.012 255);--accent:oklch(0.82 0.13 172);--accent-ink:oklch(0.21 0.04 172);--radius:14px;--duration-instant:100ms;--duration-fast:180ms;--duration-base:280ms;--duration-slow:450ms;--ease-out:cubic-bezier(0.16,1,0.3,1);--ease-in-out:cubic-bezier(0.65,0,0.35,1);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+:root{color-scheme:dark;--bg:oklch(0.19 0.012 255);--surface:oklch(0.235 0.014 255);--surface-2:oklch(0.27 0.016 255);--line:oklch(0.38 0.016 255);--text:oklch(0.95 0.006 255);--muted:oklch(0.78 0.012 255);--accent:oklch(0.82 0.13 172);--accent-ink:oklch(0.21 0.04 172);--radius:14px;--duration-instant:100ms;--duration-fast:180ms;--duration-base:280ms;--duration-slow:450ms;--ease-out:cubic-bezier(0.16,1,0.3,1);--ease-in-out:cubic-bezier(0.65,0,0.35,1);--ease-in:cubic-bezier(0.7,0,0.84,0);--duration-fade:120ms;--stagger:30ms;--stagger-cap:300ms;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text)}
 main{max-inline-size:72rem;margin-inline:auto;padding:3rem 1.5rem 4rem}
@@ -33,7 +33,7 @@ p{margin:0 0 1rem;max-inline-size:62ch}
 [hidden]{display:none!important}
 ::view-transition-group(*){animation-duration:var(--duration-slow);animation-timing-function:var(--ease-out)}
 @media (prefers-reduced-motion:reduce){
-  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:120ms}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:var(--duration-fade)}
 }
 </style>
 </head>
@@ -58,7 +58,7 @@ p{margin:0 0 1rem;max-inline-size:62ch}
       </div>
     </div>
   </section>
-  <p class="demo-note">Accent 6 · shared-element continuity. The swatch you pick becomes the large one through a View Transition; only the moving swatch carries a name, and only during the swap. No support: instant swap. Reduced motion: a 120 ms cross-fade, no travel.</p>
+  <p class="demo-note">Accent 6 · shared-element continuity. The swatch you pick becomes the large one through a View Transition; only the moving swatch carries a name, and only during the swap. No support: instant swap. Reduced motion: a short cross-fade (the fade token), no travel.</p>
 </main>
 <script>
 (() => {

@@ -10,12 +10,17 @@ mechanical: respect the user's stated preference and cap the aggressive stuff.
    is still seen. Write the reduced variant first and add movement only for users who did not
    ask for less:
    ```css
-   .panel { transition: opacity 150ms ease-out; }               /* everyone */
+   .panel { opacity: 0; transition: opacity var(--duration-fade) var(--ease-in); }   /* everyone */
+   .panel.is-open { opacity: 1; transition-timing-function: var(--ease-out); }
    @media (prefers-reduced-motion: no-preference) {
-     .panel { transition: opacity var(--duration-base) var(--ease-out),
-                          transform var(--spring-ui-duration) var(--spring-ui); }
+     .panel { transform: translateY(.5rem);                    /* exit: shorter, ease-in, no bounce */
+       transition: opacity var(--duration-fast) var(--ease-in), transform var(--duration-fast) var(--ease-in); }
+     .panel.is-open { transform: none;                          /* entry: spring */
+       transition: opacity var(--duration-base) var(--ease-out),
+                   transform var(--spring-ui-duration) var(--spring-ui); }
    }
    ```
+   The transition of the state being entered runs, so `.is-open` holds the entry and `.panel` the exit.
    A global `*` kill switch is only a backstop for third-party CSS: it also erases your fades
    and focus feedback, so don't build on it.
 2. **Essential vs decorative.** Essential motion conveys state/feedback (a spinner, a

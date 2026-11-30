@@ -111,7 +111,7 @@ export function springToken({ name, visualMs, bounce, points = 18, context = 'pr
 export const DEFAULT_SET = [
   { name: 'press', visualMs: 150, bounce: 0, context: 'product' },
   { name: 'ui', visualMs: 250, bounce: 0.1, context: 'product' },
-  { name: 'pop', visualMs: 400, bounce: 0.25, context: 'marketing' },
+  { name: 'pop', visualMs: 380, bounce: 0.25, context: 'marketing' },
 ];
 
 export function toCss(tokens) {

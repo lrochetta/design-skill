@@ -103,8 +103,8 @@ Each entry: what it is, why it fails, what to do instead. Craft details live in 
   is the product (a configurator), load it on demand over a static fallback.
 - <!-- id: AD-MOTION-ACCENT-STACK --> **Stacked accents** — glowing border plus shine plus
   spotlight plus parallax on one card or one screen. Nothing stands out when everything does, and
-  the costs add up. **Instead:** the accent budget of `43`: at most one per viewport, none on
-  product surfaces.
+  the costs add up. **Instead:** the accent budget of `43`: 0/1/2 by `MOTION` dial (at most 1 scroll-coupled), at
+  most one per viewport, none on dense product surfaces, forms, settings, tables, errors, billing/checkout payment, danger zones.
 - <!-- id: AD-MOTION-FAKE-HSCROLL --> **Fake horizontal scroll** — a pinned section that turns the
   vertical wheel into a sideways track. The scrollbar lies, keyboard and screen-reader order no
   longer match, it breaks at zoom and reflow (WCAG 1.4.10) and traps people who want to skip.

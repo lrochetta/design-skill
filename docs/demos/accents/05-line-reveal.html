@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Line-by-line headline reveal · Atelier accent demo</title>
 <style>
-:root{color-scheme:dark;--bg:oklch(0.19 0.012 255);--surface:oklch(0.235 0.014 255);--surface-2:oklch(0.27 0.016 255);--line:oklch(0.38 0.016 255);--text:oklch(0.95 0.006 255);--muted:oklch(0.78 0.012 255);--accent:oklch(0.82 0.13 172);--accent-ink:oklch(0.21 0.04 172);--radius:14px;--duration-instant:100ms;--duration-fast:180ms;--duration-base:280ms;--duration-slow:450ms;--ease-out:cubic-bezier(0.16,1,0.3,1);--ease-in-out:cubic-bezier(0.65,0,0.35,1);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+:root{color-scheme:dark;--bg:oklch(0.19 0.012 255);--surface:oklch(0.235 0.014 255);--surface-2:oklch(0.27 0.016 255);--line:oklch(0.38 0.016 255);--text:oklch(0.95 0.006 255);--muted:oklch(0.78 0.012 255);--accent:oklch(0.82 0.13 172);--accent-ink:oklch(0.21 0.04 172);--radius:14px;--duration-instant:100ms;--duration-fast:180ms;--duration-base:280ms;--duration-slow:450ms;--ease-out:cubic-bezier(0.16,1,0.3,1);--ease-in-out:cubic-bezier(0.65,0,0.35,1);--ease-in:cubic-bezier(0.7,0,0.84,0);--duration-fade:120ms;--stagger:30ms;--stagger-cap:300ms;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text)}
 main{max-inline-size:72rem;margin-inline:auto;padding:3rem 1.5rem 4rem}
@@ -28,7 +28,7 @@ p{margin:0 0 1rem;max-inline-size:62ch}
 .feature h2{font-size:clamp(1.75rem,3.2vw,2.5rem)}
 .reveal-line{display:block;overflow:clip;overflow-clip-margin:.2em}
 .reveal-in{display:inline-block;vertical-align:top;transform:translateY(.55em);opacity:0;
-  transition:transform var(--duration-slow) var(--ease-out),opacity var(--duration-base) var(--ease-out);transition-delay:calc(var(--i) * 70ms)}
+  transition:transform var(--duration-slow) var(--ease-out),opacity var(--duration-base) var(--ease-out);--delay:min(var(--i) * var(--stagger),var(--stagger-cap));transition-delay:var(--delay)}
 .is-revealed .reveal-in{transform:none;opacity:1}
 </style>
 </head>
@@ -44,7 +44,7 @@ p{margin:0 0 1rem;max-inline-size:62ch}
     <h2 data-reveal-lines>Each line rises once, in reading order, and then the heading is plain text again</h2>
     <p class="muted">Without JavaScript, or with reduced motion, the heading is simply there.</p>
   </section>
-  <p class="demo-note">Accent 5 · line-by-line reveal. Words grouped by measured line, 70 ms stagger, the original text restored after the last line lands so wrapping and find-in-page keep working.</p>
+  <p class="demo-note">Accent 5 · line-by-line reveal. Words grouped by measured line, stagger from the 30 ms token capped at 300 ms, the original text restored after the last line lands so wrapping and find-in-page keep working.</p>
 </main>
 <script>
 (() => {
@@ -89,10 +89,14 @@ p{margin:0 0 1rem;max-inline-size:62ch}
       io.unobserve(entry.target);
       const heading = entry.target;
       heading.classList.add('is-revealed');
-      heading._reveal.last.addEventListener('transitionend', () => {
+      const last = heading._reveal.last;
+      const done = (event) => {
+        if (event.target !== last || event.propertyName !== 'transform') return;
+        last.removeEventListener('transitionend', done);
         heading.textContent = heading._reveal.text;
         heading.classList.remove('is-revealed');
-      }, { once: true });
+      };
+      last.addEventListener('transitionend', done);
     }
   }, { threshold: 0.5 });
   document.fonts.ready.then(() => {

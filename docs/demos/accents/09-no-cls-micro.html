@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>No-CLS micro-techniques · Atelier accent demo</title>
 <style>
-:root{color-scheme:dark;--bg:oklch(0.19 0.012 255);--surface:oklch(0.235 0.014 255);--surface-2:oklch(0.27 0.016 255);--line:oklch(0.38 0.016 255);--text:oklch(0.95 0.006 255);--muted:oklch(0.78 0.012 255);--accent:oklch(0.82 0.13 172);--accent-ink:oklch(0.21 0.04 172);--radius:14px;--duration-instant:100ms;--duration-fast:180ms;--duration-base:280ms;--duration-slow:450ms;--ease-out:cubic-bezier(0.16,1,0.3,1);--ease-in-out:cubic-bezier(0.65,0,0.35,1);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+:root{color-scheme:dark;--bg:oklch(0.19 0.012 255);--surface:oklch(0.235 0.014 255);--surface-2:oklch(0.27 0.016 255);--line:oklch(0.38 0.016 255);--text:oklch(0.95 0.006 255);--muted:oklch(0.78 0.012 255);--accent:oklch(0.82 0.13 172);--accent-ink:oklch(0.21 0.04 172);--radius:14px;--duration-instant:100ms;--duration-fast:180ms;--duration-base:280ms;--duration-slow:450ms;--ease-out:cubic-bezier(0.16,1,0.3,1);--ease-in-out:cubic-bezier(0.65,0,0.35,1);--ease-in:cubic-bezier(0.7,0,0.84,0);--duration-fade:120ms;--stagger:30ms;--stagger-cap:300ms;--skeleton-sweep:1400ms;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text)}
 main{max-inline-size:72rem;margin-inline:auto;padding:3rem 1.5rem 4rem}
@@ -29,6 +29,8 @@ p{margin:0 0 1rem;max-inline-size:62ch}
 .tab[aria-selected="true"]{color:var(--text)}
 .tab-mark{position:absolute;inset:.25rem 0;background:oklch(0.34 0.018 255);clip-path:inset(0 calc(100% - var(--l,0px) - var(--w,0px)) 0 var(--l,0px) round 9px);transition:clip-path var(--duration-base) var(--ease-out)}
 @media (prefers-reduced-motion:reduce){ .tab-mark{transition:none} }
+.tabs:not(.is-live) .tab-mark{display:none}
+.tabs:not(.is-live) .tab[aria-selected="true"]{background:oklch(0.34 0.018 255)}
 .nav{display:flex;gap:1.5rem;list-style:none;padding:0;margin:0}
 .nav a{display:inline-grid;color:var(--muted);text-decoration:none;font-weight:450}
 .nav a::after{content:attr(data-label);font-weight:750;visibility:hidden;block-size:0;overflow:hidden}
@@ -36,9 +38,9 @@ p{margin:0 0 1rem;max-inline-size:62ch}
 .cell{display:grid;min-block-size:4.5rem}
 .cell>*{grid-area:1/1}
 .skel{border-radius:8px;background:linear-gradient(90deg,var(--surface-2) 0 40%,oklch(0.32 0.016 255) 50%,var(--surface-2) 60% 100%) 0 0/300% 100%}
-@media (prefers-reduced-motion:no-preference){ .skel{animation:skel-sweep 1.4s linear infinite} }
+@media (prefers-reduced-motion:no-preference){ .cell[aria-busy="true"] .skel{animation:skel-sweep var(--skeleton-sweep) linear infinite} }
 @keyframes skel-sweep{to{background-position:-150% 0}}
-.cell[aria-busy="false"] .skel{display:none}
+.cell:not([aria-busy="true"]) .skel{display:none}
 .cell[aria-busy="true"] .val{visibility:hidden}
 .val{font-size:2rem;font-weight:750;font-variant-numeric:tabular-nums}
 .scroller{max-block-size:9rem;overflow:auto;padding-inline:.25rem}
@@ -73,15 +75,15 @@ p{margin:0 0 1rem;max-inline-size:62ch}
       <ul class="nav"><li><a href="#o" data-label="Overview" aria-current="page">Overview</a></li><li><a href="#r" data-label="Reports">Reports</a></li><li><a href="#s" data-label="Settings">Settings</a></li></ul>
     </section>
     <section class="card"><h2>Skeleton in the same cell</h2>
-      <div class="cell" aria-busy="true" id="cell"><span class="skel"></span><span class="val">€ 4,210</span></div>
+      <div class="cell" id="cell" data-motion-accent="skeleton"><span class="skel"></span><span class="val">€ 4,210</span></div>
     </section>
     <section class="card"><h2>Edges fade on scroll</h2>
-      <div class="scroller" tabindex="0" aria-label="Release notes">
+      <div class="scroller" tabindex="0" aria-label="Release notes" data-motion-accent="edge-fade">
         <p>0.5 adds the accent catalogue and the motion tool grid.</p><p>0.4 added rendered evidence for every review.</p><p>0.3 added work items and the redesign inventory.</p><p>0.2 moved publishing to trusted CI.</p>
       </div>
     </section>
   </div>
-  <p class="demo-note">No-CLS micro-techniques. One moving highlight instead of restyled tabs; bold width reserved by a hidden twin; skeleton and value stacked in one cell; edge fades driven by scroll position, static elsewhere.</p>
+  <p class="demo-note">No-CLS micro-techniques. One moving highlight instead of restyled tabs; bold width reserved by a hidden twin; skeleton and value stacked in one cell; edge fades driven by scroll position, static elsewhere. Without JavaScript: value shown, active tab highlighted, no skeleton.</p>
 </main>
 <script>
 (() => {
@@ -103,8 +105,12 @@ p{margin:0 0 1rem;max-inline-size:62ch}
     const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
     next.focus(); select(next);
   });
-  mark.style.transition = 'none'; place(tabs[0]); mark.offsetWidth; mark.style.transition = '';
-  setTimeout(() => document.getElementById('cell').setAttribute('aria-busy', 'false'), 1200);
+  mark.style.transition = 'none'; place(tabs[0]); list.classList.add('is-live'); mark.offsetWidth; mark.style.transition = '';
+  // Demo stand-in for a fetch: busy while loading, the sweep stops the moment the value lands.
+  // Without JS the value is already in the HTML and no skeleton shows.
+  const cell = document.getElementById('cell');
+  cell.setAttribute('aria-busy', 'true');
+  setTimeout(() => cell.setAttribute('aria-busy', 'false'), 1200);
 })();
 </script>
 </body>

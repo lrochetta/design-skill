@@ -7,17 +7,17 @@ Tokens: `40-motion-system.md`. Tool choice: `41-motion-web.md`.
 
 ## The budget (enforceable)
 
-| `MOTION` dial | Accents allowed per page |
-|---|---|
-| 1–3 | **0** |
-| 4–6 | **1** |
-| 7–10 | **2**, of which at most **1** is scroll-coupled |
+**Accent budget:** 0 accents per page at `MOTION` 1–3, 1 at 4–6, 2 at 7–10 (at most 1
+scroll-coupled); at most 1 per viewport height; none on dense product surfaces, forms, settings,
+tables, errors, billing/checkout payment, danger zones.
 
-1. **Never more than one accent per viewport height.** Two in the same screen compete and both lose.
-2. **Zero accents** on dense product surfaces (operational dashboards, tables, lists of records),
-   forms, settings, error states, billing, checkout payment steps, danger zones. Calm wins there.
-3. **Only from this catalogue.** A new accent needs a full card (format in `43-accents-recipes.md`) and a demo captured
-   in normal and reduced motion before it is used.
+This sentence is the budget; `80` and `81` point here and repeat its exclusion list verbatim.
+
+1. **One per viewport height:** two accents in the same screen compete and both lose.
+2. **Excluded surfaces are calm:** "dense product surfaces" means operational dashboards and lists
+   of records; "errors" covers error states and error pages.
+3. **Only from this catalogue.** A new accent needs a full card (format in `43-accents-recipes.md`)
+   and a demo captured in normal and reduced motion before it is used.
 4. **Automatic play ends within 5 s** or gets a visible pause control (WCAG 2.2.2). Loops run only
    while the user hovers or focuses, or have a pause button (A8).
 5. **Reduced-motion variant is written first**, then the motion. Under `reduce` the accent is
@@ -55,8 +55,9 @@ variant, cost, pass criterion, framework notes).
   sized by the value; swap visibility, never insert.
 - **Edges fade on scroll:** a mask driven by `animation-timeline: scroll(self)` on two registered
   lengths; no fade where unsupported.
-- **Shimmer only while loading:** a skeleton sweep exists only in an "in progress" state, stops
-  when data lands, and is still under reduced motion.
+- **Shimmer only while loading:** the sweep is scoped to `[aria-busy="true"]`, so it stops when
+  data lands; still under reduced motion; without JS the value is in the HTML and no skeleton shows.
+  It animates `background-position` (paint): mark it `data-motion-accent="skeleton"` (`82` §6).
 - **Reserve async slots:** badges, counters and toasts get their space (`min-inline-size`,
   `tabular-nums`, overlay positioning) before content arrives.
 - **Press, not resize:** feedback uses `transform: scale(.98)` or `box-shadow`, never padding,

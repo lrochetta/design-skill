@@ -3,14 +3,29 @@
 Load only for the accent you are building; budget and rules live in `43-accents.md`. Each card:
 **Purpose** · **Where** · **Never** · **Recipe** (plain CSS, vanilla JS only when needed) ·
 **Reduced** · **Cost** (*composite* = transform/opacity; *paint* = area repaints per frame) ·
-**Pass when** · **Frameworks**. Tokens (`--duration-*`, `--ease-*`) from `40`.
+**Pass when** · **Frameworks**. UI tokens (`--duration-*`, `--ease-*`, `--stagger*`) come from `40`;
+the long accent durations are tokens too, defined once here, so no recipe holds a literal:
+```css
+:root {
+  --accent-glow-turn: 3600ms;    /* A1: one pass, < 5 s */
+  --accent-sheen-pass: 1100ms;   /* A2: the pass after load */
+  --accent-sheen-delay: 800ms;   /* A2: waits for first paint to settle */
+  --accent-sheen-replay: 900ms;  /* A2: hover / focus replay */
+  --accent-count: 900ms;         /* A4: read by the script */
+  --accent-marquee-loop: 32s;    /* A8: one full lap, pausable */
+  --skeleton-sweep: 1400ms;      /* shimmer, only while [aria-busy="true"] (43, no-CLS) */
+}
+```
+An accent that animates a paint property carries `data-motion-accent="<card>"` (waiver list in
+`82` §6), so the runtime probe counts it as named, not as a slip.
 
 ### A1 — Glowing border (one card or one CTA)
 
 - **Purpose:** marks the single recommended option among peers.
 - **Where:** the recommended plan, or the one primary CTA of a marketing section.
 - **Never:** on two elements of a page; on product surfaces; as the only cue (say "recommended").
-- **Recipe:** a masked pseudo-element ring; a registered angle turns the gradient.
+- **Recipe:** a masked pseudo-element ring; a registered angle turns the gradient. Markup:
+  `class="glow" data-motion-accent="A1"`.
   ```css
   @property --glow-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
   .glow { position: relative; isolation: isolate; }
@@ -20,7 +35,7 @@ Load only for the accent you are building; budget and rules live in `43-accents.
     mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
     mask-clip: content-box, border-box; mask-composite: exclude; }
   @media (prefers-reduced-motion: no-preference) {
-    .glow::before { animation: glow-turn 3.6s linear 1; }            /* one pass, < 5 s */
+    .glow::before { animation: glow-turn var(--accent-glow-turn) linear 1; }  /* one pass */
     .glow:is(:hover, :focus-within)::before { animation-iteration-count: infinite; }
   }
   @keyframes glow-turn { to { --glow-angle: 360deg; } }
@@ -42,8 +57,10 @@ Load only for the accent you are building; budget and rules live in `43-accents.
     inline-size: 45%; pointer-events: none; transform: translateX(-130%) skewX(-18deg);
     background: linear-gradient(100deg, transparent, oklch(1 0 0 / .45), transparent); }
   @media (prefers-reduced-motion: no-preference) {
-    .sheen::after { animation: sheen-pass 1.1s var(--ease-in-out) .8s 1; }
-    .sheen:is(:hover, :focus-visible)::after { animation: sheen-pass .9s var(--ease-in-out) 1; }
+    .sheen::after { animation: sheen-pass var(--accent-sheen-pass) var(--ease-in-out)
+      var(--accent-sheen-delay) 1; }
+    .sheen:is(:hover, :focus-visible)::after {
+      animation: sheen-pass var(--accent-sheen-replay) var(--ease-in-out) 1; }
   }
   @keyframes sheen-pass { to { transform: translateX(260%) skewX(-18deg); } }
   ```
@@ -93,7 +110,7 @@ Load only for the accent you are building; budget and rules live in `43-accents.
 - **Recipe:** HTML holds the final value (`<span data-count="12840">12,840</span>`). Script: skip
   under reduced motion or if on screen at load; on first intersection lock the width
   (`minInlineSize` = current width), set `aria-hidden` and add a visually hidden copy of the final
-  text; count ~900ms ease-out with `Intl.NumberFormat(lang)`; on the last frame restore the
+  text; count for `--accent-count` (read with `getComputedStyle`) ease-out with `Intl.NumberFormat(lang)`; on the last frame restore the
   string and remove both. Style: `font-variant-numeric: tabular-nums`.
 - **Reduced / no JS:** the final value, still. **Cost:** text paint for < 1 s.
 - **Pass when:** final value in the HTML and the only one read aloud; zero shift; plays once.
@@ -107,12 +124,13 @@ Load only for the accent you are building; budget and rules live in `43-accents.
 - **Recipe:** after `document.fonts.ready`, for an off-screen heading: split words into spans,
   group by `offsetTop` into lines, render `<span class="line"><span class="in" style="--i:N">`
   per line in an `aria-hidden` wrapper beside a visually hidden full copy. On intersection add
-  `.is-revealed`; on the last `transitionend`, restore the plain text (wrapping, find, translation).
+  `.is-revealed`; on the `transitionend` of the last line whose `propertyName` is `transform`,
+  restore the plain text (wrapping, find, translation).
   ```css
   .line { display: block; overflow: clip; overflow-clip-margin: .2em; }
   .in { display: inline-block; vertical-align: top; opacity: 0; transform: translateY(.55em);
     transition: transform var(--duration-slow) var(--ease-out), opacity var(--duration-base) var(--ease-out);
-    transition-delay: calc(var(--i) * 70ms); }               /* total stagger ≤ 300ms */
+    --delay: min(var(--i) * var(--stagger), var(--stagger-cap)); transition-delay: var(--delay); }
   .is-revealed .in { opacity: 1; transform: none; }
   ```
 - **Reduced / no JS:** the heading is plain text from the start. **Cost:** composite.
@@ -142,11 +160,11 @@ Load only for the accent you are building; budget and rules live in `43-accents.
   ```css
   ::view-transition-group(*) { animation-duration: var(--duration-slow); animation-timing-function: var(--ease-out); }
   @media (prefers-reduced-motion: reduce) {
-    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 120ms; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: var(--duration-fade); }
   }
   ```
   Multi-page: `@view-transition { navigation: auto; }` on both pages.
-- **Reduced:** no named element, a 120ms cross-fade only. **Cost:** composite (snapshots).
+- **Reduced:** no named element, a `--duration-fade` cross-fade only. **Cost:** composite (snapshots).
 - **Pass when:** focus moves to the new heading and back to the trigger; no name left after the
   swap; instant swap without the API.
 - **Frameworks:** flush the update inside the callback (React `flushSync`; Vue `await nextTick()`,
@@ -158,7 +176,7 @@ Load only for the accent you are building; budget and rules live in `43-accents.
 - **Where:** copy, inline save, "added" states; allowed on product surfaces (feedback, off-budget).
 - **Never:** unannounced; with a label change that resizes the button.
 - **Recipe:** both icons and both labels share one grid cell, so the button keeps its size; the
-  check draws with `pathLength="1"`.
+  check draws with `pathLength="1"`; the button carries `data-motion-accent="A7"`.
   ```css
   .icon, .label { display: inline-grid; } .icon > *, .label > * { grid-area: 1 / 1; }
   .check { opacity: 0; } .check path { stroke-dasharray: 1; stroke-dashoffset: 1; }
@@ -186,7 +204,7 @@ Load only for the accent you are building; budget and rules live in `43-accents.
   ```css
   .marquee-track { display: flex; inline-size: max-content; }
   .is-moving { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  .is-moving .marquee-track { animation: marquee-run 32s linear infinite; }
+  .is-moving .marquee-track { animation: marquee-run var(--accent-marquee-loop) linear infinite; }
   .is-moving:is(:hover, :focus-within) .marquee-track,
   .is-paused .marquee-track { animation-play-state: paused; }
   @keyframes marquee-run { to { transform: translateX(-50%); } }   /* RTL: +50% */

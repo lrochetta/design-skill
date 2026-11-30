@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Glowing border · Atelier accent demo</title>
 <style>
-:root{color-scheme:dark;--bg:oklch(0.19 0.012 255);--surface:oklch(0.235 0.014 255);--surface-2:oklch(0.27 0.016 255);--line:oklch(0.38 0.016 255);--text:oklch(0.95 0.006 255);--muted:oklch(0.78 0.012 255);--accent:oklch(0.82 0.13 172);--accent-ink:oklch(0.21 0.04 172);--radius:14px;--duration-instant:100ms;--duration-fast:180ms;--duration-base:280ms;--duration-slow:450ms;--ease-out:cubic-bezier(0.16,1,0.3,1);--ease-in-out:cubic-bezier(0.65,0,0.35,1);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+:root{color-scheme:dark;--bg:oklch(0.19 0.012 255);--surface:oklch(0.235 0.014 255);--surface-2:oklch(0.27 0.016 255);--line:oklch(0.38 0.016 255);--text:oklch(0.95 0.006 255);--muted:oklch(0.78 0.012 255);--accent:oklch(0.82 0.13 172);--accent-ink:oklch(0.21 0.04 172);--radius:14px;--duration-instant:100ms;--duration-fast:180ms;--duration-base:280ms;--duration-slow:450ms;--ease-out:cubic-bezier(0.16,1,0.3,1);--ease-in-out:cubic-bezier(0.65,0,0.35,1);--ease-in:cubic-bezier(0.7,0,0.84,0);--duration-fade:120ms;--stagger:30ms;--stagger-cap:300ms;--accent-glow-turn:3600ms;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text)}
 main{max-inline-size:72rem;margin-inline:auto;padding:3rem 1.5rem 4rem}
@@ -33,7 +33,7 @@ p{margin:0 0 1rem;max-inline-size:62ch}
   background:conic-gradient(from var(--glow-angle),transparent 0 60%,var(--accent) 80%,transparent 96%);
   mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);mask-clip:content-box,border-box;mask-composite:exclude}
 @media (prefers-reduced-motion:no-preference){
-  .glow::before{animation:glow-turn 3.6s linear 1}
+  .glow::before{animation:glow-turn var(--accent-glow-turn) linear 1}
   .glow:is(:hover,:focus-within)::before{animation-iteration-count:infinite}
 }
 @keyframes glow-turn{to{--glow-angle:360deg}}
@@ -52,7 +52,7 @@ p{margin:0 0 1rem;max-inline-size:62ch}
       <ul><li>One project</li><li>Community support</li></ul>
       <a class="btn" href="#solo">Start with Solo</a>
     </article>
-    <article class="card plan glow" aria-labelledby="studio-h">
+    <article class="card plan glow" data-motion-accent="A1" aria-labelledby="studio-h">
       <h3 id="studio-h">Studio <span class="muted">· recommended</span></h3>
       <p class="price">€24<span class="muted" style="font-size:1rem;font-weight:500"> / month</span></p>
       <ul><li>Unlimited projects</li><li>Shared design memory</li><li>Priority review queue</li></ul>
