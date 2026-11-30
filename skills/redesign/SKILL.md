@@ -53,7 +53,9 @@ first, change deliberately. Modules at `../design/references/`.
    reusing extracted brand tokens.
 
 5. **Verify against the old:** design review + pre-flight (`80`) + quality gates (`82`), and
-   confirm no SEO/a11y/flow regressions.
+   confirm no SEO/a11y/flow regressions. Run the visual check (`../design/references/84-visual-check.md`)
+   on the old and the new version with the same matrix, side by side: a capture that got worse
+   (contrast, layout shift, a missing element, the hero still frame) is a regression.
 6. **Close the inventory.** Tick every line of the step-1 inventory with the place it lives
    now (tab, "See all" dialog, tooltip, equivalent table). An element judged redundant may
    change form or place; it never vanishes. If it does not fit the new layout, it stays anyway

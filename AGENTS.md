@@ -44,6 +44,7 @@ Invoke: Claude Code `/design`; Codex `$design`; Gemini `activate_skill`; Antigra
 - Content: `60-ux-writing` `61-i18n-rtl`
 - Implementation: `70-component-libs` `71-css-2026` `72-frameworks` `73-handoff-qa`
 - Quality: `80-preflight` `81-anti-defaults` `82-quality-gates` `83-ethics-consent`
+  `84-visual-check`
 - Brand: `90-brand-kit`
 - Presets (pick ≤1): `presets/{minimalist,brutalist,soft-editorial,premium-dense}`
 

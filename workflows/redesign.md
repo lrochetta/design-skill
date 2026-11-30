@@ -23,7 +23,7 @@ Drives the `redesign` skill.
 4. **Build** the new version via the `new-surface` workflow, reusing extracted brand tokens.
 
 5. **Verify vs old**: `design-review` + `80` pre-flight + `82` gates; confirm no SEO/a11y/flow
-   regressions.
+   regressions. Capture old and new with `84` (same matrix) and compare side by side.
 
 ## Success criteria
 

@@ -42,10 +42,11 @@ What Atelier covers, and where the existing "taste skill" genre stops. ⭐ = dif
 | CSS 2026 | `71-css-2026` | partial | Tailwind v4, container queries, :has, popover/anchor |
 | Frameworks | `72-frameworks` | ⭐ rare | RSC/Suspense states, next/font CLS |
 | Design→code handoff/QA | `73-handoff-qa` | ⭐ **gap** | Token parity, states-complete, codegen review — the review spine |
-| Pre-flight | `80-preflight` | ✅ | Mechanical A–H gate |
+| Pre-flight | `80-preflight` | ✅ | Mechanical A–I gate (I = visual check, `84`) |
 | Anti-defaults | `81-anti-defaults` | ✅ | The good part of the genre, de-folklored |
 | Quality gates (CI) | `82-quality-gates` | ⭐ **gap** | axe/Lighthouse/Stylelint/visual-regression, real config |
 | Ethics + consent UI | `83-ethics-consent` | ⭐ **gap** | Dark-pattern taxonomy + GDPR/cookie consent symmetry |
+| Visual check (render → capture → critique) | `84-visual-check` + `scripts/visual-capture.mjs` | ⭐ **gap** | Browser in Docker, 390/1440 × light/dark/reduced, still-frame hero test, six-row grid, ≤3 rounds, "not visually verified" label |
 | Brand kit | `90-brand-kit` | partial | Brand→tokens, voice, logo suite |
 | Presets | `presets/*` | ✅ (as separate skills) | Loadable directions, not separate installs |
 

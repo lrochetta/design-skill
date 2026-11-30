@@ -24,7 +24,8 @@ Antigravity, or run step-by-step by any agent. Orchestrates the `design` skill's
 
 6. **Motion pass** (`40`/`41`): only justified motion, tokenized, reduced-motion safe (`23`).
 
-7. **Pre-flight** (`80-preflight.md`): run the full A–H checklist. Fix every failure. Do not
+7. **Pre-flight** (`80-preflight.md`): run the full A–I checklist, including the visual check
+   (`84-visual-check.md`: render, capture, critique, ≤3 rounds). Fix every failure. Do not
    deliver on a failing pre-flight.
 
 8. **(Optional) Gate** (`82-quality-gates.md`): if the project has CI, wire axe + Lighthouse +

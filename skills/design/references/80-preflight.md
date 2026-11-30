@@ -83,7 +83,13 @@ of how it looks. Fail closed: if you can't verify an item, treat it as failing.
 - [ ] Mobile-first; touch targets ≥44px; no hover-only affordances; inputs ≥16px (`38`)
 - [ ] Safe areas respected; thumb-reachable primary actions (`38`)
 
+## I. Visual check (`84`)
+
+- [ ] Rendered in a browser and captured: 390×844 and 1440×900, light, dark, reduced motion (`84`)
+- [ ] Still-frame test: the hero stands on its own with every animation off (`84`)
+- [ ] No P0/P1 left on the six-row grid after at most 3 rounds; or labelled "not visually verified"
+
 ## Sign-off
 
-Only when A–H pass. If gating in CI, wire `82-quality-gates.md` so B/E/G are enforced
+Only when A–I pass. If gating in CI, wire `82-quality-gates.md` so B/E/G are enforced
 automatically, not just self-attested.

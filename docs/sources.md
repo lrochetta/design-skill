@@ -52,6 +52,11 @@ authors and primary specs over stars.
   dead or stale.) Determinism: disable animations, hide carets, force reduced-motion, freeze clock.
 - Fonts/CLS: `font-display: optional` avoids swap-CLS; metric-override fallbacks / next/font;
   font swaps count toward CLS (good ≤0.1).
+- Visual check (`84`): Playwright docs (browser contexts with `colorScheme` / `reducedMotion`
+  emulation, screenshots, official Docker image); W3C Layout Instability API (`layout-shift`
+  entries) and the web.dev CLS definition (largest session window, 1 s gap, 5 s cap); W3C
+  Largest Contentful Paint API; WCAG 2.2 relative luminance and contrast ratio (1.4.3, 1.4.11);
+  MDN `prefers-color-scheme`, `prefers-reduced-motion`, `Document.getAnimations()`.
 
 ## Multi-CLI loading (primary)
 

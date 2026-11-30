@@ -138,6 +138,7 @@ Load a file when its trigger matches. One level deep, relative paths.
 | 81 | `81-anti-defaults.md` | Avoiding the "AI slop" tells; forbidden defaults |
 | 82 | `82-quality-gates.md` | axe / Lighthouse / CWV / visual regression / DS drift |
 | 83 | `83-ethics-consent.md` | Dark-pattern avoidance + cookie/GDPR consent UI |
+| 84 | `84-visual-check.md` | **Before delivering any UI** — render, capture, critique, fix (≤3 rounds) |
 | 90 | `90-brand-kit.md` | Brand identity, logo, voice, brand kit |
 
 ---
@@ -148,6 +149,11 @@ Every piece of UI passes `references/80-preflight.md` before you call it done.
 It is mechanical: contrast ratios, font discipline, hero fit, motion justification,
 a11y basics, anti-default scan. A failing pre-flight means the work is not finished,
 regardless of how it looks.
+
+Then look at what you built: `references/84-visual-check.md`. Render it in a browser (Docker,
+on a server or in CI), capture mobile and desktop, light, dark and reduced motion, critique the
+captures, fix every P0/P1, at most 3 rounds. No browser available: say so and label the work
+"not visually verified".
 
 ---
 
