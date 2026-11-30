@@ -30,6 +30,17 @@ of how it looks. Fail closed: if you can't verify an item, treat it as failing.
 - [ ] Loading = skeleton matching layout, not a collapsing spinner (`35`)
 - [ ] Error states have a plain message + retry; input preserved (`35`, `33`)
 - [ ] Success/confirmation shown; no layout shift between states (`35`)
+- [ ] Main content shown on arrival; no "Load" button to reveal it (`35`)
+
+## C3. Work items & obligations (if the UI lists alerts, tasks, deadlines or costs)
+
+- [ ] One card per item; severity = rail + icon + word; actions are in-card buttons (`3D`)
+- [ ] Obligations state what, period, amounts, renewal mode, dependants, consequence (`3D`)
+- [ ] No field invented from free text; unknown values named with their reason (`3D`)
+
+## C4. Redesign (if an existing screen was changed)
+
+- [ ] Before/after content inventory present, every line ticked with its new place (`redesign`)
 
 ## C2. Assets (if the UI uses icons/images)
 

@@ -31,6 +31,7 @@ What Atelier covers, and where the existing "taste skill" genre stops. ⭐ = dif
 | AI-native UI (chat/streaming/agentic) | `3A-ai-native-ui` | ⭐ **gap** | Stop control, provenance, inspectable steps — table-stakes 2026 |
 | Commerce/checkout/pricing/paywall | `3B-commerce-checkout` | ⭐ **gap** | No hidden cost, guest checkout, cancel=signup (Baymard) |
 | Settings/account/billing | `3C-settings-account` | ⭐ **gap** | Grouped, save model, danger zone, data rights |
+| Work items / notifications / obligations | `3D-work-items` | ⭐ **gap** | One card per item, in-card actions, intent tokens, costs readable on the spot |
 | Motion system | `40-motion-system` | partial | Duration/easing tokens, springs, choreography |
 | Motion on web | `41-motion-web` | partial | View Transitions, scroll-driven, perf budget |
 | UX research/flows | `50-ux-research-flows` | ⭐ **gap** | JTBD, flow mapping, Nielsen heuristics |

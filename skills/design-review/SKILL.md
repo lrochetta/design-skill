@@ -10,7 +10,7 @@ description: >
 license: MIT
 metadata:
   project: atelier
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Design review — audit an existing interface
@@ -29,7 +29,13 @@ load its reference modules (relative path `../design/references/`) as needed.
    - Accessibility (blockers): `../design/references/20-wcag22.md`, `21-aria-apg.md`,
      `22-keyboard-focus.md`, `23-motion-a11y.md`. If you can run tooling, use
      `82-quality-gates.md` (axe/Playwright/Lighthouse) — report actual violations.
-   - States: `35-states.md` — are empty/loading/error/no-results all handled?
+   - States: `35-states.md` — are empty/loading/error/no-results all handled? Does every tab
+     or page show its main content on arrival, without a "Load" click?
+   - Work items: `3D-work-items.md` — when the screen lists alerts, tasks, deadlines or costs:
+     one card per item, severity not by color alone, actions as in-card buttons, obligations
+     readable on the spot.
+   - After a redesign: is the before/after content inventory present and fully ticked? A
+     missing element is a **major** finding (`../redesign/SKILL.md`).
    - Foundations: `11-color.md` (contrast), `12-typography.md`, `13-space-grid.md`,
      `14-shape-elevation.md` — tokens vs raw values, contrast, type/space discipline.
    - Anti-defaults: `81-anti-defaults.md` — scan for AI-slop tells.

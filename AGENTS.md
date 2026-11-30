@@ -38,6 +38,7 @@ Invoke: Claude Code `/design`; Codex `$design`; Gemini `activate_skill`; Antigra
 - Surfaces: `30-landing` `31-dashboard-dataviz` `32-data-tables` `33-forms`
   `34-auth-onboarding` `35-states` `36-nav-ia-search` `37-feedback-overlays`
   `38-mobile-native` `39-email` `3A-ai-native-ui` `3B-commerce-checkout` `3C-settings-account`
+  `3D-work-items`
 - Motion: `40-motion-system` `41-motion-web`
 - UX process: `50-ux-research-flows` `51-critique-rubric`
 - Content: `60-ux-writing` `61-i18n-rtl`

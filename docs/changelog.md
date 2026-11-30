@@ -1,5 +1,17 @@
 # Changelog — Atelier
 
+## 2026-11-30 — v0.3.0 (work items, no-data-loss redesigns, content on arrival)
+
+- **New module `3D-work-items`** (resolves the `3D` reference already made by `3C`): one card per
+  alert, task, notification or deadline; severity by rail + icon + word; actions as in-card buttons
+  with intent color tokens; obligations (renewals, cost lines) readable on the spot; back-office
+  object screens fit 1366 × 768 with tabs, search and filters on every data view.
+- **`redesign`**: written content inventory before any change, ticked line by line after; no
+  element may vanish; new rule "No data loss".
+- **`35-states`**: rule 7, the main content shows on arrival, no "Load" button.
+- **`design-review`**, **`80-preflight`** (C, C3, C4), **`31-dashboard-dataviz`** and the `design`
+  router check and route to the new rules.
+
 ## 2026-07-22 — v0.2.1 (trusted-publishing rail verification)
 
 - First release published via the **OIDC Trusted Publisher** rail (GitHub Actions → npm, no token).

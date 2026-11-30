@@ -36,6 +36,10 @@ designed. Load this for almost every surface.
    error/empty fill the same container.
 6. **Loading has a floor and a ceiling.** Avoid the flash of a skeleton for <~200ms fetches
    (delay showing it); show progress or a message if >~2–3s.
+7. **No click to see what the user came for.** A page or a tab shows its main content as soon
+   as it opens, including through its direct address. No "Load", "Show details" or "Display"
+   button standing between the user and the primary content. Loading in the background is fine,
+   behind a skeleton at the final size (rule 5).
 
 ## Per-component checklist (apply to tables, lists, dashboards, detail views)
 
@@ -47,3 +51,4 @@ designed. Load this for almost every surface.
 - [ ] Offline handling
 - [ ] Success confirmation
 - [ ] No layout shift between any of them
+- [ ] Main content visible on arrival, deep links included

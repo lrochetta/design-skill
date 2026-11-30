@@ -12,7 +12,7 @@ description: >
 license: MIT
 metadata:
   project: atelier
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Design — routing engine
@@ -74,6 +74,7 @@ What surface am I building?
 ├─ HTML email                                 → 39-email.md
 ├─ Chat / streaming / agentic / generative AI → 3A-ai-native-ui.md
 ├─ Pricing / cart / checkout / paywall        → 3B-commerce-checkout.md
+├─ Alerts / tasks / notifications / deadlines → 3D-work-items.md
 └─ Settings / preferences / account / billing → 3C-settings-account.md
 ```
 
@@ -122,6 +123,7 @@ Load a file when its trigger matches. One level deep, relative paths.
 | 3A | `3A-ai-native-ui.md` | Chat, token streaming, agentic/tool UI, generative canvases |
 | 3B | `3B-commerce-checkout.md` | Pricing, cart, checkout, payment, paywall/subscription |
 | 3C | `3C-settings-account.md` | Settings, preferences, account, billing, danger zone |
+| 3D | `3D-work-items.md` | Alerts, tasks, approvals, notifications, deadlines, renewals, cost lines; back-office object screens |
 | 40 | `40-motion-system.md` | Motion tokens (easing/duration), spring, choreography |
 | 41 | `41-motion-web.md` | View transitions, scroll-driven, GSAP/Framer, perf budgets |
 | 50 | `50-ux-research-flows.md` | Personas, JTBD, user flows, IA, Nielsen heuristics |

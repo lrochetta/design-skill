@@ -35,6 +35,9 @@ color-blindness. Density and clarity win here, not polish.
    skeletons, and a real error message — dashboards hit these constantly.
 10. **Time range & filters are global and obvious.** One control affects the whole board;
     show the active range; make "no results for this filter" explicit.
+11. **Alerts, tasks and deadlines are cards, not rows.** A panel of things to resolve follows
+    `3D-work-items.md`: one card per item, severity by rail + icon + word, actions in the card;
+    a cost or a renewal states its period, amounts, renewal mode and consequence on the spot.
 
 ## Layout frame
 
@@ -51,3 +54,4 @@ ultrawide.
 - [ ] Empty/loading/error per widget
 - [ ] Global time range + filters, calm live updates
 - [ ] `dataviz` skill consulted for chart internals
+- [ ] Panels of alerts/tasks/deadlines follow `3D`

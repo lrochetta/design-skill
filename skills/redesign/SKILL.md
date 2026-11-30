@@ -9,7 +9,7 @@ description: >
 license: MIT
 metadata:
   project: atelier
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Redesign — change an existing product safely
@@ -26,6 +26,9 @@ first, change deliberately. Modules at `../design/references/`.
      invent over it.
    - Map current IA and key flows (`50-ux-research-flows.md`, `36-nav-ia-search.md`).
    - Inventory the surfaces (`3x` modules) and their states (`35-states.md`).
+   - **Write the content inventory, screen by screen**, before touching anything: every figure,
+     series, column, label, date, filter, sort, link, action, and the empty and error states.
+     One line per element, with where it shows today. This list is the contract of the redesign.
    - Run a design review (`../design-review` skill) to know what's actually broken vs merely
      dated. Separate the two.
 
@@ -51,6 +54,10 @@ first, change deliberately. Modules at `../design/references/`.
 
 5. **Verify against the old:** design review + pre-flight (`80`) + quality gates (`82`), and
    confirm no SEO/a11y/flow regressions.
+6. **Close the inventory.** Tick every line of the step-1 inventory with the place it lives
+   now (tab, "See all" dialog, tooltip, equivalent table). An element judged redundant may
+   change form or place; it never vanishes. If it does not fit the new layout, it stays anyway
+   (one more tab or dialog) and the report says so. An unticked line is a failed redesign.
 
 ## Rules
 
@@ -58,8 +65,11 @@ first, change deliberately. Modules at `../design/references/`.
 - Default to preserve; justify any overhaul against user goals.
 - SEO + a11y must not regress — flag both explicitly.
 - Extract and honor the existing brand; fix drift via the token system, not by restyling.
+- **No data loss.** Nothing a screen showed or allowed before disappears; the before/after
+  inventory proves it and is saved in the project docs.
 
 ## Output
 
-An audit summary (current tokens/IA/issues) → mode decision + rationale → migration plan
-(SEO/a11y/muscle-memory risks flagged) → the redesigned implementation → verification.
+An audit summary (current tokens/IA/issues) and the content inventory → mode decision +
+rationale → migration plan (SEO/a11y/muscle-memory risks flagged) → the redesigned
+implementation → verification, with the inventory ticked line by line.
