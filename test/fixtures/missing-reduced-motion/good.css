@@ -1,0 +1,4 @@
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .card { animation: rise 240ms ease-out both; }
+}

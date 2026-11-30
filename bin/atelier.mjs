@@ -118,11 +118,18 @@ function doUnlink() {
 }
 
 switch (cmd) {
+  case 'detect': {
+    const { main } = await import('../detector/cli.mjs');
+    try { process.exitCode = main(argv.slice(argv.indexOf('detect') + 1)); }
+    catch (e) { say(`${C.red}[error]${C.reset} ${e.message}`); process.exitCode = 1; }
+    break;
+  }
   case 'link': doLink(); break;
   case 'unlink': doUnlink(); break;
   default:
     say(`Atelier — cross-OS skill linker\n`);
     say(`  design-skill link [--project <path>] [--dry]   link skills into CLI discovery dirs`);
     say(`  design-skill unlink [--project <path>] [--dry] remove the links (keeps the source)`);
+    say(`  design-skill detect [paths] [--format json|sarif]  mechanical design checks (CI)`);
     process.exit(cmd === '--help' || cmd === '-h' ? 0 : 1);
 }

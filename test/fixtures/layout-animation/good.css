@@ -1,0 +1,2 @@
+.drawer { transition: transform 300ms ease, opacity 200ms; }
+.btn { transition: background-color 150ms ease-out; }

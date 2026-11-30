@@ -1,0 +1,26 @@
+name: ci
+
+# Detector tests, rule-id coverage and reference size budgets. Runs on GitHub's runners
+# (never on a laptop). No dependencies to install: Node built-ins only.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - run: node scripts/check-budgets.mjs

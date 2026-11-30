@@ -140,6 +140,20 @@ Load a file when its trigger matches. One level deep, relative paths.
 | 83 | `83-ethics-consent.md` | Dark-pattern avoidance + cookie/GDPR consent UI |
 | 90 | `90-brand-kit.md` | Brand identity, logo, voice, brand kit |
 
+### Steering verbs (push an existing design one way)
+
+Load **one** `references/steer/<verb>.md` when the ask is a direction, not a surface. Each gives
+the aim, the moves, what must still pass, and where to stop.
+
+| Verb | Ask sounds like |
+|---|---|
+| `bolder` | more punch, too bland, plus audacieux |
+| `quieter` | too busy, calm it down, plus sobre |
+| `distill` | simplify, too much, épure |
+| `harden` | edge cases, production ready, robust |
+| `clarify` | unclear wording, rewrite the copy |
+| `adapt` | make it work on mobile, responsive |
+
 ---
 
 ## STEP 3 — Before you deliver (non-negotiable)
@@ -147,7 +161,7 @@ Load a file when its trigger matches. One level deep, relative paths.
 Every piece of UI passes `references/80-preflight.md` before you call it done.
 It is mechanical: contrast ratios, font discipline, hero fit, motion justification,
 a11y basics, anti-default scan. A failing pre-flight means the work is not finished,
-regardless of how it looks.
+regardless of how it looks. In CI, the detector checks the mechanical part (`82` §7).
 
 ---
 

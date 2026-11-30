@@ -1,0 +1,2 @@
+.drawer { transition: width 300ms ease, opacity 200ms; }
+.btn { transition: all .2s; }

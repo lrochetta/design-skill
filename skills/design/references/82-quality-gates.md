@@ -89,6 +89,16 @@ There is **no generic "design-tokens" lint plugin** in 2026 — assemble it:
 - **Omlet** (`@omlet/cli`) or `react-scanner` to measure which design-system components are used
   vs bespoke — surfaces drift (teams re-styling instead of composing, `70`).
 
+## 7. Atelier detector (source checks tied to rule ids)
+
+`npx design-skill detect src --format sarif -o atelier.sarif` reads HTML, CSS, JSX/TSX, Vue,
+Svelte, Astro and server templates; no browser. 30 checks, each tied to `AD-`/`PF-` ids
+(`--list-rules`); `detector/catalog.json` says which ids stay manual and why. Exit 0 clean,
+2 on findings (`--fail-on error` to gate errors only). Upload the SARIF to code scanning.
+Waive in a comment, with a reason, optionally dated:
+`/* atelier-ignore AD-TYPE-DEFAULT-SANS until=2027-06-30 -- Inter is the brand face */`.
+Waivers that suppress nothing are reported as stale (`--strict-waivers` fails on them).
+
 ## Recommended minimum gate (any serious project)
 
 - [ ] `@axe-core/playwright` on key flows, gate serious+critical → zero
@@ -97,3 +107,4 @@ There is **no generic "design-tokens" lint plugin** in 2026 — assemble it:
 - [ ] Stylelint `color-no-hex` + `declaration-strict-value` (no raw values)
 - [ ] `better-tailwindcss` for class hygiene
 - [ ] Visual regression (Playwright/Chromatic/Argos) on core screens, deterministic config
+- [ ] Atelier detector in CI, SARIF uploaded, no stale waivers (§7)

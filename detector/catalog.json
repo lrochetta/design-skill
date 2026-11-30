@@ -1,0 +1,330 @@
+{
+  "$comment": "Rule ids of 81-anti-defaults (AD-*) and 80-preflight (PF-*), written in the references as <!-- id: AD-SLUG --> at the start of a list item, and how the detector covers each. detected: at least one check in detector/rules.mjs lists the id in refs. manual: needs a rendered page, the brief or human judgment (reason says which). proposed: an id the detector uses for an 80 item that has no id comment yet; add the comment to 80 and drop the flag.",
+  "rules": {
+    "AD-LAYOUT-CENTERED-HERO": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Centered hero at high VARIANCE",
+      "reason": "Depends on the VARIANCE dial of the brief and on the rendered layout (visual check)."
+    },
+    "AD-LAYOUT-THREE-CARDS": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Three equal feature cards",
+      "reason": "Equal weight is judged on the rendered layout; a 3-column grid alone is often right."
+    },
+    "AD-LAYOUT-NO-MEASURE": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Everything full-width, no max-width",
+      "reason": "Line length depends on rendered width and font; measure it on a capture."
+    },
+    "AD-LAYOUT-UNIFORM-PADDING": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Uniform section padding used as \"breathing\"",
+      "reason": "Rhythm is judged across the rendered page."
+    },
+    "AD-LAYOUT-EYEBROW-EVERYWHERE": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Eyebrow micro-label on every section",
+      "reason": "Needs the section structure of the rendered page."
+    },
+    "AD-LAYOUT-SYMMETRY": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Symmetric everything",
+      "reason": "A focal point is a visual judgment."
+    },
+    "AD-COLOR-RAW-PALETTE": {
+      "source": "81-anti-defaults.md",
+      "mode": "detected",
+      "title": "Default Tailwind palette raw"
+    },
+    "AD-COLOR-GRADIENT-EVERYWHERE": {
+      "source": "81-anti-defaults.md",
+      "mode": "detected",
+      "title": "Gradient-everywhere"
+    },
+    "AD-COLOR-DEFAULT-PURPLE": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Purple/violet as the default brand hue",
+      "reason": "Whether the hue came from the brief is not visible in code."
+    },
+    "AD-COLOR-DEAD-GRAY": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Dead-gray neutrals",
+      "reason": "Untinted grays are legitimate in some systems; judge them with the palette."
+    },
+    "AD-COLOR-NO-SYSTEM": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": ">5 colors",
+      "reason": "Needs the resolved palette, not source literals."
+    },
+    "AD-COLOR-HOUSE-PALETTE": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "The reused \"premium\" palette",
+      "reason": "Needs memory across projects (design memory), not one codebase."
+    },
+    "AD-TYPE-DEFAULT-SANS": {
+      "source": "81-anti-defaults.md",
+      "mode": "detected",
+      "title": "Inter (or Geist) by default"
+    },
+    "AD-TYPE-PREMIUM-SERIF": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Serif to look \"premium\"",
+      "reason": "Depends on the brief."
+    },
+    "AD-TYPE-SIZE-ONLY": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "One weight, size-only hierarchy",
+      "reason": "Hierarchy is judged on the rendered page."
+    },
+    "AD-TYPE-TOO-MANY-FAMILIES": {
+      "source": "81-anti-defaults.md",
+      "mode": "detected",
+      "title": "Three+ font families"
+    },
+    "AD-IMG-DIV-MOCKUP": {
+      "source": "81-anti-defaults.md",
+      "mode": "detected",
+      "title": "Device or product mockups drawn with divs"
+    },
+    "AD-IMG-BLOB-FILLER": {
+      "source": "81-anti-defaults.md",
+      "mode": "detected",
+      "title": "Decorative blob SVGs / floating gradient orbs"
+    },
+    "AD-IMG-STOCK-FILLER": {
+      "source": "81-anti-defaults.md",
+      "mode": "detected",
+      "title": "Placeholder / atmospheric stock filler"
+    },
+    "AD-COMP-GLASS-EVERYWHERE": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Glassmorphism everywhere",
+      "reason": "A few translucent layers are fine; the tell is visual dominance."
+    },
+    "AD-COMP-EMOJI-ICONS": {
+      "source": "81-anti-defaults.md",
+      "mode": "detected",
+      "title": "Emoji as UI icons"
+    },
+    "AD-COMP-HEAVY-SHADOW": {
+      "source": "81-anti-defaults.md",
+      "mode": "detected",
+      "title": "`shadow-2xl` on everything"
+    },
+    "AD-MOTION-REVEAL-EVERYTHING": {
+      "source": "81-anti-defaults.md",
+      "mode": "detected",
+      "title": "Everything fades/slides in on scroll"
+    },
+    "AD-MOTION-AUTOPLAY-PARALLAX": {
+      "source": "81-anti-defaults.md",
+      "mode": "detected",
+      "title": "Autoplay carousels"
+    },
+    "AD-MOTION-SCROLL-HIJACK": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Hijacked smooth scroll",
+      "reason": "v2 candidate (smooth-scroll library imports); today judged on the running page."
+    },
+    "AD-MOTION-TEXT-SPLIT": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Text animated per character, or in a loop",
+      "reason": "v2 candidate (split-text helpers); needs the rendered text to judge."
+    },
+    "AD-MOTION-CUSTOM-CURSOR": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Custom or magnetic cursor",
+      "reason": "v2 candidate (cursor: none with a follower); needs the running page."
+    },
+    "AD-MOTION-BOUNCY-SPRING": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Over-bouncy springs",
+      "reason": "Bounce is a parameter of the motion library; judge it against the limits of 40."
+    },
+    "AD-MOTION-STAGGER-EVERYWHERE": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Stagger on everything",
+      "reason": "Stagger scope (first appearance vs every filter) is runtime behaviour."
+    },
+    "AD-MOTION-ROLLING-COUNTER": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Rolling counters on operational data",
+      "reason": "Whether the number is operational data needs the product context."
+    },
+    "AD-MOTION-MARQUEE-NO-PAUSE": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Marquee without a pause",
+      "reason": "Pause control and hover/focus stop are runtime behaviour."
+    },
+    "AD-MOTION-CONFETTI": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Confetti for routine actions",
+      "reason": "Whether the action is routine needs the product context."
+    },
+    "AD-MOTION-3D-GADGET": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Decorative 3D gadgets",
+      "reason": "Whether 3D carries information needs the brief."
+    },
+    "AD-MOTION-ACCENT-STACK": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Stacked accents",
+      "reason": "Accents per viewport are counted on the rendered page."
+    },
+    "AD-MOTION-FAKE-HSCROLL": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Fake horizontal scroll",
+      "reason": "Pinned horizontal tracks are judged on the running page."
+    },
+    "AD-MOTION-DEBUG-MARKERS": {
+      "source": "81-anti-defaults.md",
+      "mode": "detected",
+      "title": "Animation debug markers in production"
+    },
+    "AD-COPY-GENERIC-ACTION": {
+      "source": "81-anti-defaults.md",
+      "mode": "detected",
+      "title": "\"Submit\" / \"OK\" buttons"
+    },
+    "AD-COPY-VAGUE-PROOF": {
+      "source": "81-anti-defaults.md",
+      "mode": "detected",
+      "title": "\"Trusted by thousands\""
+    },
+    "AD-COPY-EM-DASH-NOTE": {
+      "source": "81-anti-defaults.md",
+      "mode": "manual",
+      "title": "Em dashes used as an \"AI tell\" superstition",
+      "reason": "A copy-editing preference, never enforced mechanically."
+    },
+    "PF-MOTION-LOOP": {
+      "source": "80-preflight.md",
+      "mode": "manual",
+      "title": "At most one loop per viewport, pause after 5 s",
+      "reason": "Runtime probe in 82 §6 (document.getAnimations)."
+    },
+    "PF-MOTION-TOKENS": {
+      "source": "80-preflight.md",
+      "mode": "manual",
+      "title": "Durations, delays and easings are tokens",
+      "reason": "Stylelint declaration-strict-value rule in 82 §6."
+    },
+    "PF-MOTION-PROPS": {
+      "source": "80-preflight.md",
+      "mode": "detected",
+      "title": "Only transform, opacity, clip-path, filter animate"
+    },
+    "PF-MOTION-REDUCED": {
+      "source": "80-preflight.md",
+      "mode": "detected",
+      "title": "Every animating file has a reduced-motion gate"
+    },
+    "PF-MOTION-DEBUG": {
+      "source": "80-preflight.md",
+      "mode": "detected",
+      "title": "No animation debug markers shipped"
+    },
+    "PF-COLOR-TOKENS": {
+      "source": "80-preflight.md",
+      "mode": "detected",
+      "title": "Colors are OKLCH semantic tokens, no raw hex/rgb",
+      "proposed": true
+    },
+    "PF-TYPE-DISCIPLINE": {
+      "source": "80-preflight.md",
+      "mode": "detected",
+      "title": "Two font families at most, fixed scale",
+      "proposed": true
+    },
+    "PF-SPACE-SCALE": {
+      "source": "80-preflight.md",
+      "mode": "detected",
+      "title": "Spacing on the 4px scale, gap not space-*",
+      "proposed": true
+    },
+    "PF-A11Y-SEMANTIC": {
+      "source": "80-preflight.md",
+      "mode": "detected",
+      "title": "Semantic HTML; widgets from headless libs",
+      "proposed": true
+    },
+    "PF-A11Y-KEYBOARD": {
+      "source": "80-preflight.md",
+      "mode": "detected",
+      "title": "Keyboard operable, logical order, focus visible",
+      "proposed": true
+    },
+    "PF-A11Y-NAMES": {
+      "source": "80-preflight.md",
+      "mode": "detected",
+      "title": "Inputs labelled, icon buttons named",
+      "proposed": true
+    },
+    "PF-A11Y-REFLOW": {
+      "source": "80-preflight.md",
+      "mode": "detected",
+      "title": "Reflow at 320px, zoom to 200%",
+      "proposed": true
+    },
+    "PF-A11Y-DOCUMENT": {
+      "source": "80-preflight.md",
+      "mode": "detected",
+      "title": "Headings, landmarks, html lang, image alt",
+      "proposed": true
+    },
+    "PF-ICON-SET": {
+      "source": "80-preflight.md",
+      "mode": "detected",
+      "title": "One SVG icon set, no icon font, no emoji icons",
+      "proposed": true
+    },
+    "PF-COPY-ACTION-LABELS": {
+      "source": "80-preflight.md",
+      "mode": "detected",
+      "title": "Buttons name actions",
+      "proposed": true
+    },
+    "PF-COPY-LINK-TEXT": {
+      "source": "80-preflight.md",
+      "mode": "detected",
+      "title": "Link text names its destination",
+      "proposed": true
+    },
+    "PF-IMPL-CLS": {
+      "source": "80-preflight.md",
+      "mode": "detected",
+      "title": "Font CLS handled, images sized",
+      "proposed": true
+    },
+    "PF-ETHICS-CONSENT": {
+      "source": "80-preflight.md",
+      "mode": "detected",
+      "title": "Consent symmetric, nothing pre-ticked",
+      "proposed": true
+    }
+  }
+}

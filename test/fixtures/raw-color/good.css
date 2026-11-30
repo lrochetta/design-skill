@@ -1,0 +1,2 @@
+:root { --color-text: oklch(25% 0.02 260); --color-surface: oklch(99% 0.005 260); }
+.card { color: var(--color-text); background: var(--color-surface, #fff); }
