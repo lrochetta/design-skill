@@ -55,6 +55,10 @@ third-party embeds (cookie banners, chat widgets, iframes, ads), hidden elements
 | medium | De facto recurring value, or a declared token with a single consumer | agreement **and** recurrence |
 | low | Role ambiguous or sources disagree | agreement **or** recurrence, not both |
 
+**Decided** (moodboard mode, `../../design-moodboard/SKILL.md`): values the user chose from a
+moodboard before any code exists. They are intent, not observation: recurrence is `0, not yet in
+code` and the first refresh after a build re-rates every row on the repository scale above.
+
 Low values may enter the header, but the ledger marks them and the `design` skill confirms them
 with the user before building a new pattern on them.
 

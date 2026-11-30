@@ -52,6 +52,9 @@ first, change deliberately. Modules at `../design/references/`.
    - Keep accessibility at least as good as before; a redesign that regresses a11y is a
      regression (`20`–`23`).
 
+   Unsure of the new look? Run `../design-moodboard/SKILL.md` in redesign mode: a current-state
+   board plus directions, side by side, before any code.
+
 4. **Build the new version** with the `design` skill (dials + surface modules + pre-flight),
    reusing extracted brand tokens.
 

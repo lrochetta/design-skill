@@ -1,0 +1,206 @@
+{
+  "lang": "fr",
+  "format": 1,
+  "brief": "Site de réservation de la maison de quartier Halle : ateliers, salles, caution.",
+  "content": {
+    "card": {
+      "title": "Atelier réparation vélo",
+      "meta": "Samedi 13 décembre · 10:00 – 12:30 · Cour intérieure",
+      "body": "Apportez votre vélo : un bénévole vous montre comment régler freins et dérailleur. Outils fournis.",
+      "action": "Réserver ma place",
+      "secondary": "Voir le programme"
+    },
+    "field": {
+      "title": "Recevoir la confirmation",
+      "label": "Adresse e-mail",
+      "type": "email",
+      "value": "claire.martin@exemple.fr",
+      "invalid": "claire.martin.exemple.fr",
+      "hint": "Nous y envoyons le récapitulatif et le lien d’annulation.",
+      "errorTag": "erreur"
+    },
+    "table": {
+      "caption": "Réservations de la semaine",
+      "columns": [
+        "Salle",
+        "Date",
+        "Créneau",
+        "Places"
+      ],
+      "numeric": [
+        3
+      ],
+      "rows": [
+        [
+          "Grande salle",
+          "12 déc.",
+          "18:00 – 21:00",
+          "48 / 60"
+        ],
+        [
+          "Salle des Canuts",
+          "13 déc.",
+          "10:00 – 12:30",
+          "12 / 14"
+        ],
+        [
+          "Atelier bois",
+          "14 déc.",
+          "14:00 – 17:00",
+          "6 / 8"
+        ]
+      ]
+    },
+    "alerts": {
+      "words": {
+        "info": "Info",
+        "success": "Confirmé",
+        "warning": "Attention",
+        "danger": "Refusé"
+      },
+      "info": "Les inscriptions de janvier ouvrent le 15 décembre.",
+      "success": "Grande salle réservée le 12 décembre, 18:00.",
+      "warning": "Plus que 2 places pour l’atelier vélo.",
+      "danger": "Caution refusée par la banque. Essayez une autre carte ou réglez sur place."
+    },
+    "figures": [
+      {
+        "label": "habitants inscrits",
+        "value": 1284
+      },
+      {
+        "label": "ateliers ce mois-ci",
+        "value": 37
+      },
+      {
+        "label": "caution de salle",
+        "value": 50,
+        "currency": "EUR"
+      }
+    ],
+    "emptyHint": "Vos prochaines réservations s’afficheront ici."
+  },
+  "id": "b",
+  "name": "Salle claire",
+  "read": "site de réservation associatif · voisins de 18 à 80 ans · calme, clair, service public",
+  "differs": "Une seule famille (Public Sans), fond froid très clair, bleu de service, angles doux et ombres légères, densité plus haute : un outil qu’on comprend sans y penser.",
+  "dials": {
+    "variance": 3,
+    "motion": 3,
+    "density": 6
+  },
+  "colors": {
+    "surface": "oklch(0.985 0.004 240)",
+    "surface-raised": "oklch(1 0 0)",
+    "surface-sunken": "oklch(0.955 0.008 240)",
+    "text": "oklch(0.25 0.02 250)",
+    "text-muted": "oklch(0.47 0.02 250)",
+    "border": "oklch(0.9 0.008 250)",
+    "border-strong": "oklch(0.58 0.02 250)",
+    "primary": "oklch(0.48 0.12 245)",
+    "on-primary": "oklch(0.99 0 0)",
+    "focus": "oklch(0.55 0.2 300)",
+    "danger": "oklch(0.52 0.19 27)",
+    "success": "oklch(0.55 0.13 155)",
+    "warning": "oklch(0.62 0.13 70)",
+    "dark": {
+      "surface": "oklch(0.2 0.012 250)",
+      "surface-raised": "oklch(0.245 0.014 250)",
+      "surface-sunken": "oklch(0.175 0.012 250)",
+      "text": "oklch(0.94 0.008 250)",
+      "text-muted": "oklch(0.76 0.012 250)",
+      "border": "oklch(0.34 0.012 250)",
+      "border-strong": "oklch(0.62 0.015 250)",
+      "primary": "oklch(0.76 0.12 245)",
+      "on-primary": "oklch(0.2 0.03 250)",
+      "focus": "oklch(0.78 0.12 300)",
+      "danger": "oklch(0.74 0.15 27)",
+      "success": "oklch(0.77 0.13 155)",
+      "warning": "oklch(0.82 0.13 75)"
+    }
+  },
+  "typography": {
+    "display": {
+      "fontFamily": "Public Sans, Helvetica, Arial, sans-serif",
+      "fontSize": "2.5rem",
+      "fontWeight": 700,
+      "lineHeight": 1.12,
+      "letterSpacing": "-0.015em"
+    },
+    "heading": {
+      "fontFamily": "Public Sans, Helvetica, Arial, sans-serif",
+      "fontSize": "1.25rem",
+      "fontWeight": 600,
+      "lineHeight": 1.25
+    },
+    "body": {
+      "fontFamily": "Public Sans, Helvetica, Arial, sans-serif",
+      "fontSize": "1rem",
+      "fontWeight": 400,
+      "lineHeight": 1.55
+    },
+    "label": {
+      "fontFamily": "Public Sans, Helvetica, Arial, sans-serif",
+      "fontSize": "0.875rem",
+      "fontWeight": 600,
+      "lineHeight": 1.3
+    },
+    "numeric": {
+      "fontFamily": "Public Sans, Helvetica, Arial, sans-serif",
+      "fontSize": "1rem",
+      "fontWeight": 600,
+      "lineHeight": 1.3
+    }
+  },
+  "fonts": [
+    {
+      "family": "Public Sans",
+      "weight": 400,
+      "src": "@fontsource/public-sans/files/public-sans-latin-400-normal.woff2"
+    },
+    {
+      "family": "Public Sans",
+      "weight": 600,
+      "src": "@fontsource/public-sans/files/public-sans-latin-600-normal.woff2"
+    },
+    {
+      "family": "Public Sans",
+      "weight": 700,
+      "src": "@fontsource/public-sans/files/public-sans-latin-700-normal.woff2"
+    }
+  ],
+  "rounded": {
+    "sm": "6px",
+    "md": "8px",
+    "lg": "12px"
+  },
+  "spacing": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "12px",
+    "lg": "20px",
+    "xl": "40px"
+  },
+  "elevation": {
+    "raised": "0 1px 2px oklch(0.3 0.02 250 / 0.08), 0 2px 8px oklch(0.3 0.02 250 / 0.06)",
+    "raised-dark": "0 1px 2px oklch(0 0 0 / 0.4)"
+  },
+  "motion": {
+    "quick": {
+      "duration": "120ms",
+      "timingFunction": "cubic-bezier(0.2, 0, 0, 1)"
+    }
+  },
+  "accent": null,
+  "imagery": "Peu d’images : un plan de la Halle en SVG (salles cliquables) et des pictogrammes d’une même famille ; les photos du lieu seulement dans la fiche de chaque salle.",
+  "voice": {
+    "button": "Réserver une salle",
+    "secondary": "Voir les ateliers",
+    "error": "Il manque le « @ » : vérifiez l’adresse, par exemple prenom@exemple.fr.",
+    "empty": "Aucune réservation pour l’instant",
+    "emptyAction": "Réserver une salle",
+    "tone": "Neutre et précis, comme un bon guichet : l’information d’abord, une phrase par idée.",
+    "headline": "Réservez une salle ou un atelier à la Halle",
+    "lead": "Disponibilités en temps réel, caution de 50 € rendue après l’événement, annulation gratuite jusqu’à la veille."
+  }
+}

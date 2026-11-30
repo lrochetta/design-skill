@@ -1,0 +1,211 @@
+{
+  "lang": "fr",
+  "format": 1,
+  "brief": "Site de réservation de la maison de quartier Halle : ateliers, salles, caution.",
+  "content": {
+    "card": {
+      "title": "Atelier réparation vélo",
+      "meta": "Samedi 13 décembre · 10:00 – 12:30 · Cour intérieure",
+      "body": "Apportez votre vélo : un bénévole vous montre comment régler freins et dérailleur. Outils fournis.",
+      "action": "Réserver ma place",
+      "secondary": "Voir le programme"
+    },
+    "field": {
+      "title": "Recevoir la confirmation",
+      "label": "Adresse e-mail",
+      "type": "email",
+      "value": "claire.martin@exemple.fr",
+      "invalid": "claire.martin.exemple.fr",
+      "hint": "Nous y envoyons le récapitulatif et le lien d’annulation.",
+      "errorTag": "erreur"
+    },
+    "table": {
+      "caption": "Réservations de la semaine",
+      "columns": [
+        "Salle",
+        "Date",
+        "Créneau",
+        "Places"
+      ],
+      "numeric": [
+        3
+      ],
+      "rows": [
+        [
+          "Grande salle",
+          "12 déc.",
+          "18:00 – 21:00",
+          "48 / 60"
+        ],
+        [
+          "Salle des Canuts",
+          "13 déc.",
+          "10:00 – 12:30",
+          "12 / 14"
+        ],
+        [
+          "Atelier bois",
+          "14 déc.",
+          "14:00 – 17:00",
+          "6 / 8"
+        ]
+      ]
+    },
+    "alerts": {
+      "words": {
+        "info": "Info",
+        "success": "Confirmé",
+        "warning": "Attention",
+        "danger": "Refusé"
+      },
+      "info": "Les inscriptions de janvier ouvrent le 15 décembre.",
+      "success": "Grande salle réservée le 12 décembre, 18:00.",
+      "warning": "Plus que 2 places pour l’atelier vélo.",
+      "danger": "Caution refusée par la banque. Essayez une autre carte ou réglez sur place."
+    },
+    "figures": [
+      {
+        "label": "habitants inscrits",
+        "value": 1284
+      },
+      {
+        "label": "ateliers ce mois-ci",
+        "value": 37
+      },
+      {
+        "label": "caution de salle",
+        "value": 50,
+        "currency": "EUR"
+      }
+    ],
+    "emptyHint": "Vos prochaines réservations s’afficheront ici."
+  },
+  "id": "c",
+  "name": "Veillée",
+  "read": "site de réservation associatif · voisins de 18 à 80 ans · programme culturel du soir, éditorial",
+  "differs": "Programme de soirée : titres en serif éditorial, bleu nuit et ambre, sombre au choix, boutons pilule et une bordure lumineuse sur l’atelier mis en avant.",
+  "dials": {
+    "variance": 6,
+    "motion": 6,
+    "density": 3
+  },
+  "colors": {
+    "surface": "oklch(0.975 0.008 250)",
+    "surface-raised": "oklch(0.99 0.003 250)",
+    "surface-sunken": "oklch(0.94 0.012 250)",
+    "text": "oklch(0.21 0.035 262)",
+    "text-muted": "oklch(0.45 0.03 262)",
+    "border": "oklch(0.88 0.012 255)",
+    "border-strong": "oklch(0.55 0.03 262)",
+    "primary": "oklch(0.5 0.12 52)",
+    "on-primary": "oklch(0.99 0.005 80)",
+    "focus": "oklch(0.5 0.16 262)",
+    "danger": "oklch(0.52 0.19 25)",
+    "success": "oklch(0.53 0.12 160)",
+    "warning": "oklch(0.6 0.13 70)",
+    "dark": {
+      "surface": "oklch(0.19 0.03 262)",
+      "surface-raised": "oklch(0.235 0.035 262)",
+      "surface-sunken": "oklch(0.16 0.03 262)",
+      "text": "oklch(0.94 0.012 80)",
+      "text-muted": "oklch(0.77 0.02 80)",
+      "border": "oklch(0.33 0.03 262)",
+      "border-strong": "oklch(0.62 0.03 262)",
+      "primary": "oklch(0.82 0.13 75)",
+      "on-primary": "oklch(0.2 0.035 262)",
+      "focus": "oklch(0.8 0.1 240)",
+      "danger": "oklch(0.74 0.15 25)",
+      "success": "oklch(0.78 0.12 160)",
+      "warning": "oklch(0.84 0.12 85)"
+    }
+  },
+  "typography": {
+    "display": {
+      "fontFamily": "Fraunces, Georgia, serif",
+      "fontSize": "3rem",
+      "fontWeight": 600,
+      "lineHeight": 1.08,
+      "letterSpacing": "-0.01em"
+    },
+    "heading": {
+      "fontFamily": "Fraunces, Georgia, serif",
+      "fontSize": "1.375rem",
+      "fontWeight": 600,
+      "lineHeight": 1.2
+    },
+    "body": {
+      "fontFamily": "Source Sans 3, Segoe UI, sans-serif",
+      "fontSize": "1.0625rem",
+      "fontWeight": 400,
+      "lineHeight": 1.6
+    },
+    "label": {
+      "fontFamily": "Source Sans 3, Segoe UI, sans-serif",
+      "fontSize": "0.9375rem",
+      "fontWeight": 600,
+      "lineHeight": 1.3
+    },
+    "numeric": {
+      "fontFamily": "Source Sans 3, Segoe UI, sans-serif",
+      "fontSize": "1rem",
+      "fontWeight": 600,
+      "lineHeight": 1.3
+    }
+  },
+  "fonts": [
+    {
+      "family": "Fraunces",
+      "weight": 600,
+      "src": "@fontsource/fraunces/files/fraunces-latin-600-normal.woff2"
+    },
+    {
+      "family": "Source Sans 3",
+      "weight": 400,
+      "src": "@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2"
+    },
+    {
+      "family": "Source Sans 3",
+      "weight": 600,
+      "src": "@fontsource/source-sans-3/files/source-sans-3-latin-600-normal.woff2"
+    }
+  ],
+  "rounded": {
+    "sm": "8px",
+    "md": "999px",
+    "lg": "18px"
+  },
+  "spacing": {
+    "xs": "4px",
+    "sm": "10px",
+    "md": "18px",
+    "lg": "32px",
+    "xl": "64px"
+  },
+  "elevation": {
+    "raised": "0 2px 4px oklch(0.25 0.03 262 / 0.06), 0 12px 32px oklch(0.25 0.03 262 / 0.08)",
+    "raised-dark": "0 0 0 1px oklch(1 0 0 / 0.04), 0 12px 32px oklch(0 0 0 / 0.45)"
+  },
+  "motion": {
+    "quick": {
+      "duration": "160ms",
+      "timingFunction": "cubic-bezier(0.2, 0, 0, 1)"
+    }
+  },
+  "accent": {
+    "id": "glow-border",
+    "slot": "card",
+    "why": "Un seul atelier est mis en avant chaque semaine : la bordure le désigne sans ajouter de badge criard.",
+    "css": "/* glow-border (43-accents). Rest state = a still ring at full contrast; it turns once when motion is welcome. */\n@property --mb-angle { syntax: '<angle>'; inherits: false; initial-value: 40deg; }\n.mb-accent { position: relative; }\n.mb-accent::before {\n  content: \"\"; position: absolute; inset: -1px; padding: 2px; border-radius: inherit; pointer-events: none;\n  background: conic-gradient(from var(--mb-angle), var(--c-primary), transparent 28%, transparent 72%, var(--c-primary));\n  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);\n}\n@media (prefers-reduced-motion: no-preference) {\n  .mb-accent::before { animation: mb-turn 3.6s cubic-bezier(0.4, 0, 0.2, 1) 500ms 1; }\n}\n@keyframes mb-turn { to { --mb-angle: 400deg; } }"
+  },
+  "imagery": "Photos des soirées de la Halle (concerts, veillées, repas), lumière chaude, grain assumé, sujets de dos ou de profil quand les personnes n’ont pas donné leur accord ; vignettes au format 4:5, jamais de dégradé par-dessus le texte.",
+  "voice": {
+    "button": "Réserver une salle",
+    "secondary": "Voir les ateliers",
+    "error": "Il manque le « @ » : vérifiez l’adresse, par exemple prenom@exemple.fr.",
+    "empty": "Aucune réservation pour l’instant",
+    "emptyAction": "Réserver une salle",
+    "tone": "Accueillant, un peu littéraire dans les titres, toujours concret dans les boutons et les erreurs.",
+    "headline": "Ce soir, on se retrouve à la Halle",
+    "lead": "Concerts, ateliers et repas partagés : choisissez votre soirée, réservez votre place, venez comme vous êtes."
+  }
+}

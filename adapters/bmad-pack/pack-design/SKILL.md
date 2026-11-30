@@ -65,6 +65,7 @@ On activation, load the Atelier design engine and follow its routing:
 | RD | Redesign an existing product safely | redesign |
 | TK | Set up a design-token system (DTCG/OKLCH) | token-setup workflow |
 | DM | Write/read the project's DESIGN.md + PRODUCT.md | design-memory |
+| MB | Moodboard: 3 directions as token-built boards, captured, chosen one → DESIGN.md | design-moodboard |
 | A11Y | Accessibility pass (WCAG 2.2 / ARIA) | references 20-23 |
 | GATE | Wire axe / Lighthouse / lint / visual regression | references 82 |
 

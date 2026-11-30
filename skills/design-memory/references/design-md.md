@@ -99,7 +99,7 @@ them in their section as plain CSS and add a ledger row.
 ```markdown
 ## Evidence
 
-- Mode: repository | reconstructed from URL
+- Mode: repository | reconstructed from URL | decided (moodboard)
 - Basis: commit 3f2a9c1 on main, 2026-11-30
 - Watched sources: src/styles/tokens.css, src/styles/app.css, src/components/ui/
 - Product context: PRODUCT.md (confirmed 2026-11-30)

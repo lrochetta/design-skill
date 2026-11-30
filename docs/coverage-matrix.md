@@ -51,6 +51,7 @@ What Atelier covers, and where the existing "taste skill" genre stops. ⭐ = dif
 | Visual check (render → capture → critique) | `84-visual-check` + `scripts/visual-capture.mjs` | ⭐ **gap** | Browser in Docker, 390/1440 × light/dark/reduced, still-frame hero test, six-row grid, ≤3 rounds, "not visually verified" label |
 | Brand kit | `90-brand-kit` | partial | Brand→tokens, voice, logo suite |
 | Project design memory | `design-memory` skill | ⭐ rare | DESIGN.md (design.md format, OKLCH, DTCG-mappable) with an evidence ledger per token; PRODUCT.md; freshness check at step 0; URL extraction by computed-vs-loaded-CSS agreement |
+| Moodboard (directions before building) | `design-moodboard` skill + `scripts/moodboard.mjs` | ⭐ **gap** | 3 directions that differ on ≥4 of 6 axes, each a self-contained board built from OKLCH tokens (contrast pairs checked in light and dark), real components and content, ≤1 accent within budget, captured on a server with a contact sheet; current-state board in redesigns; the pick is written to DESIGN.md (mode decided) |
 | Presets | `presets/*` | ✅ (as separate skills) | Loadable directions, not separate installs |
 
 ## Summary

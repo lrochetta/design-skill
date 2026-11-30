@@ -70,6 +70,13 @@ authors and primary specs over stars.
   Largest Contentful Paint API; WCAG 2.2 relative luminance and contrast ratio (1.4.3, 1.4.11);
   MDN `prefers-color-scheme`, `prefers-reduced-motion`, `Document.getAnimations()`.
 
+- Moodboard (`design-moodboard`): CSS Color 4 (OKLCH → OKLab → linear sRGB, gamut), WCAG 2.2
+  relative luminance and contrast ratio (1.4.3, 1.4.11, 2.4.13) and 2.2.2 (no auto-moving content
+  over 5 s); CSS Fonts 4 `font-family` syntax (a name that is not an identifier sequence must be
+  quoted); CSP Level 3 (`default-src 'none'` in a meta element); ECMA-402 `Intl.NumberFormat`;
+  CSS Properties and Values API (`@property`) and CSS Masking (`mask-composite`) for the sample
+  accents; SIL Open Font License 1.1 for embedded sample fonts (Fontsource packages).
+
 ## Multi-CLI loading (primary)
 
 - Agent Skills spec (agentskills.io): SKILL.md < 500 lines / < 5k tokens, references one level

@@ -29,6 +29,12 @@ No commit to compare. **Fresh** for 90 days from the basis date; after that, **u
 until `scripts/extract-url.mjs` re-runs on the same URLs and the promoted values match. When the
 repository becomes available, rebuild in repository mode: code beats observation.
 
+## DESIGN.md (decided from a moodboard)
+
+No code to compare yet: **fresh** while no commit touches styles. Once the build has begun, run
+the repository checks above with the build commits as sources; a token the code does not use
+the way the file says is **stale**, and the refresh switches the file to repository mode.
+
 ## PRODUCT.md
 
 - **Last confirmed** older than 180 days → **unverified**: show the Who, Jobs and Constraints in
