@@ -73,6 +73,7 @@ Mechanical motion checks (how to run each one: `82` §6):
       `prefers-reduced-motion` block or gate; under `reduce` no decorative loop runs (`23`)
 - [ ] <!-- id: PF-MOTION-DEBUG --> No animation debug markers, scrubbers or devtools in the
       shipped build (`81`)
+- [ ] Accents within the `MOTION` budget, ≤1 per viewport, none on product/forms/billing; each from the catalogue (`43`)
 
 ## F. Anti-defaults (the AI-slop scan)
 

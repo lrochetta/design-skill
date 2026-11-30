@@ -39,6 +39,18 @@ authors and primary specs over stars.
   `n/a` / `unchecked` split in `51` scoring.
 - WCAG-EM 1.0 (W3C Note): record the evaluated sample and the evidence per check; basis for
   stating base commit and evidence kind in every report.
+## Motion and accents (primary, checked 2026-11-30; used by `43`)
+- WCAG 2.2: 2.2.2 Pause, Stop, Hide (auto-moving content over 5 s needs a pause); 2.3.1 three
+  flashes; 2.3.3 Animation from Interactions (AAA, basis for reduced-motion parity).
+- Media Queries Level 5: `prefers-reduced-motion`, `hover`, `pointer` (fine pointers only).
+- CSS View Transitions Level 1 (same-document) and Level 2 (`@view-transition` cross-document).
+- CSS Properties and Values API (`@property`, typed custom properties that interpolate);
+  CSS Masking (`mask-composite`); Scroll-driven Animations (`animation-timeline`).
+- MDN: `Intl.NumberFormat`, `inert`, SVG `pathLength`, Web Animations.
+- web.dev metric definitions: CLS ignores shifts within 500 ms of user input; LCP ignores
+  elements painted at opacity 0 until they become visible.
+- Recipes in `43-accents-recipes` are our own; every one has a demo in `docs/demos/accents/` captured with
+  Playwright (Chromium) in normal and reduced motion.
 
 ## Design systems / component libs (primary, mid-2026)
 

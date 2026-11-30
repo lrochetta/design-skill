@@ -127,6 +127,8 @@ Load a file when its trigger matches. One level deep, relative paths.
 | 40 | `40-motion-system.md` | Motion tokens (easing/duration), spring, choreography |
 | 41 | `41-motion-web.md` | View transitions, scroll-driven, GSAP/Motion, perf budgets, GSAP licence |
 | 42 | `42-motion-craft.md` | Picking CSS / WAAPI / Motion / GSAP; animation lifecycle in any stack; interruption; scroll triggered vs scrubbed |
+| 43 | `43-accents.md` | Any decorative accent (glow, sheen, spotlight, counter, headline reveal, shared element, marquee): budget by `MOTION` dial + catalogue index |
+| 43 | `43-accents-recipes.md` | Building one accent from the 43 catalogue: its full card and recipe (load only that card) |
 | 50 | `50-ux-research-flows.md` | Personas, JTBD, user flows, IA, Nielsen heuristics |
 | 51 | `51-critique-rubric.md` | Running a structured design critique; 0–4 scoring |
 | 52 | `52-review-evidence.md` | Any review: finding format, proof, falsification, P0–P3 |

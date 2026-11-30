@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KPI counter · Atelier accent demo</title>
+<style>
+:root{color-scheme:dark;--bg:oklch(0.19 0.012 255);--surface:oklch(0.235 0.014 255);--surface-2:oklch(0.27 0.016 255);--line:oklch(0.38 0.016 255);--text:oklch(0.95 0.006 255);--muted:oklch(0.78 0.012 255);--accent:oklch(0.82 0.13 172);--accent-ink:oklch(0.21 0.04 172);--radius:14px;--duration-instant:100ms;--duration-fast:180ms;--duration-base:280ms;--duration-slow:450ms;--ease-out:cubic-bezier(0.16,1,0.3,1);--ease-in-out:cubic-bezier(0.65,0,0.35,1);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text)}
+main{max-inline-size:72rem;margin-inline:auto;padding:3rem 1.5rem 4rem}
+h1,h2,h3{line-height:1.15;margin:0 0 .75rem;text-wrap:balance}
+h1{font-size:clamp(2rem,4vw,3rem);font-weight:750;letter-spacing:-.02em}
+h2{font-size:1.5rem;font-weight:700}
+p{margin:0 0 1rem;max-inline-size:62ch}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.8rem;font-weight:650;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-block-end:.5rem}
+.sr-only{position:absolute!important;inline-size:1px;block-size:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-block-size:44px;padding:.65rem 1.15rem;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+:focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.demo-note{margin-block-start:2.5rem;font-size:.875rem;color:var(--muted);border-block-start:1px solid var(--line);padding-block-start:1rem}
+
+/* ---- accent ---- */
+.intro{min-block-size:85vh;display:grid;align-content:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin-block-start:1.5rem}
+.stat{margin:0}
+.stat-value{display:inline-block;font-size:2.75rem;font-weight:750;font-variant-numeric:tabular-nums;text-align:end;letter-spacing:-.01em}
+.stat-label{display:block;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <section class="intro">
+    <p class="eyebrow">Adoption</p>
+    <h1>Built in the open, used every day</h1>
+    <p class="muted">Scroll down. The figures below are written in the HTML; the count only plays when they scroll into view.</p>
+  </section>
+  <section aria-labelledby="stats-h">
+    <h2 id="stats-h">In numbers</h2>
+    <div class="stats">
+      <p class="card stat"><span class="stat-value" data-count="12840">12,840</span><span class="stat-label">weekly installs</span></p>
+      <p class="card stat"><span class="stat-value" data-count="43">43</span><span class="stat-label">reference modules</span></p>
+      <p class="card stat"><span class="stat-value" data-count="99.5" data-decimals="1">99.5</span><span class="stat-label">% of rules machine-checkable</span></p>
+    </div>
+  </section>
+  <p class="demo-note">Accent 4 · KPI counter. Final value in the HTML, width locked before counting, screen readers get the final value only. Never on live, financial or operational figures. Reduced motion or no JS: the final value, still.</p>
+</main>
+<script>
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  if (still.matches || !('IntersectionObserver' in window)) return;
+  const format = (n, d) => new Intl.NumberFormat(document.documentElement.lang, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+  const play = (el) => {
+    const target = Number(el.dataset.count);
+    const decimals = Number(el.dataset.decimals || 0);
+    const final = el.textContent;
+    el.style.minInlineSize = el.getBoundingClientRect().width + 'px';
+    const spoken = document.createElement('span');
+    spoken.className = 'sr-only';
+    spoken.textContent = final;
+    el.setAttribute('aria-hidden', 'true');
+    el.after(spoken);
+    const start = performance.now();
+    const duration = 900;
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = t < 1 ? format(target * eased, decimals) : final;
+      if (t < 1) requestAnimationFrame(step);
+      else { el.removeAttribute('aria-hidden'); spoken.remove(); }
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      io.unobserve(entry.target);
+      play(entry.target);
+    }
+  }, { threshold: 0.6 });
+  for (const el of document.querySelectorAll('[data-count]')) {
+    // A figure already on screen at load stays still: counting it would flash the final value then zero.
+    if (el.getBoundingClientRect().top < innerHeight) continue;
+    io.observe(el);
+  }
+})();
+</script>
+</body>
+</html>
