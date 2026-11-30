@@ -28,6 +28,10 @@ are in `52-review-evidence.md` — load it for every review.
 
 ## Protocol (screen mode)
 
+0. **Read the project memory** (`../design-memory/SKILL.md`, read mode): `DESIGN.md` and
+   `PRODUCT.md`, with their freshness. A fresh DESIGN.md makes drift provable ("raw value where
+   `{colors.primary}` exists"); a stale one cannot back a finding: say it is stale.
+
 1. **Goal and base.** State what the screen is for, who for, what job (`00-brief-read.md`); if
    unknown, infer and say so. Record the base commit (`git rev-parse HEAD`) and the evidence
    you have: code only, captures, runnable tools. The report states it.

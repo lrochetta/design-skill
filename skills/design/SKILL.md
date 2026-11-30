@@ -32,6 +32,9 @@ not a standard. Prefer the rule.
 Before writing any code or opinion, produce a **one-line design read** and set the dials.
 Do not skip this. It prevents the #1 failure mode: defaulting to a generic AI template.
 
+0. **Project memory.** If the product has a `DESIGN.md` or `PRODUCT.md`, read them with the
+   `design-memory` skill (`../design-memory/SKILL.md`) and state in one line whether each is fresh
+   or stale. Fresh tokens are the palette you build with; PRODUCT.md pre-fills the read and dials.
 1. Read `references/00-brief-read.md`. State in one line: *page kind · audience · aesthetic family*.
 2. Set the three **dials** (1–10). Infer from the brief; do not apply blind defaults.
 
@@ -142,6 +145,7 @@ Load a file when its trigger matches. One level deep, relative paths.
 | 83 | `83-ethics-consent.md` | Dark-pattern avoidance + cookie/GDPR consent UI |
 | 84 | `84-visual-check.md` | **Before delivering any UI** — render, capture, critique, fix (≤3 rounds) |
 | 90 | `90-brand-kit.md` | Brand identity, logo, voice, brand kit |
+| DM | `../design-memory/SKILL.md` | Read/write the project's `DESIGN.md` + `PRODUCT.md`; stale-context check |
 
 ---
 

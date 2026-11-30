@@ -6,6 +6,8 @@ Drives the `redesign` skill.
 ## Steps
 
 1. **Audit current state** (don't propose anything yet):
+   - Read or write `DESIGN.md` / `PRODUCT.md` (`design-memory`): the token baseline and the
+     surfaces list that seeds the content inventory.
    - Extract tokens/brand/voice (`90`, `10`).
    - Map IA + key flows (`50`, `36`).
    - Inventory surfaces + states (`3x`, `35`).

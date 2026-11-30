@@ -50,6 +50,7 @@ What Atelier covers, and where the existing "taste skill" genre stops. ⭐ = dif
 | Ethics + consent UI | `83-ethics-consent` | ⭐ **gap** | Dark-pattern taxonomy + GDPR/cookie consent symmetry |
 | Visual check (render → capture → critique) | `84-visual-check` + `scripts/visual-capture.mjs` | ⭐ **gap** | Browser in Docker, 390/1440 × light/dark/reduced, still-frame hero test, six-row grid, ≤3 rounds, "not visually verified" label |
 | Brand kit | `90-brand-kit` | partial | Brand→tokens, voice, logo suite |
+| Project design memory | `design-memory` skill | ⭐ rare | DESIGN.md (design.md format, OKLCH, DTCG-mappable) with an evidence ledger per token; PRODUCT.md; freshness check at step 0; URL extraction by computed-vs-loaded-CSS agreement |
 | Presets | `presets/*` | ✅ (as separate skills) | Loadable directions, not separate installs |
 
 ## Summary
