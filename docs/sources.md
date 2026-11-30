@@ -67,6 +67,18 @@ authors and primary specs over stars.
   Largest Contentful Paint API; WCAG 2.2 relative luminance and contrast ratio (1.4.3, 1.4.11);
   MDN `prefers-color-scheme`, `prefers-reduced-motion`, `Document.getAnimations()`.
 
+## Motion (primary, 2026-11)
+
+- CSS Easing Level 2 (`linear()`), CSS Transitions (reversing a transition shortens it), Web
+  Animations (`animate()`, `commitStyles()`), View Transitions Level 1–2, Scroll-driven
+  Animations, Media Queries Level 5 (`prefers-reduced-motion`, `hover`, `pointer`): W3C specs
+  and MDN. WCAG 2.2: 2.2.2 Pause, 2.3.1 Three Flashes, 2.3.3 Animation from Interactions (AAA).
+- Spring model in `tools/spring-linear.mjs`: textbook damped harmonic oscillator, our own
+  parameterisation (visual duration + bounce) and fitting.
+- Motion docs (motion.dev): `motion/react`, `LazyMotion` + `m`, `MotionConfig reducedMotion`.
+- GSAP Standard No Charge licence (gsap.com/standard-license, read 2026-11-30): free incl.
+  plugins; prohibits visual no-code animation tools competing with Webflow.
+
 ## Multi-CLI loading (primary)
 
 - Agent Skills spec (agentskills.io): SKILL.md < 500 lines / < 5k tokens, references one level

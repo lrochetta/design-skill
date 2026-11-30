@@ -5,16 +5,10 @@ of `23-motion-a11y.md`.
 
 ## Choose the tool
 
-| Need | Use |
-|---|---|
-| Simple hover/state transitions | CSS transitions (cheapest, best) |
-| Enter/exit of React components, gestures, springs | Framer Motion (`motion`) / Motion One |
-| Complex timeline / scroll choreography | GSAP (+ ScrollTrigger) |
-| Page-to-page continuity (MPA or SPA) | View Transitions API |
-| Scroll-linked effects, natively | CSS scroll-driven animations |
-
-Default to **CSS first**; reach for a library only when CSS can't express it. Don't pull GSAP
-for a fade.
+The engine decision table (CSS → WAAPI → Motion → GSAP, row by need) and the lifecycle rules
+live in `42-motion-craft.md`. Short form: **CSS first**, WAAPI for scripted sequences, Motion
+for velocity-carrying springs and gestures, GSAP for pinning, long timelines and its plugins.
+Don't pull GSAP for a fade.
 
 ## 2026 web APIs (prefer native)
 
@@ -44,11 +38,24 @@ for a fade.
 
 ## Library notes
 
-- **Framer Motion:** `useReducedMotion()` to branch variants; `AnimatePresence` for exits;
-  `layout` prop for shared layout animation (cheap FLIP). Great default for React product UI.
-- **GSAP:** best for timelines/scroll storytelling (marketing). Wrap ScrollTrigger in a
-  reduced-motion guard; clean up on unmount.
-- **Motion One:** tiny, uses the Web Animations API; good when bundle size matters.
+- **Motion** (the library once called Framer Motion; Motion One merged into it). Package
+  `motion`: `import { animate } from "motion"` in plain JS, `motion/react` in React,
+  `motion/mini` for a WAAPI-only `animate`. In React, render `m.*` components inside
+  `<LazyMotion features={domAnimation} strict>` rather than `motion.*` (`domMax` only when drag
+  or layout animation is needed): the feature bundle loads once and `strict` catches stray
+  `motion.*`. `AnimatePresence` for exits. Springs take `{ type: "spring", visualDuration,
+  bounce }`, the same two numbers as our tokens (`40`).
+- **View Transitions before `layoutId`.** For shared-element continuity, first use
+  `view-transition-name` + `document.startViewTransition()` (or `@view-transition { navigation:
+  auto; }` across pages): native, no bundle, works in any stack. Reach for Motion's `layout` /
+  `layoutId` only when the move must be interruptible mid-flight or VT cannot express it.
+- **GSAP:** best for pinned scroll stories and long timelines (marketing). Cleanup through
+  `gsap.context()` / `gsap.matchMedia()` + `revert()` (`42`). **Licence:** free for everyone,
+  commercial use included, with all former paid plugins (SplitText, MorphSVG, ScrollSmoother…),
+  under GSAP's own "Standard No Charge" licence, which is **not open source**. It forbids use in
+  a tool that lets users build visual animations without code where that competes with
+  Webflow's visual animation building. Websites and apps are fine; a no-code / visual builder
+  product needs a check of the current text (gsap.com/standard-license) or written consent first.
 
 ## Delivery checklist
 
@@ -57,3 +64,5 @@ for a fade.
 - [ ] transform/opacity only; 60fps on mid device
 - [ ] Libraries + scroll setups lazy-loaded and reduced-motion-gated
 - [ ] Off-screen loops paused
+- [ ] React: `LazyMotion` + `m`; View Transitions tried before `layoutId`
+- [ ] GSAP licence checked if the product is a visual / no-code builder
