@@ -58,6 +58,7 @@ of how it looks. Fail closed: if you can't verify an item, treat it as failing.
 
 - [ ] Every animation has a stated purpose; durations/easings tokenized (`40`)
 - [ ] transform/opacity only; 60fps on a mid device; reduced-motion variant exists (`40`, `23`)
+- [ ] Accents within the `MOTION` budget, ≤1 per viewport, none on product/forms/billing; each from the catalogue (`43`)
 
 ## F. Anti-defaults (the AI-slop scan)
 

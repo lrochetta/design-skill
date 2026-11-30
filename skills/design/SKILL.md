@@ -126,6 +126,7 @@ Load a file when its trigger matches. One level deep, relative paths.
 | 3D | `3D-work-items.md` | Alerts, tasks, approvals, notifications, deadlines, renewals, cost lines; back-office object screens |
 | 40 | `40-motion-system.md` | Motion tokens (easing/duration), spring, choreography |
 | 41 | `41-motion-web.md` | View transitions, scroll-driven, GSAP/Framer, perf budgets |
+| 43 | `43-accents.md` | Glow, sheen, spotlight, counters, headline reveal, shared element, marquee: accent budget by `MOTION` dial + vetted recipes |
 | 50 | `50-ux-research-flows.md` | Personas, JTBD, user flows, IA, Nielsen heuristics |
 | 51 | `51-critique-rubric.md` | Running a structured design critique |
 | 60 | `60-ux-writing.md` | Microcopy, error messages, button/label copy, tone |

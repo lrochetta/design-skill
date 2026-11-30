@@ -31,6 +31,20 @@ authors and primary specs over stars.
 - Screen Reader Survey #10: JAWS 40.5% / NVDA 37.7% / VoiceOver 9.7%.
 - ADA Title II digital deadlines (DOJ IFR, 2026-04): 2027-04-26 (pop ≥50k), 2028-04-26 (<50k).
 
+## Motion and accents (primary, checked 2026-11-30; used by `43`)
+
+- WCAG 2.2: 2.2.2 Pause, Stop, Hide (auto-moving content over 5 s needs a pause); 2.3.1 three
+  flashes; 2.3.3 Animation from Interactions (AAA, basis for reduced-motion parity).
+- Media Queries Level 5: `prefers-reduced-motion`, `hover`, `pointer` (fine pointers only).
+- CSS View Transitions Level 1 (same-document) and Level 2 (`@view-transition` cross-document).
+- CSS Properties and Values API (`@property`, typed custom properties that interpolate);
+  CSS Masking (`mask-composite`); Scroll-driven Animations (`animation-timeline`).
+- MDN: `Intl.NumberFormat`, `inert`, SVG `pathLength`, Web Animations.
+- web.dev metric definitions: CLS ignores shifts within 500 ms of user input; LCP ignores
+  elements painted at opacity 0 until they become visible.
+- Recipes in `43` are our own; every one has a demo in `docs/demos/accents/` captured with
+  Playwright (Chromium) in normal and reduced motion.
+
 ## Design systems / component libs (primary, mid-2026)
 
 - shadcn/ui CLI 4.x (MIT) — Base UI default base; llms.txt + MCP + registry API.
