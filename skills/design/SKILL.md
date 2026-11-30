@@ -135,8 +135,8 @@ Load a file when its trigger matches. One level deep, relative paths.
 | 72 | `72-frameworks.md` | React 19 / Next / Vue / Svelte design-impl specifics |
 | 73 | `73-handoff-qa.md` | Design→code parity, token export, states-complete, codegen review |
 | 80 | `80-preflight.md` | **Before delivering any UI** — the pre-flight checklist |
-| 81 | `81-anti-defaults.md` | Avoiding the "AI slop" tells; forbidden defaults |
-| 82 | `82-quality-gates.md` | axe / Lighthouse / CWV / visual regression / DS drift |
+| 81 | `81-anti-defaults.md` | Avoiding the "AI slop" tells; forbidden defaults incl. motion/interaction bans (`AD-*` ids) |
+| 82 | `82-quality-gates.md` | axe / Lighthouse / CWV / visual regression / DS drift / motion lint + runtime probe |
 | 83 | `83-ethics-consent.md` | Dark-pattern avoidance + cookie/GDPR consent UI |
 | 90 | `90-brand-kit.md` | Brand identity, logo, voice, brand kit |
 

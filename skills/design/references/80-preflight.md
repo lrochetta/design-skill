@@ -59,10 +59,25 @@ of how it looks. Fail closed: if you can't verify an item, treat it as failing.
 - [ ] Every animation has a stated purpose; durations/easings tokenized (`40`)
 - [ ] transform/opacity only; 60fps on a mid device; reduced-motion variant exists (`40`, `23`)
 
+Mechanical motion checks (how to run each one: `82` §6):
+
+- [ ] <!-- id: PF-MOTION-LOOP --> ≤1 looping animation per viewport, an active progress indicator
+      excepted; a loop longer than 5 s beside other content has a pause control (`23`)
+- [ ] <!-- id: PF-MOTION-TOKENS --> Every transition/animation duration, delay and easing is a
+      token (`var(--duration-*)`, `var(--ease-*)`); no literal ms/s or raw `cubic-bezier()` (`40`)
+- [ ] <!-- id: PF-MOTION-PROPS --> Only `transform` (and `translate`/`scale`/`rotate`),
+      `opacity`, `clip-path`, `filter` animate; no `transition: all`; any exception is named
+      with its reason (`40`)
+- [ ] <!-- id: PF-MOTION-REDUCED --> Every stylesheet or script that animates has a
+      `prefers-reduced-motion` block or gate; under `reduce` no decorative loop runs (`23`)
+- [ ] <!-- id: PF-MOTION-DEBUG --> No animation debug markers, scrubbers or devtools in the
+      shipped build (`81`)
+
 ## F. Anti-defaults (the AI-slop scan)
 
 - [ ] Run `81-anti-defaults.md` — no tells present (centered-hero-at-high-variance, 3 equal
-      cards, Inter default, gradient-everywhere, div-art, reused house palette, etc.)
+      cards, Inter default, gradient-everywhere, div-art, reused house palette, hijacked scroll,
+      custom cursor, stacked accents, etc.); cite hits by their `AD-` id
 
 ## F2. Ethics & consent (if the UI has choices, pricing, or tracking)
 

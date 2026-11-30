@@ -42,9 +42,9 @@ What Atelier covers, and where the existing "taste skill" genre stops. ⭐ = dif
 | CSS 2026 | `71-css-2026` | partial | Tailwind v4, container queries, :has, popover/anchor |
 | Frameworks | `72-frameworks` | ⭐ rare | RSC/Suspense states, next/font CLS |
 | Design→code handoff/QA | `73-handoff-qa` | ⭐ **gap** | Token parity, states-complete, codegen review — the review spine |
-| Pre-flight | `80-preflight` | ✅ | Mechanical A–H gate |
-| Anti-defaults | `81-anti-defaults` | ✅ | The good part of the genre, de-folklored |
-| Quality gates (CI) | `82-quality-gates` | ⭐ **gap** | axe/Lighthouse/Stylelint/visual-regression, real config |
+| Pre-flight | `80-preflight` | ✅ | Mechanical A–H gate; `PF-MOTION-*` checks (loops per viewport, tokens, cheap props, reduced-motion, debug) |
+| Anti-defaults | `81-anti-defaults` | ✅ | The good part of the genre, de-folklored; motion/interaction bans with reason + alternative; stable `AD-*` ids |
+| Quality gates (CI) | `82-quality-gates` | ⭐ **gap** | axe/Lighthouse/Stylelint/visual-regression, real config; motion lint + `getAnimations()` probe |
 | Ethics + consent UI | `83-ethics-consent` | ⭐ **gap** | Dark-pattern taxonomy + GDPR/cookie consent symmetry |
 | Brand kit | `90-brand-kit` | partial | Brand→tokens, voice, logo suite |
 | Presets | `presets/*` | ✅ (as separate skills) | Loadable directions, not separate installs |
