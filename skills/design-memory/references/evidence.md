@@ -79,7 +79,9 @@ Public pages only, robots.txt respected, no login, default consent (do not click
 Pick up to 3 pages that use different templates (home, a listing, a detail or form). Run
 `scripts/extract-url.mjs` on the VPS; it renders each page at 390x844 and 1440x900, samples
 elements by role, and writes a JSON ledger with an `agreement` and `recurrence` per value.
-Add `--scheme dark` for a second pass when the site has a dark theme. Turn its promoted rows
+Add `--scheme dark` for a second pass when the site has a dark theme. It reads http(s) only and
+refuses hosts that resolve to loopback, private or link-local addresses (`--allow-private` for
+a deliberate intranet read), in the throwaway Playwright container. Turn its promoted rows
 into header tokens; keep its rejected rows under "Not promoted" when they look intentional.
 Mark the file `Mode: reconstructed from URL`, with the date and the URLs as basis.
 

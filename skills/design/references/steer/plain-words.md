@@ -1,4 +1,4 @@
-# Steer — clarify
+# Steer — plain-words
 
 Ask: "unclear", "confusing wording", "rewrite the copy", "plus clair". Every word does work.
 

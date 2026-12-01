@@ -1,7 +1,7 @@
 name: ci
 
-# Detector tests, rule-id coverage and reference size budgets. Runs on GitHub's runners
-# (never on a laptop). No dependencies to install: Node built-ins only.
+# Detector, skill-script and packaging tests, rule-id coverage and reference size budgets.
+# Runs on GitHub's runners (never on a laptop). Actions are pinned by commit SHA.
 
 on:
   push:
@@ -16,11 +16,25 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: ["20", "22"]
+        node: ["18", "20", "22"] # engines: node >= 18
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
       - run: node scripts/check-budgets.mjs
+
+  browser:
+    # The tests that need Chromium: design-memory URL extraction and the visual-check fixtures.
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.55.0-noble
+      options: --ipc=host
+    env:
+      HOME: /root
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - run: npm i --no-save --no-audit --no-fund playwright@1.55.0
+      - run: node --test tests/design-memory/extract-url.test.mjs
+      - run: node tests/visual-check/run.mjs skills/design/scripts/visual-capture.mjs /tmp/vc

@@ -6,9 +6,9 @@ where to stop. Two verbs at once: run them one after the other, re-check between
 
 | Verb | File | The ask sounds like |
 |---|---|---|
-| bolder | `bolder.md` | more punch, too bland, plus audacieux |
-| quieter | `quieter.md` | too busy, calm it down, plus sobre |
-| distill | `distill.md` | simplify, too much, épure |
-| harden | `harden.md` | edge cases, production ready, robust |
-| clarify | `clarify.md` | unclear wording, rewrite the copy |
-| adapt | `adapt.md` | make it work on mobile, responsive |
+| amplify | `amplify.md` | more punch, too bland, plus audacieux |
+| soften | `soften.md` | too busy, calm it down, plus sobre |
+| strip | `strip.md` | simplify, too much, épure |
+| edge-proof | `edge-proof.md` | edge cases, production ready, robust |
+| plain-words | `plain-words.md` | unclear wording, rewrite the copy |
+| fit | `fit.md` | make it work on mobile, responsive |

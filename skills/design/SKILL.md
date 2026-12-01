@@ -151,7 +151,7 @@ Load a file when its trigger matches. One level deep, relative paths.
 | 90 | `90-brand-kit.md` | Brand identity, logo, voice, brand kit |
 | DM | `../design-memory/SKILL.md` | Read/write `DESIGN.md` + `PRODUCT.md`; staleness check |
 | MB | `../design-moodboard/SKILL.md` | Look still open, or directions / moodboard asked: 3 captured boards → DESIGN.md |
-| ST | `steer/README.md` | The ask is a direction (bolder, quieter, distill, harden, clarify, adapt): pick one verb |
+| ST | `steer/README.md` | The ask is a direction (amplify, soften, strip, edge-proof, plain-words, fit): pick one verb |
 
 ---
 

@@ -10,10 +10,27 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { toOklch, aggregate } from '../../skills/design-memory/scripts/extract-url.mjs';
+import { toOklch, aggregate, isPrivateAddress, assertPublic } from '../../skills/design-memory/scripts/extract-url.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const script = join(here, '../../skills/design-memory/scripts/extract-url.mjs');
+
+test('network guard: only public http(s) hosts unless --allow-private', async () => {
+  for (const ip of ['127.0.0.1', '10.1.2.3', '172.16.0.1', '192.168.1.1', '169.254.169.254', '100.64.0.1', '0.0.0.0', '::1', 'fd00::1', 'fe80::1', '::ffff:127.0.0.1'])
+    assert.equal(isPrivateAddress(ip), true, ip);
+  for (const ip of ['93.184.215.14', '172.32.0.1', '2606:4700::1111']) assert.equal(isPrivateAddress(ip), false, ip);
+  const fake = (addr) => async () => [{ address: addr }];
+  await assert.rejects(assertPublic('http://localhost:8080/'), /not a public address/);
+  await assert.rejects(assertPublic('http://intranet.test/', { resolve: fake('10.0.0.5') }), /10\.0\.0\.5/);
+  await assert.rejects(assertPublic('file:///etc/passwd'), /only http\(s\)/);
+  await assertPublic('http://public.test/', { resolve: fake('93.184.215.14') });
+  await assertPublic('http://127.0.0.1/', { allowPrivate: true });
+  for (const args of [['file:///etc/passwd'], ['http://127.0.0.1:9/']]) {
+    const r = await promisify(execFile)(process.execPath, [script, ...args]).then(() => ({ code: 0, stderr: '' }), (e) => ({ code: e.code, stderr: e.stderr }));
+    assert.equal(r.code, 1, args[0]);
+    assert.match(r.stderr, /only http|not a public address/);
+  }
+});
 
 test('toOklch converts sRGB with CSS Color 4 OKLab math', () => {
   assert.equal(toOklch('rgb(255, 255, 255)'), 'oklch(1 0 0)');
@@ -71,7 +88,7 @@ test('extracts evidence from rendered pages (Playwright)', { skip: !hasPlaywrigh
   await new Promise((r) => site.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${site.address().port}`;
   try {
-    const { stdout } = await promisify(execFile)(process.execPath, [script, `${base}/`, `${base}/about.html`]);
+    const { stdout } = await promisify(execFile)(process.execPath, [script, '--allow-private', `${base}/`, `${base}/about.html`]);
     const out = JSON.parse(stdout);
     const find = (role, prop, value) => out.candidates.find((c) => c.role === role && c.property === prop && (!value || c.value === value));
 

@@ -13,8 +13,9 @@ to trap it in modals), and lose focus into the void after a route change or dial
    an element programmatically focusable (e.g. to move focus to it) but not tab-reachable.
 3. **Roving tabindex** for composite widgets (menus, tabs, toolbars, grids): exactly one
    stop enters the group, arrows move within. Never leave 10 menu items each tab-stoppable.
-4. **Focus is always visible** (`:focus-visible`), via box-shadow ring, ≥3:1 contrast. Never
-   `outline: none` without an equal-or-better replacement.
+4. **Focus is always visible** (`:focus-visible`): an `outline` with `outline-offset`, ≥3:1
+   contrast. A box-shadow ring alone vanishes in forced-colors mode; keep at least
+   `outline: 2px solid transparent` beside it. Never `outline: none` without a replacement.
 5. **Modal dialogs trap focus**: Tab cycles inside, Esc closes, focus returns to the element
    that opened it. Use `<dialog>` or a headless Dialog (Radix/Base UI) — do not hand-roll the
    trap. Background is `inert` / `aria-hidden` while open.

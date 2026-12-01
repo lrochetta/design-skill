@@ -22,7 +22,7 @@ only because it could not be verified may be handed over as a labelled draft, ne
 - [ ] <!-- id: PF-A11Y-SEMANTIC --> Semantic HTML; non-native widgets use headless libs
       implementing APG (`21`)
 - [ ] <!-- id: PF-A11Y-KEYBOARD --> Full keyboard operability, logical tab order, no traps; focus
-      visible (box-shadow ring) (`22`)
+      visible (outline, kept in forced colors) (`22`)
 - [ ] <!-- id: PF-A11Y-NAMES --> Every input labelled; icon buttons named; errors tied via
       `aria-describedby` (`20`, `33`)
 - [ ] Target size ≥24px (mobile ≥44px); info never by color alone (`20`)

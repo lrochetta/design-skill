@@ -13,7 +13,7 @@
   "scripts": {
     "link:skills": "node bin/atelier.mjs link",
     "unlink:skills": "node bin/atelier.mjs unlink",
-    "test": "node --test test/detector.test.mjs test/coverage.test.mjs test/budgets.test.mjs tests/design-moodboard/moodboard.test.mjs tests/design-memory/extract-url.test.mjs",
+    "test": "node --test test/detector.test.mjs test/coverage.test.mjs test/budgets.test.mjs test/bins.test.mjs tests/design-moodboard/moodboard.test.mjs tests/design-memory/extract-url.test.mjs",
     "detect": "node detector/cli.mjs",
     "check:budgets": "node scripts/check-budgets.mjs",
     "test:visual": "sh tests/visual-check/run-docker.sh"

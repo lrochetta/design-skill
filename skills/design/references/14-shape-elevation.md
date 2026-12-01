@@ -19,10 +19,11 @@ focus that clip on rounded corners.
    on dark; a raised surface is a lighter neutral. (See `11-color.md`.)
 5. **Tint shadows toward the background hue**, don't use pure black `rgba(0,0,0,x)`. A shadow
    carrying a few points of the surface hue integrates; pure black floats. (impeccable/Vercel.)
-6. **Focus rings use box-shadow, not `outline`.** `outline` does not follow `border-radius`
-   and clips on rounded elements. Use a two-layer box-shadow ring
-   (`0 0 0 2px var(--background), 0 0 0 4px var(--ring)`) so the ring hugs the corner and stays
-   visible on any surface. (Rauno / Geist.)
+6. **Focus rings are an `outline`.** Current browsers draw it along `border-radius`, and
+   forced-colors mode (Windows High Contrast) keeps it while it drops every `box-shadow`. Use
+   `outline: 2px solid var(--ring); outline-offset: 2px`. A two-layer box-shadow halo may be added
+   for looks, but only beside an outline (`outline: 2px solid transparent` is enough: forced
+   colors paints it).
 7. **Borders are a token too** (`--border`), tinted toward bg hue, ~1px. Hairline borders +
    subtle shadow beat heavy borders.
 
@@ -41,5 +42,5 @@ focus that clip on rounded corners.
 - [ ] Nested corners concentric (child ≤ parent)
 - [ ] ≤3 elevation levels, no heavy shadows
 - [ ] Dark elevation via surface lightness
-- [ ] Focus = box-shadow ring, never outline
+- [ ] Focus ring is an outline (offset 2px), box-shadow only as an extra
 - [ ] Shadows/borders tinted toward bg hue

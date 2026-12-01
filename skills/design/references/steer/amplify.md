@@ -1,4 +1,4 @@
-# Steer — bolder
+# Steer — amplify
 
 Ask: "more punch", "too bland", "too safe", "plus audacieux". Load with the current design read.
 
@@ -25,10 +25,10 @@ size, grid for the split. Framework code only swaps the tokens.
 - Text contrast at rest, accent included: 4.5:1 body, 3:1 large text and UI (`11`, `20`).
 - Larger type reflows at 320px and 200% zoom without overflow (`20`).
 - No layout shift from the new size (reserve space, `font-display`) (`71`).
-- The `81` scan stays clean: bolder is not a gradient, a glow, an orb or a new animation.
+- The `81` scan stays clean: amplifying is not a gradient, a glow, an orb or a new animation.
 
 ## Limits
 
 - MOTION dial unchanged unless asked; never add motion to look bold.
-- Product surfaces: bolder applies to the page header zone only; tables, forms and data stay calm.
+- Product surfaces: amplify applies to the page header zone only; tables, forms and data stay calm.
 - One accent hue. If the brief has a brand color, the accent is that color.

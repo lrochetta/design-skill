@@ -1,4 +1,4 @@
-# Steer — distill
+# Steer — strip
 
 Ask: "simplify", "too much", "épure", "strip it down". Same job, fewer parts.
 

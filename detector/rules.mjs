@@ -5,6 +5,7 @@
 // Check shape: { id, refs, severity: 'error'|'warning', title, help, run(ctx) | project(ctxs) }
 // ctx: { path, kind, raw, text, css: {decls, blocks}, tags(), classes(), inner(tag), report(index, msg) }
 
+import { posix } from 'node:path';
 import { twBase, visibleText, isDynamic, attrValue } from './parse.mjs';
 
 // ---- shared helpers -----------------------------------------------------------------
@@ -45,6 +46,20 @@ function splitTop(value, sep = ',') {
   return parts.map((p) => p.trim()).filter(Boolean);
 }
 const hasAttr = (tag, ...names) => names.some((n) => tag.attrs.has(n));
+// Files of the scan that ctx pulls in: <link href>, <script src>, @import, import '…'. A page
+// and the stylesheets and scripts it loads are judged together; nothing else is.
+function linked(ctx, ctxs) {
+  const byPath = new Map(ctxs.map((c) => [c.path, c]));
+  const out = [ctx];
+  const refs = ctx.text.matchAll(/<(?:link|script)\b[^>]*?\b(?:href|src)=["']([^"'#?]+)|@import\s+(?:url\()?["']([^"']+)|\bimport\s+(?:[^'"]*?\s+from\s+)?["']([^"']+)["']/gi);
+  for (const m of refs) {
+    const ref = m[1] || m[2] || m[3];
+    if (!ref || /^(?:[a-z]+:)?\/\//i.test(ref)) continue;
+    const c = byPath.get(posix.normalize(ref.startsWith('/') ? ref.slice(1) : posix.join(posix.dirname(ctx.path), ref)));
+    if (c && !out.includes(c)) out.push(c);
+  }
+  return out;
+}
 const classTokens = (tag) => String(tag.attrs.get('class')?.value ?? tag.attrs.get('classname')?.value ?? '').split(/\s+/).map(twBase);
 
 // ---- checks ---------------------------------------------------------------------------
@@ -57,6 +72,7 @@ export const checks = [
     run(ctx) {
       for (const d of ctx.css.decls) {
         if (d.prop.startsWith('--') || d.at.some((a) => a.startsWith('@font-face') || a.startsWith('@property'))) continue;
+        if (/^(?:-webkit-)?mask(?:-image|-border(?:-source)?)?$/.test(d.prop)) continue; // alpha masks: only opacity counts
         if (COLOR_LITERAL.test(stripVarAndUrl(d.value))) ctx.report(d.index, '"' + d.prop + ': ' + short(d.value) + '" hard-codes a color; point it at a semantic token, for example var(--color-text).');
       }
       for (const m of ctx.text.matchAll(/style=\{\{([\s\S]*?)\}\}/g)) {
@@ -125,17 +141,24 @@ export const checks = [
     title: 'More than two font families',
     help: 'One display face plus one text face, or one family in several weights. A monospace for code does not count (12).',
     project(ctxs) {
-      const seen = new Map();
-      for (const ctx of ctxs) for (const d of ctx.css.decls) {
-        if (!(d.prop === 'font-family' || /^--font-(?!size|weight)/.test(d.prop)) || d.at.some((a) => a.startsWith('@font-face'))) continue;
-        let f = firstFamily(d.value);
-        if (!f || f.startsWith('var(') || GENERIC_FAMILIES.has(f) || isMono(f)) continue;
-        if (SYSTEM_STACK.test(f)) f = 'system stack';
-        if (!seen.has(f)) seen.set(f, { ctx, index: d.index });
-      }
-      if (seen.size > 2) {
+      // Per page: a file with the files it loads. A file loaded by a page is judged with it.
+      const loaded = new Set(ctxs.flatMap((c) => linked(c, ctxs).slice(1)));
+      const done = new Set();
+      for (const page of ctxs.filter((c) => !loaded.has(c))) {
+        const seen = new Map();
+        for (const ctx of linked(page, ctxs)) for (const d of ctx.css.decls) {
+          if (!(d.prop === 'font-family' || /^--font-(?!size|weight)/.test(d.prop)) || d.at.some((a) => a.startsWith('@font-face'))) continue;
+          let f = firstFamily(d.value);
+          if (!f || f.startsWith('var(') || GENERIC_FAMILIES.has(f) || isMono(f)) continue;
+          if (SYSTEM_STACK.test(f)) f = 'system stack';
+          if (!seen.has(f)) seen.set(f, { ctx, index: d.index });
+        }
+        if (seen.size <= 2) continue;
         const [third] = [...seen.values()].slice(2);
-        third.ctx.report(third.index, seen.size + ' font families (' + [...seen.keys()].join(', ') + '). Keep two at most.');
+        const key = third.ctx.path + ':' + third.index;
+        if (done.has(key)) continue;
+        done.add(key);
+        third.ctx.report(third.index, seen.size + ' font families on ' + page.path + ' (' + [...seen.keys()].join(', ') + '). Keep two at most.');
       }
     },
   },
@@ -164,8 +187,11 @@ export const checks = [
     title: 'Heavy shadows or maximal radii everywhere',
     help: 'Keep to three elevation levels with soft shadows, and radii from the scale (14).',
     run(ctx) {
+      // A named accent (43 card, data-motion-accent) carries its own glow; its card states the cost.
+      const accentClasses = ctx.tags().filter((t) => t.attrs.has('data-motion-accent')).flatMap(classTokens).filter(Boolean);
+      const isAccent = (sel) => /data-motion-accent/.test(sel) || accentClasses.some((c) => new RegExp('\\.' + c.replace(/[^\w-]/g, '\\$&') + '(?![\\w-])').test(sel));
       for (const d of ctx.css.decls) {
-        if (d.prop !== 'box-shadow') continue;
+        if (d.prop !== 'box-shadow' || isAccent(d.selector || '')) continue;
         for (const sh of splitTop(d.value)) {
           const lens = lengthsPx(sh.replace(/\b(?:rgba?|hsla?|oklch|oklab|lab|lch|color-mix|color|var)\((?:[^()]|\([^()]*\))*\)/gi, ''));
           if (lens.length >= 3 && lens[2] >= 40) { ctx.report(d.index, 'box-shadow blur of ' + lens[2] + 'px reads as heavy; use an elevation token.'); break; }
@@ -282,9 +308,15 @@ export const checks = [
     title: 'Animation without a reduced-motion path',
     help: 'Non-essential motion must stop or soften under prefers-reduced-motion: reduce (WCAG 2.3.3, 23).',
     project(ctxs) {
-      const handled = /prefers-reduced-motion|\bmotion-(?:reduce|safe):|useReducedMotion|reducedMotion\s*[=:]|MotionConfig/;
-      if (ctxs.some((c) => handled.test(c.text))) return;
+      // Judged per animating file, with the files it loads and the pages that load it (and what
+      // those pages load); a
+      // Motion <MotionConfig reducedMotion> provider covers the whole app.
+      const handled = /prefers-reduced-motion|\bmotion-(?:reduce|safe):|useReducedMotion|reducedMotion\s*[=:]/;
+      if (ctxs.some((c) => /<MotionConfig\b[^>]*reducedMotion/.test(c.text))) return;
       for (const ctx of ctxs) {
+        const group = new Set(linked(ctx, ctxs));
+        for (const c of ctxs) { const l = linked(c, ctxs); if (l.includes(ctx)) l.forEach((x) => group.add(x)); }
+        if ([...group].some((c) => handled.test(c.text))) continue;
         const kf = ctx.css.blocks.find((b) => /^@(?:-webkit-)?keyframes\b/i.test(b.head));
         const anim = ctx.css.decls.find((d) => (/^animation(?:-name)?$/.test(d.prop) && !/^none\b/.test(d.value)) || (d.prop === 'scroll-behavior' && d.value.includes('smooth')));
         let idx = kf ? kf.index : anim ? anim.index : -1;
@@ -293,7 +325,7 @@ export const checks = [
           const js = /\bfrom\s*["'](?:framer-motion|motion\/react|motion|gsap|animejs|aos|lottie-web)["']|\.animate\(\s*\[|\bgsap\.(?:to|from|fromTo|timeline)\(|<script[^>]+src=["'][^"']*(?:gsap|aos|anime)[^"']*["']/.exec(ctx.text);
           if (js) idx = js.index;
         }
-        if (idx >= 0) { ctx.report(idx, 'Motion found but no prefers-reduced-motion handling anywhere in the scanned files.'); return; }
+        if (idx >= 0) ctx.report(idx, 'Motion found but no prefers-reduced-motion handling in this file or the files it loads.');
       }
     },
   },
@@ -416,7 +448,9 @@ export const checks = [
       for (const ctx of ctxs) {
         for (const d of ctx.css.decls) {
           if (!removes(d) || /:focus:not\(:focus-visible\)/.test(d.selector)) continue;
-          if (/:focus-visible/.test(d.selector) || !replacement) ctx.report(d.index, '"' + d.prop + ': ' + d.value + '" on "' + short(d.selector, 40) + '" hides the focus ring with no visible replacement.');
+          const shadowOnly = ctx.css.decls.some((x) => x.selector === d.selector && x.prop === 'box-shadow' && !/^none\b/.test(x.value));
+          if (shadowOnly) ctx.report(d.index, '"' + d.prop + ': ' + d.value + '" on "' + short(d.selector, 40) + '" leaves a box-shadow ring, which forced-colors mode removes: keep an outline (outline: 2px solid transparent beside the shadow, or a real outline with offset).');
+          else if (/:focus-visible/.test(d.selector) || !replacement) ctx.report(d.index, '"' + d.prop + ': ' + d.value + '" on "' + short(d.selector, 40) + '" hides the focus ring with no visible replacement.');
         }
         for (const c of ctx.classes()) {
           const removed = c.tokens.some((t) => twBase(t) === 'outline-none');

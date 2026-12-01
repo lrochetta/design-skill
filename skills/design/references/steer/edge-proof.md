@@ -1,4 +1,4 @@
-# Steer — harden
+# Steer — edge-proof
 
 Ask: "make it robust", "edge cases", "production ready", "blinde-le". Survive real data and
 real conditions.

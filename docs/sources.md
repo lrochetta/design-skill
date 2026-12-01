@@ -90,6 +90,9 @@ Atelier's own, grounded in the primary sources below.
   reflow and text zoom: WCAG 2.2 Understanding docs for 2.4.7 Focus Visible, 2.4.11 Focus Not
   Obscured (Minimum), 1.4.10 Reflow (320 CSS px) and 1.4.4 Resize Text (200 %); MDN
   `Document.elementFromPoint()`, `scroll-padding`, `clip-path`, `visibility`.
+- Focus rings (`14`, `20`, `22`): CSS Color Adjustment Module Level 1 (`forced-colors`, which
+  forces `box-shadow` to none and keeps `outline`, transparent ones painted); MDN `outline`,
+  `outline-offset`, `forced-colors`; WCAG 2.2 Understanding 2.4.13 Focus Appearance.
 
 ## Motion (primary, 2026-11)
 

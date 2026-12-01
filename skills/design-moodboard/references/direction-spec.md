@@ -24,7 +24,7 @@ so the chosen spec converts to it without translation. `moodboard.mjs check` val
 | `accent` | no | `null` or `{ "id", "slot", "why", "css" }`, see below |
 | `imagery` | yes | the image direction in words: subjects, framing, light, what never appears |
 | `voice` | yes | `tone`, `headline`, `lead`, `button`, `secondary`, `error`, `empty`, `emptyAction` |
-| `content` | yes | `card`, `field`, `table`, `alerts`, `figures`, `emptyHint`: real content from the brief |
+| `content` | yes | `card`, `field`, `table`, `alerts`, `figures`, `emptyHint`: real content from the brief; `card.badge` is a visible label (required with A1 on the card) |
 
 ## Color roles and the pairs that must pass
 

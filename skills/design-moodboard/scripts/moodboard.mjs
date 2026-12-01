@@ -130,11 +130,14 @@ export function checkSpec(spec) {
     need(/^A[1-8]$/.test(acc.id || '') && acc.why, 'accent: id (a card of 43-accents, A1-A8) and why (one sentence)');
     need(spec.dials && spec.dials.motion >= 4, 'accent: MOTION dial is ' + (spec.dials && spec.dials.motion) + '; the budget is 0 accents at MOTION <= 3 (43-accents)');
     const css = acc.css || '';
+    // A glowing card is never the only cue (43-accents A1): it carries a visible word too.
+    if (acc.id === 'A1' && acc.slot === 'card') need(spec.content && spec.content.card && spec.content.card.badge, 'accent A1 on the card: add content.card.badge, a visible word such as "Recommended" (the ring is never the only cue)');
     need(/prefers-reduced-motion/.test(css), 'accent.css: no prefers-reduced-motion branch; write the reduced variant first');
     need(!/@import|url\(\s*['"]?(https?:)?\/\//i.test(css), 'accent.css: no external request');
     need(!/infinite/.test(css), 'accent.css: no infinite loop (WCAG 2.2.2); run once, under 5 s');
     need(!literalTiming(css), 'accent.css: duration, delay and easing must be tokens (var(--dur), var(--ease), or a custom property set in :root), not ' + literalTiming(css) + ' (PF-MOTION-TOKENS)');
   }
+  for (const [k, m] of Object.entries(spec.motion || {})) need(motionOk(m), 'motion.' + k + ': duration as a CSS time (140ms, 0.2s) and timingFunction as an easing (cubic-bezier(…), linear(…), ease-out…)');
   for (const f of spec.fonts || []) need(f.family && f.src, 'fonts[]: family and src (a local woff2 path)');
   return { ok: errors.length === 0, errors, warnings, pairs };
 }
@@ -176,6 +179,9 @@ const ICONS = {
   danger: '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
 };
 const icon = (k) => '<svg class="mb-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">' + ICONS[k] + '</svg>';
+
+const motionOk = (m) => !!m && /^\d+(?:\.\d+)?m?s$/.test(String(m.duration)) &&
+  /^(?:linear|ease|ease-in|ease-out|ease-in-out|step-start|step-end|(?:cubic-bezier|linear|steps)\([\d.,\s%a-z-]*\))$/.test(String(m.timingFunction).trim());
 
 // First literal time or easing in an animation/transition declaration, or null. Custom property
 // definitions (where token values live) and var() references are allowed.
@@ -239,7 +245,7 @@ export function renderBoard(spec, { fontRoot = null, baseDir = '.', check = chec
     '.btn-primary{background:var(--c-primary);color:var(--c-on-primary)}',
     '.btn-secondary{background:transparent;color:var(--c-primary);border-color:var(--c-primary)}',
     '.btn-ghost{background:transparent;color:var(--c-text)}',
-    '.btn:focus-visible,.is-focus,input:focus-visible,[tabindex]:focus-visible{outline:none;box-shadow:0 0 0 2px var(--c-surface),0 0 0 4px var(--c-focus)}',
+    '.btn:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--c-focus);outline-offset:2px}',
     '.mb-swatches{display:grid;gap:' + gap('sm', '.5rem') + ';grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));list-style:none;margin:0 0 ' + gap('lg', '1.5rem') + ';padding:0}',
     '.mb-swatch{display:flex;gap:.625rem;align-items:center}.mb-chip{flex:none;width:2.75rem;height:2.75rem;border-radius:' + rad('sm', '4px') + ';border:1px solid var(--c-border)}',
     '.mb-swatch code{display:block;font-size:.75rem;color:var(--c-text-muted)}',
@@ -249,6 +255,7 @@ export function renderBoard(spec, { fontRoot = null, baseDir = '.', check = chec
     'td.num,th.num{text-align:end}.ok{font-weight:600}.ko{color:var(--c-danger);font-weight:700}',
     '.mb-card{background:var(--c-surface-raised);border:1px solid var(--c-border);border-radius:' + rad('lg', '8px') + ';box-shadow:var(--e-raised);padding:' + gap('lg', '1.25rem') + '}',
     '.mb-card h3,.mb-empty h3{margin:0 0 .375rem}.mb-card p{margin:.375rem 0}',
+    '.mb-card .mb-badge{display:inline-block;margin:0 0 .5rem;padding:.125rem .5rem;border:1px solid var(--c-primary);border-radius:' + rad('sm', '4px') + ';color:var(--c-primary)}',
     '.mb-figures{display:flex;flex-wrap:wrap;gap:' + gap('md', '1rem') + ' ' + gap('lg', '1.5rem') + ';margin:' + gap('md', '1rem') + ' 0 0;padding:0;list-style:none}.mb-figures b{display:block;font-size:1.5rem}',
     'label{display:block;font-weight:600;margin-bottom:.25rem}',
     'input{font:inherit;width:100%;min-height:44px;padding:.5rem .75rem;color:var(--c-text);background:var(--c-surface-raised);border:1px solid var(--c-border-strong);border-radius:' + rad('sm', '4px') + '}',
@@ -286,26 +293,29 @@ export function renderBoard(spec, { fontRoot = null, baseDir = '.', check = chec
   const alertList = ['info', 'success', 'warning', 'danger'].filter((k) => alerts[k]).map((k) =>
     '<div class="mb-alert tone-' + k + (k === 'success' ? slot('success') : '') + '">' + icon(k) + '<p><strong>' + esc(words[k] || k) + '.</strong> ' + esc(alerts[k]) + '</p></div>').join('');
   const fontsDeclared = [...new Set((spec.fonts || []).map((f) => f.family))];
+  // The board's own labels are English: mark them so a screen reader of a non-English board
+  // switches voice (WCAG 3.1.2) instead of reading them with the content's pronunciation.
+  const EN = /^en\b/i.test(spec.lang || '') ? '' : ' lang="en"';
 
   const html = '<!doctype html>\n<html lang="' + esc(spec.lang) + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
     '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; font-src data:; img-src data:; script-src \'unsafe-inline\'">\n' +
     '<meta name="color-scheme" content="' + (dark ? 'light dark' : 'light') + '">\n<title>' + esc((isCurrent ? 'Current state' : 'Direction ' + spec.id.toUpperCase()) + ' · ' + spec.name) + '</title>\n' +
     '<style>\n' + css + '\n</style>\n' + (acc && acc.css ? '<style data-accent="' + esc(acc.id) + '">\n' + acc.css.replace(/<\/style/gi, '') + '\n</style>\n' : '') + '</head>\n<body>\n<div class="mb">\n' +
-    '<header class="mb-head">\n<p class="mb-kicker t-label">' + esc(isCurrent ? 'Current state, reconstructed from the live site' : 'Moodboard · direction ' + spec.id.toUpperCase()) + '</p>\n' +
-    '<h1 class="t-heading">' + esc(spec.name) + '</h1>\n' + (spec.read ? '<p>' + esc(spec.read) + '</p>\n' : '') + (spec.differs ? '<p><strong>What sets it apart:</strong> ' + esc(spec.differs) + '</p>\n' : '') +
-    (spec.dials ? '<ul class="mb-dials t-numeric"><li>VARIANCE ' + esc(spec.dials.variance) + '</li><li>MOTION ' + esc(spec.dials.motion) + '</li><li>DENSITY ' + esc(spec.dials.density) + '</li><li>Accent: ' +
+    '<header class="mb-head">\n<p class="mb-kicker t-label"' + EN + '>' + esc(isCurrent ? 'Current state, reconstructed from the live site' : 'Moodboard · direction ' + spec.id.toUpperCase()) + '</p>\n' +
+    '<h1 class="t-heading">' + esc(spec.name) + '</h1>\n' + (spec.read ? '<p>' + esc(spec.read) + '</p>\n' : '') + (spec.differs ? '<p><strong' + EN + '>What sets it apart:</strong> ' + esc(spec.differs) + '</p>\n' : '') +
+    (spec.dials ? '<ul class="mb-dials t-numeric"' + EN + '><li>VARIANCE ' + esc(spec.dials.variance) + '</li><li>MOTION ' + esc(spec.dials.motion) + '</li><li>DENSITY ' + esc(spec.dials.density) + '</li><li>Accent: ' +
       (acc ? esc(acc.id) + ' on ' + esc(acc.slot) : 'none') + '</li></ul>\n' : '') + '</header>\n<main>\n' +
-    '<section class="mb-hero" aria-labelledby="h-sample">\n<h2 id="h-sample" class="t-label mb-kicker">Hero sample</h2>\n<p class="t-display' + slot('headline') + '">' + esc(voice.headline) + '</p>\n' +
+    '<section class="mb-hero" aria-labelledby="h-sample">\n<h2 id="h-sample" class="t-label mb-kicker"' + EN + '>Hero sample</h2>\n<p class="t-display' + slot('headline') + '">' + esc(voice.headline) + '</p>\n' +
     '<p class="mb-lead">' + esc(voice.lead) + '</p>\n<div class="mb-actions"><button type="button" class="btn btn-primary' + slot('cta') + '">' + esc(voice.button) + '</button><button type="button" class="btn btn-secondary">' + esc(voice.secondary) + '</button></div>\n</section>\n' +
-    '<section class="mb-section" aria-labelledby="h-color">\n<h2 id="h-color" class="t-heading">Color</h2>\n<ul class="mb-swatches">' + swatches + '</ul>\n' +
-    '<details class="mb-pairs"' + (check.pairs.every((x) => x.pass) ? '' : ' open') + '><summary>' + check.pairs.filter((x) => x.pass).length + '/' + check.pairs.length + ' contrast pairs pass' +
+    '<section class="mb-section" aria-labelledby="h-color">\n<h2 id="h-color" class="t-heading"' + EN + '>Color</h2>\n<ul class="mb-swatches">' + swatches + '</ul>\n' +
+    '<details class="mb-pairs"' + EN + (check.pairs.every((x) => x.pass) ? '' : ' open') + '><summary>' + check.pairs.filter((x) => x.pass).length + '/' + check.pairs.length + ' contrast pairs pass' +
       (check.pairs.some((x) => !x.pass) ? ': ' + esc(check.pairs.filter((x) => !x.pass).map((x) => x.theme + ' ' + x.fg + '/' + x.bg + ' ' + x.ratio + ':1').join(', ')) : '') + '</summary>' +
     '<div class="mb-scroll" tabindex="0" role="region" aria-label="Contrast pairs"><table><caption>Contrast pairs, computed from the tokens (WCAG 2.2 ratio)</caption><thead><tr><th scope="col">Theme</th><th scope="col">Pair</th><th scope="col">Used for</th><th scope="col" class="num">Ratio</th><th scope="col" class="num">Needs</th><th scope="col">Result</th></tr></thead><tbody>' + pairRows + '</tbody></table></div></details>\n</section>\n' +
-    '<section class="mb-section" aria-labelledby="h-type">\n<h2 id="h-type" class="t-heading">Type</h2>\n' + typeRows + '</section>\n' +
-    '<section class="mb-section" aria-labelledby="h-comp">\n<h2 id="h-comp" class="t-heading">Components</h2>\n<div class="mb-grid">\n' +
-    '<article class="mb-card' + slot('card') + '"><h3 class="t-heading">' + esc(card.title) + '</h3><p class="mb-meta">' + esc(card.meta) + '</p><p>' + esc(card.body) + '</p>' +
+    '<section class="mb-section" aria-labelledby="h-type">\n<h2 id="h-type" class="t-heading"' + EN + '>Type</h2>\n' + typeRows + '</section>\n' +
+    '<section class="mb-section" aria-labelledby="h-comp">\n<h2 id="h-comp" class="t-heading"' + EN + '>Components</h2>\n<div class="mb-grid">\n' +
+    '<article class="mb-card' + slot('card') + '">' + (card.badge ? '<p class="mb-badge t-label">' + esc(card.badge) + '</p>' : '') + '<h3 class="t-heading">' + esc(card.title) + '</h3><p class="mb-meta">' + esc(card.meta) + '</p><p>' + esc(card.body) + '</p>' +
     '<ul class="mb-figures">' + figures.map((f) => '<li><b class="t-numeric">' + esc(fmt(f)) + '</b><span class="mb-meta">' + esc(f.label) + '</span></li>').join('') + '</ul>' +
-    '<div class="mb-actions" style="margin-top:1rem"><button type="button" class="btn btn-primary">' + esc(card.action || voice.button) + '</button><button type="button" class="btn btn-ghost is-focus">' + esc(card.secondary || voice.secondary) + '</button></div></article>\n' +
+    '<div class="mb-actions" style="margin-top:1rem"><button type="button" class="btn btn-primary">' + esc(card.action || voice.button) + '</button><button type="button" class="btn btn-ghost">' + esc(card.secondary || voice.secondary) + '</button></div></article>\n' +
     '<form class="mb-card" action="#" aria-labelledby="h-form"><h3 id="h-form" class="t-heading">' + esc(field.title || field.label) + '</h3>' +
     '<div class="mb-field"><label for="f1">' + esc(field.label) + '</label><input id="f1" type="' + esc(field.type || 'text') + '" value="' + esc(field.value || '') + '" aria-describedby="f1-hint"><p id="f1-hint" class="mb-hint">' + esc(field.hint) + '</p></div>' +
     '<div class="mb-field is-error"><label for="f2">' + esc(field.label) + ' (' + esc(field.errorTag || 'error') + ')</label><input id="f2" type="text" value="' + esc(field.invalid || '') + '" aria-invalid="true" aria-describedby="f2-err"><p id="f2-err" class="mb-error">' + esc(voice.error) + '</p></div></form>\n' +
@@ -314,11 +324,11 @@ export function renderBoard(spec, { fontRoot = null, baseDir = '.', check = chec
     (table.rows || []).map((row) => '<tr>' + row.map((v, i) => '<td' + (numeric.has(i) ? ' class="num t-numeric"' : '') + '>' + esc(v) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>\n' +
     '<div class="mb-grid" style="margin-top:1rem"><div>' + alertList + '</div>' +
     '<div class="mb-empty"><h3 class="t-heading">' + esc(voice.empty) + '</h3><p class="mb-meta">' + esc(content.emptyHint || '') + '</p><button type="button" class="btn btn-primary">' + esc(voice.emptyAction) + '</button></div></div>\n</section>\n' +
-    '<section class="mb-section" aria-labelledby="h-sys">\n<h2 id="h-sys" class="t-heading">Space, shape, depth</h2>\n<div class="mb-grid"><ul class="mb-scale">' + scale + '</ul><ul class="mb-shapes">' + shapes + '</ul></div>\n</section>\n' +
-    '<section class="mb-section" aria-labelledby="h-voice">\n<h2 id="h-voice" class="t-heading">Imagery and voice</h2>\n<dl class="mb-voice"><dt>Imagery direction (words only, no image on the board)</dt><dd>' + esc(spec.imagery) + '</dd>' +
-    (voice.tone ? '<dt>Tone</dt><dd>' + esc(voice.tone) + '</dd>' : '') + '<dt>Headline</dt><dd>' + esc(voice.headline) + '</dd><dt>Button</dt><dd>' + esc(voice.button) + '</dd><dt>Error message</dt><dd>' + esc(voice.error) + '</dd>' +
-    (acc ? '<dt>Accent</dt><dd>' + esc(acc.id) + ' on ' + esc(acc.slot) + ': ' + esc(acc.why) + '</dd>' : '') + '</dl>\n</section>\n</main>\n' +
-    '<footer class="mb-foot"><p id="mb-fonts">Fonts: ' + esc(fontsDeclared.length ? fontsDeclared.join(', ') : 'system stacks only') + '</p><p>Built by Atelier design-moodboard from spec <code>' + esc(spec.id) + '</code>. Self-contained: no network request.</p></footer>\n</div>\n' +
+    '<section class="mb-section" aria-labelledby="h-sys">\n<h2 id="h-sys" class="t-heading"' + EN + '>Space, shape, depth</h2>\n<div class="mb-grid"><ul class="mb-scale">' + scale + '</ul><ul class="mb-shapes">' + shapes + '</ul></div>\n</section>\n' +
+    '<section class="mb-section" aria-labelledby="h-voice">\n<h2 id="h-voice" class="t-heading"' + EN + '>Imagery and voice</h2>\n<dl class="mb-voice"><dt>Imagery direction (words only, no image on the board)</dt><dd>' + esc(spec.imagery) + '</dd>' +
+    (voice.tone ? '<dt' + EN + '>Tone</dt><dd>' + esc(voice.tone) + '</dd>' : '') + '<dt' + EN + '>Headline</dt><dd>' + esc(voice.headline) + '</dd><dt>Button</dt><dd>' + esc(voice.button) + '</dd><dt>Error message</dt><dd>' + esc(voice.error) + '</dd>' +
+    (acc ? '<dt' + EN + '>Accent</dt><dd>' + esc(acc.id) + ' on ' + esc(acc.slot) + ': ' + esc(acc.why) + '</dd>' : '') + '</dl>\n</section>\n</main>\n' +
+    '<footer class="mb-foot"' + EN + '><p id="mb-fonts">Fonts: ' + esc(fontsDeclared.length ? fontsDeclared.join(', ') : 'system stacks only') + '</p><p>Built by Atelier design-moodboard from spec <code>' + esc(spec.id) + '</code>. Self-contained: no network request.</p></footer>\n</div>\n' +
     '<script>document.fonts.ready.then(function(){var o=[];document.fonts.forEach(function(f){o.push(f.family.replace(/"/g,"")+" "+f.weight+" "+f.status)});' +
     'if(o.length)document.getElementById("mb-fonts").textContent="Fonts: "+o.join(", ");});</script>\n</body>\n</html>\n';
   return { html, warnings };
@@ -383,7 +393,9 @@ export function toDesignMd(spec, { product = spec.name, date = new Date().toISOS
   }
   if (spec.motion && Object.keys(spec.motion).length) {
     y.push('motion:');
-    for (const [k, m] of Object.entries(spec.motion)) { y.push('  ' + k + ':', '    duration: ' + m.duration, '    timingFunction: ' + JSON.stringify(m.timingFunction)); row('motion.' + k, k + ' transition', m.duration + ' ' + m.timingFunction, 'global'); }
+    for (const [k, m] of Object.entries(spec.motion)) {
+      if (!motionOk(m)) throw new Error('motion.' + k + ': invalid duration or timingFunction, refusing to write DESIGN.md');
+      y.push('  ' + k + ':', '    duration: ' + m.duration, '    timingFunction: ' + JSON.stringify(m.timingFunction)); row('motion.' + k, k + ' transition', m.duration + ' ' + m.timingFunction, 'global'); }
   }
   if (!spec.elevation || !Object.keys(spec.elevation).length) y.push('omitted:', '  - section: Elevation & Depth', '    reason: Flat direction, no shadow tokens');
   y.push('components:', '  button-primary:', '    backgroundColor: "{colors.primary}"', '    textColor: "{colors.on-primary}"', '    rounded: "{rounded.' + rMd + '}"',

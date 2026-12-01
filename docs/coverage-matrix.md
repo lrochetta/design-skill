@@ -11,7 +11,7 @@ What Atelier covers, and where the existing "taste skill" genre stops. ⭐ = dif
 | Color (OKLCH/APCA) | `11-color` | partial | APCA over WCAG2; rebuild-dark-not-invert; tint neutrals |
 | Typography | `12-typography` | ✅ | Anti-Inter, ≤2 families, weight-before-size |
 | Spacing/grid | `13-space-grid` | ✅ | 3-step rhythm, container queries, gap-not-space |
-| Shape/elevation | `14-shape-elevation` | partial | Concentric radii, box-shadow focus rings |
+| Shape/elevation | `14-shape-elevation` | partial | Concentric radii, outline focus rings (forced colors) |
 | Iconography | `15-iconography` | ⭐ **gap** | Single set, SVG-not-font, decorative/labelled a11y |
 | Imagery/illustration | `16-imagery` | ⭐ **gap** | Art direction, responsive images, CLS, alt |
 | WCAG 2.2 AA | `20-wcag22` | ⭐ **gap** | The 2.2 criteria that bite; manual pass |
@@ -49,11 +49,8 @@ What Atelier covers, and where the existing "taste skill" genre stops. ⭐ = dif
 | Pre-flight | `80-preflight` | ✅ | Mechanical A–I gate (I = visual check, `84`); `PF-MOTION-*` checks (loops per viewport, tokens, cheap props, reduced-motion, debug) |
 | Anti-defaults | `81-anti-defaults` | ✅ | The good part of the genre, de-folklored; motion/interaction bans with reason + alternative; stable `AD-*` ids |
 | Quality gates (CI) | `82-quality-gates` | ⭐ **gap** | axe/Lighthouse/Stylelint/visual-regression, real config; motion lint + `getAnimations()` probe |
-| Pre-flight | `80-preflight` | ✅ | Mechanical A–H gate |
-| Anti-defaults | `81-anti-defaults` | ✅ | The good part of the genre, de-folklored |
-| Quality gates (CI) | `82-quality-gates` | ⭐ **gap** | axe/Lighthouse/Stylelint/visual-regression, real config |
 | Atelier detector | `detector/` + `82` §7 | ⭐ **gap** | 30 source checks tied to `AD-`/`PF-` ids, JSON + SARIF, exit 2, inline waivers with stale report; fixtures per check |
-| Steering verbs | `steer/README.md` (routed by one row) + `steer/{bolder,quieter,distill,harden,clarify,adapt}` | partial | Aim, moves, checks that must still pass, limits |
+| Steering verbs | `steer/README.md` (routed by one row) + `steer/{amplify,soften,strip,edge-proof,plain-words,fit}` | partial | Aim, moves, checks that must still pass, limits |
 | Context size budget | `scripts/budgets.json` | ⭐ rare | Per-file byte budget checked in CI |
 | Ethics + consent UI | `83-ethics-consent` | ⭐ **gap** | Dark-pattern taxonomy + GDPR/cookie consent symmetry |
 | Visual check (render → capture → critique) | `84-visual-check` + `scripts/visual-capture.mjs` | ⭐ **gap** | Browser in Docker, 390/1440 × light/dark/reduced, still-frame hero test (opacity, visibility, scale 0, clip, same colour; image/gradient = needs eyes), focus walk (2.4.7, 2.4.11), 320 px reflow, 200 % text, findings as `52` records, ≤3 rounds, no browser = pre-flight failed on I + "not visually verified" draft; fixtures in `tests/visual-check/` |

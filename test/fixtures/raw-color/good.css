@@ -1,2 +1,3 @@
 :root { --color-text: oklch(25% 0.02 260); --color-surface: oklch(99% 0.005 260); }
 .card { color: var(--color-text); background: var(--color-surface, #fff); }
+.fade { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask: linear-gradient(#000 0 0) content-box; }

@@ -18,9 +18,19 @@
 //   --scheme light|dark     prefers-color-scheme for the run (default light)
 //   --exclude <selectors>   extra elements to ignore (added to the third-party defaults)
 //   --max <n>               max sampled elements per role per page (default 40)
+//   --allow-private         also fetch localhost and private, link-local or reserved addresses
+//                           (tests, intranet review); refused by default
+//
+// Only http(s) URLs are read. Every host, of the pages and of each request they make, is
+// resolved first and refused when it lands on a loopback, private, link-local, CGNAT or
+// reserved address, so a page cannot steer the browser into the host's network. DNS can still
+// change between the check and the fetch: run it in the throwaway container above, never on a
+// host that holds secrets.
 
 import { writeFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { lookup } from 'node:dns/promises';
+import { isIP } from 'node:net';
 
 const DEFAULT_EXCLUDE = [
   'iframe', '[id*="cookie" i]', '[class*="cookie" i]', '[id*="consent" i]', '[class*="consent" i]',
@@ -49,7 +59,7 @@ const ROLES = {
 
 // ---- args -------------------------------------------------------------------
 function parseArgs(argv) {
-  const o = { urls: [], out: null, viewports: '390x844,1440x900', scheme: 'light', exclude: '', max: 40 };
+  const o = { urls: [], out: null, viewports: '390x844,1440x900', scheme: 'light', exclude: '', max: 40, allowPrivate: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--out') o.out = argv[++i];
@@ -57,10 +67,15 @@ function parseArgs(argv) {
     else if (a === '--scheme') o.scheme = argv[++i];
     else if (a === '--exclude') o.exclude = argv[++i];
     else if (a === '--max') o.max = Number(argv[++i]);
+    else if (a === '--allow-private') o.allowPrivate = true;
     else if (a.startsWith('--')) throw new Error(`unknown option ${a}`);
     else o.urls.push(a);
   }
   if (o.urls.length === 0) throw new Error('give at least one URL');
+  for (const u of o.urls) {
+    let p; try { p = new URL(u); } catch { throw new Error(`not a URL: ${u}`); }
+    if (!['http:', 'https:'].includes(p.protocol)) throw new Error(`only http(s) URLs are read, not ${p.protocol} (${u})`);
+  }
   if (o.urls.length > 3) throw new Error('sample at most 3 pages (distinct templates)');
   if (!['light', 'dark'].includes(o.scheme)) throw new Error('--scheme must be light or dark');
   o.viewports = o.viewports.split(',').map((v) => {
@@ -69,6 +84,41 @@ function parseArgs(argv) {
     return { width, height };
   });
   return o;
+}
+
+// ---- network guard ----------------------------------------------------------------
+// True for addresses a public page has no business reaching: loopback, private, link-local,
+// CGNAT, unspecified, multicast/reserved, unique-local and IPv4-mapped forms of those.
+export function isPrivateAddress(ip) {
+  let a = String(ip).toLowerCase().replace(/^\[|\]$/g, '');
+  const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/.exec(a);
+  if (mapped) a = mapped[1];
+  if (isIP(a) === 4) {
+    const [x, y] = a.split('.').map(Number);
+    return x === 0 || x === 10 || x === 127 || x >= 224 || (x === 169 && y === 254) || (x === 172 && y >= 16 && y <= 31) ||
+      (x === 192 && y === 168) || (x === 100 && y >= 64 && y <= 127) || (x === 192 && y === 0) || (x === 198 && (y === 18 || y === 19));
+  }
+  if (isIP(a) === 6) return a === '::' || a === '::1' || /^f[cd]/.test(a) || /^fe[89ab]/.test(a) || /^ff/.test(a) || /^::ffff:/.test(a) || /^64:ff9b:/.test(a);
+  return true; // not an address: refuse
+}
+
+// Resolves the host of url and throws when it is not public (cached per host).
+const verdicts = new Map();
+export async function assertPublic(url, { allowPrivate = false, resolve = lookup } = {}) {
+  const u = new URL(url);
+  if (!['http:', 'https:'].includes(u.protocol)) throw new Error(`only http(s) is fetched, not ${u.protocol}`);
+  if (allowPrivate) return;
+  const host = u.hostname.replace(/^\[|\]$/g, '');
+  if (!verdicts.has(host)) {
+    verdicts.set(host, (async () => {
+      if (/^localhost$|\.localhost$/i.test(host)) return 'localhost';
+      const addrs = isIP(host) ? [{ address: host }] : await resolve(host, { all: true, verbatim: true });
+      const bad = addrs.find((x) => isPrivateAddress(x.address));
+      return bad ? bad.address : null;
+    })().catch((e) => 'unresolvable (' + e.code + ')'));
+  }
+  const bad = await verdicts.get(host);
+  if (bad) throw new Error(`${host} resolves to ${bad}, not a public address; pass --allow-private to read it on purpose`);
 }
 
 // ---- color: CSS rgb() -> OKLCH (CSS Color 4, OKLab) ---------------------------
@@ -245,6 +295,7 @@ export function aggregate(samples) {
 // ---- main ------------------------------------------------------------------------
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
+  for (const url of opts.urls) await assertPublic(url, opts);
   let chromium;
   try { ({ chromium } = await import('playwright')); } catch {
     throw new Error('playwright is not installed: run this in mcr.microsoft.com/playwright with "npm i --no-save playwright@<image version>"');
@@ -256,6 +307,11 @@ async function main() {
   try {
     for (const vp of opts.viewports) {
       const context = await browser.newContext({ viewport: vp, colorScheme: opts.scheme, reducedMotion: 'reduce' });
+      await context.route('**/*', async (route) => {
+        const u = route.request().url();
+        if (/^(?:data|blob):/.test(u)) return route.continue();
+        try { await assertPublic(u, opts); return route.continue(); } catch (e) { warnings.push(`blocked ${u}: ${e.message}`); return route.abort('blockedbyclient'); }
+      });
       for (const url of opts.urls) {
         const page = await context.newPage();
         await page.goto(url, { waitUntil: 'load', timeout: 45000 });
@@ -264,6 +320,7 @@ async function main() {
         const external = [];
         for (const href of await page.evaluate(listUnreadableSheets)) {
           try {
+            await assertPublic(href, opts);
             const res = await page.request.get(href);
             if (res.ok()) external.push({ href, text: await res.text() });
             else warnings.push(`${href}: HTTP ${res.status()}`);

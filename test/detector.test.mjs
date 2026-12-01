@@ -118,3 +118,28 @@ test('the whole fixture tree runs without throwing', () => {
   assert.ok(r.findings.length > 0);
   JSON.stringify(r);
 });
+
+test('missing-reduced-motion is judged per animating file and the files it loads', () => {
+  const root = '/proj';
+  const src = (p, text) => ({ path: root + '/' + p, text });
+  const anim = '@keyframes rise { to { opacity: 1; } }\n.card { animation: rise var(--duration-base) var(--ease-out) both; }\n';
+  const guard = '@media (prefers-reduced-motion: reduce) { .card { animation: none; } }\n';
+  const hits = (sources) => scan(sources, { root, today: '2026-12-01' }).findings.filter((f) => f.check === 'missing-reduced-motion').map((f) => f.file);
+  assert.deepEqual(hits([src('a.css', anim), src('b.css', guard)]), ['a.css'], 'a guard in an unrelated file does not cover a.css');
+  assert.deepEqual(hits([src('index.html', '<link rel="stylesheet" href="css/motion.css"><link rel="stylesheet" href="css/guard.css">'), src('css/motion.css', anim), src('css/guard.css', guard)]), [], 'a page loading both files is covered');
+  assert.deepEqual(hits([src('Card.jsx', "import './card.css';\nexport const Card = () => null;\n"), src('card.css', anim + guard)]), []);
+});
+
+test('font-family-count is per page, not summed over the project', () => {
+  const root = '/proj';
+  const page = (fam) => ({ path: root + '/' + fam + '.css', text: 'body { font-family: ' + fam + ', sans-serif; } h1 { font-family: Fraunces, serif; }\n' });
+  const r = scan([page('Lora'), page('Inter'), page('Karla')], { root, today: '2026-12-01' });
+  assert.deepEqual(r.findings.filter((f) => f.check === 'font-family-count'), []);
+  const three = { path: root + '/p.css', text: 'body { font-family: Lora; } h1 { font-family: Fraunces; } code { font-family: Karla; }\n' };
+  assert.equal(scan([three], { root, today: '2026-12-01' }).findings.filter((f) => f.check === 'font-family-count').length, 1);
+});
+
+test('focus-outline-removed names the forced-colors problem when only a box-shadow is left', () => {
+  const r = scanOne(join(FIX, 'focus-outline-removed', 'bad-shadow.css'));
+  assert.match(r.findings.find((f) => f.check === 'focus-outline-removed').message, /forced-colors/);
+});

@@ -1,4 +1,4 @@
-# Steer — quieter
+# Steer — soften
 
 Ask: "too busy", "too loud", "calm it down", "plus sobre". Load with the current design read.
 

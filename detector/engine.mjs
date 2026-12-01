@@ -3,7 +3,7 @@
 // Waiver syntax (any comment style: /* */, //, <!-- -->, {# #}, {{!-- --}}):
 //   atelier-ignore <id>[,<id>...] [until=YYYY-MM-DD] -- <reason>
 //   atelier-ignore-file <id>[,<id>...] [until=YYYY-MM-DD] -- <reason>
-// <id> is a check id (raw-color) or a reference rule id (af-inter-default, pf-labels).
+// <id> is a check id (raw-color) or a reference rule id (AD-TYPE-DEFAULT-SANS, PF-A11Y-NAMES).
 // A line waiver covers its own line and the next one. A reason is required; a waiver
 // without one, or past its "until" date, suppresses nothing and is reported.
 // A valid waiver that suppressed nothing is "stale" and is reported too.

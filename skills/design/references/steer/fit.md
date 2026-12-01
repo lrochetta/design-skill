@@ -1,4 +1,4 @@
-# Steer — adapt
+# Steer — fit
 
 Ask: "make it work on mobile", "responsive", "tablet", "adapte au mobile". Same tasks on a
 small touch screen, not a shrunken desktop.
