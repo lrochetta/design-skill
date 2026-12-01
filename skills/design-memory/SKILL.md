@@ -11,7 +11,7 @@ description: >
 license: MIT
 metadata:
   project: atelier
-  version: "0.6.1"
+  version: "0.6.2"
 ---
 
 # Design memory — DESIGN.md and PRODUCT.md

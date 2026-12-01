@@ -6,12 +6,13 @@ description: >
   with this design / is this accessible / does this look AI-generated". Produces evidence-backed
   findings ranked P0-P3 (each with a rule id, proof from the code or a capture, and one fix),
   accessibility blockers in full, rubric scores, and a hand-off plan another agent can execute.
-  Also reviews a single file. Reads the design engine's reference modules on demand. This is the
+  Also use when the user asks how a page or screen actually looks or renders on a phone and on a
+  wide screen, or what is off in its layout. Also reviews a single file. Reads the design engine's reference modules on demand. This is the
   review counterpart to the `design` skill (which builds new UI).
 license: MIT
 metadata:
   project: atelier
-  version: "0.6.1"
+  version: "0.6.2"
 ---
 
 # Design review — audit an existing interface, with proof

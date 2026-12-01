@@ -1,5 +1,12 @@
 # Changelog — Atelier
 
+## 2026-12-01 — v0.6.2 (review catches render checks)
+
+- `design-review` description now covers requests about how a page or screen actually looks or
+  renders on a phone and on a wide screen, or what is off in its layout. Found by the BMAD+
+  activation measurement: on haiku such a request opened no skill (0/4), while larger models
+  routed it to design-review.
+
 ## 2026-12-01 — v0.6.1 (portable instructions)
 
 - The skills no longer assume a remote server: building moodboards needs only Node and happens
