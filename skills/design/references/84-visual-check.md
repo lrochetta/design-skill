@@ -6,8 +6,8 @@ Never describe a screen you did not capture.
 
 ## Run it
 
-A headless browser on a server or in CI, in Docker: the official Playwright image, same
-`playwright` npm version as the image tag. Never assume a browser on the user's laptop. Serve the
+A headless browser wherever the project runs code: locally with Playwright installed, in its official Docker image, in CI or on the project's test server — follow the project's own rules (AGENTS.md, CLAUDE.md) on where code may run. In Docker, use the official Playwright image with the same
+`playwright` npm version as the image tag. Serve the
 page first (static file, `vite preview`, `php -S`, `python -m http.server`, a Django or Rails
 server). Run as the host user so captures are not owned by root, and add `.atelier/` to the
 project's `.gitignore`:
@@ -84,7 +84,7 @@ pre-flight fails while a P0 or P1 remains; propose the structural change instead
 
 ## Without a browser
 
-Pre-flight fails closed. With no browser (no Docker, no server, no CI): say so, run only the
+Pre-flight fails closed. With no browser anywhere the project allows code to run: say so, run only the
 checks the code proves (`52` §3), report the pre-flight as **failed on I**, and hand the work
 over only as a draft labelled **"not visually verified"**. Never write "looks good" about an
 unrendered screen. Script runs but images cannot be viewed: use `report.json`, and say the

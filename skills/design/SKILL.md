@@ -12,7 +12,7 @@ description: >
 license: MIT
 metadata:
   project: atelier
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # Design — routing engine
@@ -160,8 +160,8 @@ Load a file when its trigger matches. One level deep, relative paths.
 Every piece of UI passes `references/80-preflight.md` before you call it done. Each item is
 mechanical; a failing pre-flight means the work is not finished, however it looks. In CI, the detector checks the mechanical part (`82` §7).
 
-Then look at what you built: `references/84-visual-check.md`. Render it in a browser (Docker,
-on a server or in CI), capture mobile and desktop, light, dark and reduced motion, critique the
+Then look at what you built: `references/84-visual-check.md`. Render it in a browser (wherever
+the project runs code: local Playwright, Docker, CI or a test server), capture mobile and desktop, light, dark and reduced motion, critique the
 captures, fix every P0/P1, at most 3 rounds. No browser available: the pre-flight fails on I;
 say so, and hand the work over only as a draft labelled "not visually verified".
 

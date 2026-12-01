@@ -7,7 +7,8 @@
 // The JSON it writes is the evidence ledger for a DESIGN.md built in URL mode
 // (see ../references/evidence.md for the promotion rules it applies).
 //
-// Runs on the VPS or in CI, inside the official Playwright image, never on a laptop:
+// Runs inside the official Playwright image (a disposable container or CI), because it loads
+// untrusted pages:
 //   docker run --rm -v "$PWD":/w -w /w mcr.microsoft.com/playwright:v1.49.0-noble \
 //     sh -c 'npm i --no-save playwright@1.49.0 && node skills/design-memory/scripts/extract-url.mjs \
 //            https://example.com https://example.com/pricing --out evidence.json'

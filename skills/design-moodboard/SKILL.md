@@ -4,7 +4,7 @@ description: >
   Explore how a product could look before building it. From a brief, produce three contrasting
   visual directions as self-contained HTML boards rendered from tokens (OKLCH palette with
   checked contrast pairs, type in use, space, shape and depth, real components, at most one
-  accent, imagery in words, voice samples), capture them side by side on a server, and write the
+  accent, imagery in words, voice samples), capture them side by side in a browser, and write the
   chosen direction (or a blend) to DESIGN.md. Use when the user asks for a moodboard, style
   directions, a visual exploration, "show me options", "planche de tendances", or when a new
   product has no DESIGN.md and the brief leaves the look open. In a redesign it adds a
@@ -12,7 +12,7 @@ description: >
 license: MIT
 metadata:
   project: atelier
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # Design moodboard — three directions, then one decision
@@ -42,10 +42,12 @@ Engine modules: `../design/references/`.
    voice, content, imagery in words, and at most one accent from `43-accents`.
 4. **Check** — `node scripts/moodboard.mjs check moodboard/*.json`. Every contrast pair must
    pass in light and dark; tune lightness until it does. A direction that fails is not shown.
-5. **Build and capture, on a server** (Docker, never the laptop):
+5. **Build, then capture.** Building the boards needs only Node and writes plain HTML files: do it
+   as part of the request, without asking first (ask only before installing anything). Capturing
+   needs a browser, wherever the project runs code: locally with Playwright installed, in its official Docker image, in CI or on the project's test server — follow the project's own rules (AGENTS.md, CLAUDE.md) on where code may run:
 
    ```sh
-   # in mcr.microsoft.com/playwright:v<version>-noble, with playwright@<same version> installed
+   # build: Node only. capture/sheet: playwright installed (or its image mcr.microsoft.com/playwright:v<version>-noble)
    node moodboard.mjs build moodboard/*.json --out .atelier/moodboard --font-root node_modules
    for id in a b c; do node visual-capture.mjs .atelier/moodboard/$id.html --hero .mb-hero \
      --out .atelier/moodboard/captures/$id; done      # ../design/scripts/visual-capture.mjs
@@ -53,9 +55,9 @@ Engine modules: `../design/references/`.
    ```
 
    Open font files only from a licensed local source (the project's fonts, or OFL packages such
-   as `@fontsource/*` installed on the server); the board inlines them. Then **look at the
+   as `@fontsource/*` installed where you build); the board inlines them. Then **look at the
    PNGs** and critique them on the grid of `../design/references/84-visual-check.md`. Fix every
-   P0 and P1 (at most 3 rounds). No browser: say so and label the boards "not visually verified".
+   P0 and P1 (at most 3 rounds). No browser available: still build and present the boards (they open in any browser), say they were not captured, and label them "not visually verified".
 6. **Present** the contact sheet and, per direction, one short paragraph: what it says about
    the product, what it costs to build, what it risks. Recommend one if asked, with the reason
    from the brief. The user chooses; never pick silently.

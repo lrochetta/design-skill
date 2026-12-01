@@ -2,7 +2,7 @@
 // Atelier design-moodboard: turn direction specs (JSON) into self-contained HTML boards, check
 // their contrast pairs, build a contact sheet from the captures, and write the chosen direction
 // as a DESIGN.md. Zero dependencies, except "sheet", which screenshots with playwright when the
-// package is installed. Runs on a server or in CI (Docker), never assumed on a laptop.
+// package is installed. Runs wherever the project allows code to run (local, Docker or CI).
 //
 //   node moodboard.mjs check  <spec.json>...                      contrast + budget, exit 2 on a failure
 //   node moodboard.mjs build  <spec.json>... --out dir [--font-root dir] [--allow-fail]

@@ -11,7 +11,7 @@ description: >
 license: MIT
 metadata:
   project: atelier
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # Design memory — DESIGN.md and PRODUCT.md
@@ -54,7 +54,7 @@ Write only `DESIGN.md` / `PRODUCT.md`: write mode never edits product source.
 
 ## Write mode — from a public URL
 
-Needs a real browser, which runs on the VPS or in CI, never on the laptop:
+Needs a real browser, wherever the project runs code: locally with Playwright installed, in its official Docker image, in CI or on the project's test server — follow the project's own rules (AGENTS.md, CLAUDE.md) on where code may run:
 `scripts/extract-url.mjs` (Playwright, official Docker image; usage in its header). It samples
 up to three distinct page templates at 390 and 1440 px and promotes a value only when the
 **computed style agrees with a loaded stylesheet** for that element, or when the value **recurs**

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Atelier visual check: render a page in a real browser and collect the evidence that
-// references/84-visual-check.md asks for. Runs on a server or in CI (Docker image
-// mcr.microsoft.com/playwright), never assumed on a laptop. One dependency: playwright.
+// references/84-visual-check.md asks for. Runs wherever the project allows code to run (local
+// Playwright, the Docker image mcr.microsoft.com/playwright, CI). One dependency: playwright.
 //
 //   node visual-capture.mjs <url|file.html> [options]
 //

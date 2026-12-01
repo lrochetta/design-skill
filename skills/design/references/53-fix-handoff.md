@@ -13,8 +13,8 @@ repository and this order, nothing else. A field you cannot fill means the order
 - **No new design.** Fixes reuse existing tokens by name. A fix that needs a new token, a new
   component or a visual choice goes back to the reviewer, not to the executor.
 - **Protected things are scope too.** The do-not-touch list binds as hard as the edits.
-- **Remote validation.** Checks run where the project runs its tests (CI or its test host, in a
-  container), never on the reviewer's machine.
+- **Validation where the project tests.** Checks run where the project runs its tests (locally,
+  CI or a test host, as its own rules say).
 
 ## Template
 

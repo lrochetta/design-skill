@@ -1,5 +1,12 @@
 # Changelog — Atelier
 
+## 2026-12-01 — v0.6.1 (portable instructions)
+
+- The skills no longer assume a remote server: building moodboards needs only Node and happens
+  as part of the request; capturing and checking use a browser wherever the project allows code
+  to run (local Playwright, Docker, CI or a test server), following the project's own rules.
+  Found in a real Claude Code trial, where the agent stopped to ask before rendering.
+
 ## 2026-12-01 — v0.6.0 (Atelier remembers and measures)
 
 - **`design-memory` skill**: writes and reads `DESIGN.md` (OKLCH tokens in a YAML header compatible
