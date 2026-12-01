@@ -1,5 +1,24 @@
 # Changelog — Atelier
 
+## 2026-12-01 — v0.6.0 (Atelier remembers and measures)
+
+- **`design-memory` skill**: writes and reads `DESIGN.md` (OKLCH tokens in a YAML header compatible
+  with the open design.md format, with an evidence table: role, value, source, scope, recurrence,
+  confidence) and `PRODUCT.md` (who, jobs, constraints); read at step 0 of design, design-review and
+  redesign; stale-context check. URL mode (`design-skill-extract`) keeps a value only when computed
+  style agrees with loaded CSS or it recurs; http(s) only, private and link-local addresses refused.
+- **`design-moodboard` skill**: three contrasting directions from a brief, each a self-contained
+  HTML board (palette with contrast pairs, type in use, real components, at most one accent from
+  `43`, voice samples), captured on the VPS and compared on a contact sheet; the chosen direction is
+  written to `DESIGN.md`; redesign mode extracts a "current state" board. No network, no scraped images.
+- **Detector** (`design-skill detect`, `design-skill-detect`): 30 source checks tied to `AD-`/`PF-`
+  ids for HTML, CSS, JSX/TSX, Vue, Svelte, Astro and server templates; text, JSON or SARIF; exit 2 on
+  findings; dated waivers with a stale-waiver report.
+- **Steering verbs** (`references/steer/`): amplify, soften, strip, edge-proof, plain-words, fit.
+- **Quality of the engine itself**: size budget per reference checked in CI, good/bad fixtures per
+  detector rule, id coverage test, packed-tarball test of every bin, CI on Node 18/20/22 plus a
+  browser job; focus rings survive forced colors.
+
 ## 2026-12-01 — v0.5.0 (Atelier moves right)
 
 - **`42-motion-craft`**: one decision table for CSS, WAAPI, Motion and GSAP, usable in any stack;
